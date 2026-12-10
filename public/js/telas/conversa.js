@@ -43,7 +43,7 @@
     A.shell('conversas.html', L('Conversation', 'Conversa', 'Conversación'), { conversa: true, boot });
     try {
       detail = await A.carregarConversa(id);
-    } catch (err) {
+    } catch {
       main.innerHTML = `<div class="pagina"><p class="aviso erro" role="alert">${L('This conversation was not found.', 'Esta conversa não foi encontrada.', 'No se encontró esta conversación.')} <a class="lnk" href="conversas.html">${L('Back to inbox', 'Voltar às conversas', 'Volver a la bandeja')}</a></p></div>`;
       return;
     }

@@ -8,9 +8,18 @@ export interface RateRule {
 
 /** Conta uma tentativa para `key`; `false` quando o limite da janela já foi atingido. */
 export function allowAttempt(db: Db, key: string, rule: RateRule, now: number): boolean {
-  const row = one<{ count: number; windowStart: number }>(db, 'SELECT count, window_start AS windowStart FROM rate_limits WHERE key = ?', key);
+  const row = one<{ count: number; windowStart: number }>(
+    db,
+    'SELECT count, window_start AS windowStart FROM rate_limits WHERE key = ?',
+    key,
+  );
   if (!row || now - row.windowStart >= rule.windowMs) {
-    run(db, 'INSERT OR REPLACE INTO rate_limits (key, count, window_start) VALUES (?, 1, ?)', key, now);
+    run(
+      db,
+      'INSERT OR REPLACE INTO rate_limits (key, count, window_start) VALUES (?, 1, ?)',
+      key,
+      now,
+    );
     return true;
   }
   if (row.count >= rule.limit) return false;
@@ -18,4 +27,5 @@ export function allowAttempt(db: Db, key: string, rule: RateRule, now: number): 
   return true;
 }
 
-export const clearAttempts = (db: Db, key: string): void => run(db, 'DELETE FROM rate_limits WHERE key = ?', key);
+export const clearAttempts = (db: Db, key: string): void =>
+  run(db, 'DELETE FROM rate_limits WHERE key = ?', key);

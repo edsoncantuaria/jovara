@@ -16,7 +16,12 @@ export interface ReplyContext {
 }
 
 /** Monta o contexto do motor de regras a partir do que o negócio aprovou. */
-export function buildContext(deps: Deps, business: Business, lang: Lang, pendingOffer: Offer | null): ReplyContext {
+export function buildContext(
+  deps: Deps,
+  business: Business,
+  lang: Lang,
+  pendingOffer: Offer | null,
+): ReplyContext {
   const answers = listAnswers(deps.db, business.id);
   const services = listServices(deps.db, business.id).filter((s) => s.active);
   const prices: ServicePrice[] = services.map((s) => ({ name: s.name, priceCents: s.priceCents }));
@@ -30,27 +35,56 @@ export function buildContext(deps: Deps, business: Business, lang: Lang, pending
     pendingOffer,
     nextOffer: () => {
       const next = nextOfferFor(deps, business);
-      return next ? { offer: { date: next.date, serviceId: next.service.id, hours: next.hours, people: 1 }, serviceName: next.service.name } : null;
+      return next
+        ? {
+            offer: { date: next.date, serviceId: next.service.id, hours: next.hours, people: 1 },
+            serviceName: next.service.name,
+          }
+        : null;
     },
   };
   return { engine, answers, services: prices };
 }
 
 /** Pergunta aberta: o modelo só vê as respostas aprovadas e não pode citar valor que elas não tragam. */
-async function askModel(deps: Deps, business: Business, question: string, ctx: ReplyContext): Promise<Decision> {
+async function askModel(
+  deps: Deps,
+  business: Business,
+  question: string,
+  ctx: ReplyContext,
+): Promise<Decision> {
   const { lang } = ctx.engine;
-  const noAnswer: Decision = { kind: 'handoff', reason: 'no-answer', text: BOT_TEXTS.fallback[lang] };
+  const noAnswer: Decision = {
+    kind: 'handoff',
+    reason: 'no-answer',
+    text: BOT_TEXTS.fallback[lang],
+  };
   if (!deps.ai.available) return noAnswer;
-  const approved = ctx.answers.map((item) => renderAnswer(item, lang, ctx.services)).filter(Boolean);
-  const result = await deps.ai.answer({ question, lang, assistantName: business.assistantName, businessName: business.name, approvedAnswers: approved });
+  const approved = ctx.answers
+    .map((item) => renderAnswer(item, lang, ctx.services))
+    .filter(Boolean);
+  const result = await deps.ai.answer({
+    question,
+    lang,
+    assistantName: business.assistantName,
+    businessName: business.name,
+    approvedAnswers: approved,
+  });
   if (!result) return noAnswer;
   recordUsage(deps.db, business.id, 'open', result.usage, deps.clock.now());
   const approvedCents = ctx.services.map((s) => s.priceCents);
-  if (invents(result.value, approved, approvedCents)) return { kind: 'handoff', reason: 'price', text: BOT_TEXTS.noPrice[lang] };
+  if (invents(result.value, approved, approvedCents))
+    return { kind: 'handoff', reason: 'price', text: BOT_TEXTS.noPrice[lang] };
   return { kind: 'reply', text: result.value, source: 'ai' };
 }
 
-export async function decideReply(deps: Deps, business: Business, text: string, lang: Lang, pendingOffer: Offer | null): Promise<Decision> {
+export async function decideReply(
+  deps: Deps,
+  business: Business,
+  text: string,
+  lang: Lang,
+  pendingOffer: Offer | null,
+): Promise<Decision> {
   const ctx = buildContext(deps, business, lang, pendingOffer);
   const decision = decide(text, ctx.engine);
   return decision.kind === 'open-question' ? askModel(deps, business, text, ctx) : decision;

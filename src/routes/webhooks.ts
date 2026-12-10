@@ -27,7 +27,8 @@ export function webhookRoutes(deps: Deps): Hono {
 
   app.post('/meta', async (c) => {
     const raw = await c.req.text();
-    if (!verifyMetaSignature(deps.config.meta.appSecret, raw, c.req.header('x-hub-signature-256'))) return fail(c, 401, 'invalid_signature');
+    if (!verifyMetaSignature(deps.config.meta.appSecret, raw, c.req.header('x-hub-signature-256')))
+      return fail(c, 401, 'invalid_signature');
     const messages = providerFor('meta').parseInbound(safeJson(raw));
     for (const message of messages) {
       const business = businessForMeta(deps, message);
@@ -39,12 +40,22 @@ export function webhookRoutes(deps: Deps): Hono {
   app.post('/mercadopago', async (c) => {
     const { webhookSecret, accessToken } = deps.config.mercadopago;
     if (!webhookSecret || !accessToken) return fail(c, 503, 'not_configured');
-    const payload = (await c.req.json().catch(() => null)) as { type?: string; data?: { id?: string | number } } | null;
+    const payload = (await c.req.json().catch(() => null)) as {
+      type?: string;
+      data?: { id?: string | number };
+    } | null;
     const dataId = String(c.req.query('data.id') ?? payload?.data?.id ?? '');
     const signature = c.req.header('x-signature') ?? null;
-    const valid = Boolean(dataId) && verifyWebhookSignature(webhookSecret, { signature, requestId: c.req.header('x-request-id') ?? null, dataId });
+    const valid =
+      Boolean(dataId) &&
+      verifyWebhookSignature(webhookSecret, {
+        signature,
+        requestId: c.req.header('x-request-id') ?? null,
+        dataId,
+      });
     if (!valid) return fail(c, 401, 'invalid_signature');
-    if ((payload?.type ?? c.req.query('type')) !== 'payment') return c.json({ ok: true, ignored: true });
+    if ((payload?.type ?? c.req.query('type')) !== 'payment')
+      return c.json({ ok: true, ignored: true });
     const payment = await fetchPayment(deps.config, dataId);
     if (!payment) return fail(c, 502, 'payment_not_found');
     return c.json({ ok: true, result: applyPayment(deps, payment) });

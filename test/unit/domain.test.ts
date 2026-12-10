@@ -11,7 +11,16 @@ const base = { minutes: 120, booked: [], rules, today: '2026-12-10', nowTime: '1
 
 describe('free times', () => {
   it('offers only whole hours that still fit before closing', () => {
-    expect(freeStarts({ ...base, date: '2026-12-11' })).toEqual(['09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00']);
+    expect(freeStarts({ ...base, date: '2026-12-11' })).toEqual([
+      '09:00',
+      '10:00',
+      '11:00',
+      '12:00',
+      '13:00',
+      '14:00',
+      '15:00',
+      '16:00',
+    ]);
   });
 
   it('hides the past of today', () => {
@@ -25,7 +34,13 @@ describe('free times', () => {
 
   it('blocks every start that overlaps a booking of the same person', () => {
     const booked = [{ id: 'x', start: '10:00', minutes: 120 }];
-    expect(freeStarts({ ...base, date: '2026-12-11', booked })).toEqual(['12:00', '13:00', '14:00', '15:00', '16:00']);
+    expect(freeStarts({ ...base, date: '2026-12-11', booked })).toEqual([
+      '12:00',
+      '13:00',
+      '14:00',
+      '15:00',
+      '16:00',
+    ]);
   });
 
   it('frees the slot of the booking being moved', () => {
@@ -42,9 +57,15 @@ describe('payment split', () => {
   });
 
   it('accepts 2 to 12 installments and nothing else', () => {
-    expect(splitPayment(1000_00, 'installments', { installments: 1 })).toEqual({ error: 'invalid_installments' });
-    expect(splitPayment(1000_00, 'installments', { installments: 13 })).toEqual({ error: 'invalid_installments' });
-    expect(splitPayment(1000_00, 'installments', { installments: 2.5 })).toEqual({ error: 'invalid_installments' });
+    expect(splitPayment(1000_00, 'installments', { installments: 1 })).toEqual({
+      error: 'invalid_installments',
+    });
+    expect(splitPayment(1000_00, 'installments', { installments: 13 })).toEqual({
+      error: 'invalid_installments',
+    });
+    expect(splitPayment(1000_00, 'installments', { installments: 2.5 })).toEqual({
+      error: 'invalid_installments',
+    });
     expect(splitPayment(1000_00, 'installments', { installments: 12 })).toHaveLength(12);
   });
 
@@ -54,8 +75,12 @@ describe('payment split', () => {
   });
 
   it('rejects a partial amount below the minimum or not below the total', () => {
-    expect(splitPayment(89_000, 'partial', { partialCents: 4_999 })).toEqual({ error: 'invalid_partial' });
-    expect(splitPayment(89_000, 'partial', { partialCents: 89_000 })).toEqual({ error: 'invalid_partial' });
+    expect(splitPayment(89_000, 'partial', { partialCents: 4_999 })).toEqual({
+      error: 'invalid_partial',
+    });
+    expect(splitPayment(89_000, 'partial', { partialCents: 89_000 })).toEqual({
+      error: 'invalid_partial',
+    });
   });
 });
 
@@ -65,7 +90,9 @@ describe('guardrail against invented prices', () => {
   });
 
   it('accepts prices that are in the approved texts or services', () => {
-    expect(invents('A class costs R$ 180 per person.', ['Per person: Wheel R$ 180.'], [14_000])).toBe(false);
+    expect(
+      invents('A class costs R$ 180 per person.', ['Per person: Wheel R$ 180.'], [14_000]),
+    ).toBe(false);
     expect(invents('The class is R$ 140.', [], [14_000])).toBe(false);
   });
 
@@ -88,9 +115,16 @@ describe('language detection', () => {
 
 describe('answer matching', () => {
   const item = (id: string, topic: string, keywords: string, q: string): AnswerItem => ({
-    id, topic, keywords, q: { en: q, pt: '', es: '' }, a: { en: `answer ${id}`, pt: `resposta ${id}`, es: '' },
+    id,
+    topic,
+    keywords,
+    q: { en: q, pt: '', es: '' },
+    a: { en: `answer ${id}`, pt: `resposta ${id}`, es: '' },
   });
-  const items = [item('price', 'price', '', 'How much are the classes?'), item('kiln', '', 'kiln, queima', 'Can I fire my pieces?')];
+  const items = [
+    item('price', 'price', '', 'How much are the classes?'),
+    item('kiln', '', 'kiln, queima', 'Can I fire my pieces?'),
+  ];
 
   it('matches a built-in topic across languages', () => {
     expect(matchAnswer('Quanto custa uma aula?', items, 'pt')?.id).toBe('price');

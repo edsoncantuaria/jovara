@@ -32,13 +32,20 @@ interface CustomerMessage {
   createdAt: number;
 }
 
-const customerMessages = (db: Db, businessId: string, startMs: number, endMs: number): CustomerMessage[] =>
+const customerMessages = (
+  db: Db,
+  businessId: string,
+  startMs: number,
+  endMs: number,
+): CustomerMessage[] =>
   all<CustomerMessage>(
     db,
     `SELECT m.conversation_id AS conversationId, m.lang, m.created_at AS createdAt FROM messages m
      JOIN conversations c ON c.id = m.conversation_id
      WHERE m.business_id = ? AND m.author = 'customer' AND c.is_test = 0 AND m.created_at >= ? AND m.created_at < ?`,
-    businessId, startMs, endMs,
+    businessId,
+    startMs,
+    endMs,
   );
 
 interface ConversationFacts {
@@ -62,11 +69,17 @@ const conversationFacts = (db: Db, ids: string[]): ConversationFacts[] => {
 
 function emptyDays(from: string, to: string): Map<string, DayRow> {
   const days = new Map<string, DayRow>();
-  for (let d = from; d <= to; d = addDays(d, 1)) days.set(d, { date: d, en: 0, pt: 0, es: 0, total: 0 });
+  for (let d = from; d <= to; d = addDays(d, 1))
+    days.set(d, { date: d, en: 0, pt: 0, es: 0, total: 0 });
   return days;
 }
 
-export function buildReport(deps: Deps, business: Business, from: string, to: string): PeriodReport {
+export function buildReport(
+  deps: Deps,
+  business: Business,
+  from: string,
+  to: string,
+): PeriodReport {
   const { db } = deps;
   const startMs = startOfLocalDay(from, business.timezone);
   const endMs = startOfLocalDay(addDays(to, 1), business.timezone);
@@ -83,14 +96,25 @@ export function buildReport(deps: Deps, business: Business, from: string, to: st
   }
   const facts = conversationFacts(db, [...new Set(messages.map((m) => m.conversationId))]);
   const handedOff = facts.filter((f) => f.reason !== null || f.teamReplies > 0);
-  const resolvedByAlba = facts.filter((f) => f.status === 'resolved' && f.reason === null && f.teamReplies === 0);
+  const resolvedByAlba = facts.filter(
+    (f) => f.status === 'resolved' && f.reason === null && f.teamReplies === 0,
+  );
   const reasons = { price: 0, refund: 0, 'no-answer': 0 };
-  for (const f of handedOff) if (f.reason === 'price' || f.reason === 'refund' || f.reason === 'no-answer') reasons[f.reason] += 1;
-  const bookings = all<{ origin: string; people: number; priceCents: number; perClass: number; date: string }>(
+  for (const f of handedOff)
+    if (f.reason === 'price' || f.reason === 'refund' || f.reason === 'no-answer')
+      reasons[f.reason] += 1;
+  const bookings = all<{
+    origin: string;
+    people: number;
+    priceCents: number;
+    perClass: number;
+    date: string;
+  }>(
     db,
     `SELECT b.origin, b.people, s.price_cents AS priceCents, s.per_class AS perClass, b.date FROM bookings b
      JOIN services s ON s.id = b.service_id WHERE b.business_id = ? AND b.status = 'confirmed' AND b.date >= ?`,
-    business.id, from,
+    business.id,
+    from,
   );
   const inPeriod = bookings.filter((b) => b.date <= to);
   const viaAlba = inPeriod.filter((b) => b.origin === 'alba');
@@ -107,7 +131,10 @@ export function buildReport(deps: Deps, business: Business, from: string, to: st
     openWithAlba: facts.length - resolvedByAlba.length - handedOff.length,
     bookings: inPeriod.length,
     bookingsViaAlba: viaAlba.length,
-    valueViaAlbaCents: viaAlba.reduce((sum, b) => sum + b.priceCents * (b.perClass ? 1 : b.people), 0),
+    valueViaAlbaCents: viaAlba.reduce(
+      (sum, b) => sum + b.priceCents * (b.perClass ? 1 : b.people),
+      0,
+    ),
     bookedAfter: bookings.filter((b) => b.date > to).length,
     reasons,
     aiCalls: usage.calls,

@@ -2,12 +2,25 @@ import { formatBrl } from './money';
 import type { Lang, Localized } from './languages';
 
 export type Tone = 'warm' | 'direct' | 'formal';
-export type TextKey = 'ask' | 'person' | 'noPrice' | 'rule' | 'fallback' | 'noTimes' | 'chooseTime' | 'timeTaken' | 'closing';
+export type TextKey =
+  | 'ask'
+  | 'person'
+  | 'noPrice'
+  | 'rule'
+  | 'fallback'
+  | 'noTimes'
+  | 'chooseTime'
+  | 'timeTaken'
+  | 'closing';
 
 const t = (en: string, pt: string, es: string): Localized => ({ en, pt, es });
 
 const OPENERS: Record<Tone, Localized> = {
-  warm: t('Hi! So glad you wrote.', 'Oi! Que bom que você escreveu.', '¡Hola! Qué bien que escribiste.'),
+  warm: t(
+    'Hi! So glad you wrote.',
+    'Oi! Que bom que você escreveu.',
+    '¡Hola! Qué bien que escribiste.',
+  ),
   direct: t('Hi.', 'Oi.', 'Hola.'),
   formal: t('Good day.', 'Bom dia.', 'Buen día.'),
 };
@@ -66,7 +79,12 @@ export function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
 }
 
-export function greeting(lang: Lang, tone: Tone, assistantName: string, businessName: string): string {
+export function greeting(
+  lang: Lang,
+  tone: Tone,
+  assistantName: string,
+  businessName: string,
+): string {
   return `${OPENERS[tone][lang]} ${fill(GREETING_BODY[lang], { name: assistantName, business: businessName })}`;
 }
 

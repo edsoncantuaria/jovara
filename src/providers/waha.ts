@@ -1,5 +1,13 @@
 import { z } from 'zod';
-import { SEND_TIMEOUT_MS, sentAtMs, type Connection, type Delivery, type InboundMessage, type Recipient, type WhatsappProvider } from './types';
+import {
+  SEND_TIMEOUT_MS,
+  sentAtMs,
+  type Connection,
+  type Delivery,
+  type InboundMessage,
+  type Recipient,
+  type WhatsappProvider,
+} from './types';
 
 /**
  * WAHA (devlikeapro/waha), conexão não oficial via WhatsApp Web. Entrada: webhook do evento `message`.
@@ -13,7 +21,10 @@ const messageEvent = z.object({
     from: z.string(),
     fromMe: z.boolean().optional(),
     body: z.string().nullish(),
-    _data: z.object({ pushName: z.string().optional(), notifyName: z.string().optional() }).passthrough().optional(),
+    _data: z
+      .object({ pushName: z.string().optional(), notifyName: z.string().optional() })
+      .passthrough()
+      .optional(),
   }),
 });
 
@@ -27,7 +38,16 @@ export function parseWahaMessage(payload: unknown): InboundMessage[] {
   const chat = DIRECT_CHAT.exec(from);
   const text = body?.trim() ?? '';
   if (fromMe || !chat?.[1] || !text) return [];
-  return [{ phone: chat[1], waId: from, name: _data?.pushName ?? _data?.notifyName ?? '', text, externalId: id, sentAt: sentAtMs(timestamp) }];
+  return [
+    {
+      phone: chat[1],
+      waId: from,
+      name: _data?.pushName ?? _data?.notifyName ?? '',
+      text,
+      externalId: id,
+      sentAt: sentAtMs(timestamp),
+    },
+  ];
 }
 
 export const wahaChatId = (to: Recipient): string => to.waId || `${to.phone}@c.us`;

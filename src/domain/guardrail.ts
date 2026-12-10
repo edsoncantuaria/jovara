@@ -1,4 +1,5 @@
-const AMOUNT = /(?:R\$|US\$|\$|€)\s?(\d[\d.,]*)|(\d[\d.,]*)\s?(?:reais|dollars|euros|pesos|usd|brl)/gi;
+const AMOUNT =
+  /(?:R\$|US\$|\$|€)\s?(\d[\d.,]*)|(\d[\d.,]*)\s?(?:reais|dollars|euros|pesos|usd|brl)/gi;
 
 /** "180", "180,50", "1.200,50" ou "1,200.50" em centavos. */
 function toCents(raw: string): number | null {
@@ -11,7 +12,9 @@ function toCents(raw: string): number | null {
 
 /** Todos os valores em dinheiro citados num texto, em centavos. */
 export function amountsIn(text: string): number[] {
-  return [...text.matchAll(AMOUNT)].map((m) => toCents(m[1] ?? m[2] ?? '')).filter((v): v is number => v !== null);
+  return [...text.matchAll(AMOUNT)]
+    .map((m) => toCents(m[1] ?? m[2] ?? ''))
+    .filter((v): v is number => v !== null);
 }
 
 /** Verdadeiro se a resposta do modelo cita um valor que não está nos textos aprovados (nunca inventar preço). */

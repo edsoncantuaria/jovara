@@ -44,6 +44,7 @@ export interface WhatsappProvider {
 }
 
 /** Timestamp em segundos (WAHA e Meta) para ms; ausente ou inválido fica `undefined`. */
-export const sentAtMs = (seconds: number | string | undefined): number | undefined => Number(seconds) * 1000 || undefined;
+export const sentAtMs = (seconds: number | string | undefined): number | undefined =>
+  Number(seconds) * 1000 || undefined;
 
 export const SEND_TIMEOUT_MS = 8_000;

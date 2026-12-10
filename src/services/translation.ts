@@ -9,13 +9,30 @@ const MAX_PER_REQUEST = 40;
 export type Translations = Map<string, Partial<Record<Lang, string>>>;
 
 /** Traduz (e guarda) o que falta para a equipe ler em `viewLang`; sem modelo configurado devolve só o que já existe. */
-export async function ensureTranslations(deps: Deps, business: Business, messages: Message[], viewLang: Lang): Promise<Translations> {
-  const stored = translationsFor(deps.db, messages.map((m) => m.id));
+export async function ensureTranslations(
+  deps: Deps,
+  business: Business,
+  messages: Message[],
+  viewLang: Lang,
+): Promise<Translations> {
+  const stored = translationsFor(
+    deps.db,
+    messages.map((m) => m.id),
+  );
   const missing = messages
-    .filter((m) => m.author !== 'note' && m.author !== 'system' && m.lang !== viewLang && !stored.get(m.id)?.[viewLang])
+    .filter(
+      (m) =>
+        m.author !== 'note' &&
+        m.author !== 'system' &&
+        m.lang !== viewLang &&
+        !stored.get(m.id)?.[viewLang],
+    )
     .slice(-MAX_PER_REQUEST);
   if (!missing.length || !deps.ai.available) return stored;
-  const result = await deps.ai.translate(missing.map((m) => m.body), viewLang);
+  const result = await deps.ai.translate(
+    missing.map((m) => m.body),
+    viewLang,
+  );
   if (!result) return stored;
   recordUsage(deps.db, business.id, 'translate', result.usage, deps.clock.now());
   missing.forEach((m, i) => {
@@ -33,7 +50,12 @@ export interface DraftTranslation {
 }
 
 /** Tradução da resposta da equipe antes do envio; a pessoa confere e pode editar o resultado. */
-export async function translateDraft(deps: Deps, business: Business, text: string, to: Lang): Promise<DraftTranslation> {
+export async function translateDraft(
+  deps: Deps,
+  business: Business,
+  text: string,
+  to: Lang,
+): Promise<DraftTranslation> {
   if (!deps.ai.available) return { available: false, text: '' };
   const result = await deps.ai.translate([text], to);
   const translated = result?.value[0];

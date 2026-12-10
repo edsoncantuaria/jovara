@@ -21,7 +21,10 @@ const businessInput = z
     assistantTone: z.enum(['warm', 'direct', 'formal']),
     languages: z.array(z.enum(LANGS)).min(1).max(3),
     provider: z.enum(['waha', 'meta']),
-    phoneNumberId: z.string().trim().regex(/^\d{0,30}$/),
+    phoneNumberId: z
+      .string()
+      .trim()
+      .regex(/^\d{0,30}$/),
     opensHour: z.number().int().min(0).max(23),
     closesHour: z.number().int().min(1).max(24),
     closedWeekday: z.number().int().min(0).max(6).nullable(),
@@ -29,7 +32,10 @@ const businessInput = z
   })
   .partial();
 
-const teamInput = z.object({ name: z.string().trim().min(2).max(60), role: z.enum(['instructor', 'staff']) });
+const teamInput = z.object({
+  name: z.string().trim().min(2).max(60),
+  role: z.enum(['instructor', 'staff']),
+});
 
 export function accountRoutes(deps: Deps): Hono<AppEnv> {
   const app = new Hono<AppEnv>();
@@ -38,7 +44,9 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
     const { business, user } = { business: c.get('business'), user: c.get('user') };
     const { date, time } = localParts(deps.clock.now(), business.timezone);
     const provider = providerFor(business.provider);
-    const waitingCount = listConversationRows(deps.db, business.id).filter((row) => row.status === 'waiting' || row.unread > 0).length;
+    const waitingCount = listConversationRows(deps.db, business.id).filter(
+      (row) => row.status === 'waiting' || row.unread > 0,
+    ).length;
     return c.json({
       user: { name: user.name, email: user.email },
       business: {
@@ -58,8 +66,14 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
       },
       assistant: { name: business.assistantName, tone: business.assistantTone },
       connection: {
-        webhookUrl: business.provider === 'waha' ? `${deps.config.appUrl}/api/webhooks/waha/${business.webhookKey}` : `${deps.config.appUrl}/api/webhooks/meta`,
-        configured: provider.isConfigured({ config: deps.config, phoneNumberId: business.phoneNumberId }),
+        webhookUrl:
+          business.provider === 'waha'
+            ? `${deps.config.appUrl}/api/webhooks/waha/${business.webhookKey}`
+            : `${deps.config.appUrl}/api/webhooks/meta`,
+        configured: provider.isConfigured({
+          config: deps.config,
+          phoneNumberId: business.phoneNumberId,
+        }),
         windowRule: provider.enforces24hWindow,
       },
       team: listTeam(deps.db, business.id),
@@ -68,7 +82,11 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
       today: date,
       now: time,
       attention: waitingCount,
-      features: { translation: deps.ai.available, payments: paymentsConfigured(deps.config), mail: deps.mailer.configured },
+      features: {
+        translation: deps.ai.available,
+        payments: paymentsConfigured(deps.config),
+        mail: deps.mailer.configured,
+      },
       plans: PLANS,
     });
   });
@@ -78,7 +96,8 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
     if ('response' in body) return body.response;
     const d = body.data;
     const business = c.get('business');
-    if ((d.opensHour ?? business.opensHour) >= (d.closesHour ?? business.closesHour)) return fail(c, 400, 'invalid_hours');
+    if ((d.opensHour ?? business.opensHour) >= (d.closesHour ?? business.closesHour))
+      return fail(c, 400, 'invalid_hours');
     updateBusiness(deps.db, business.id, {
       name: d.name,
       city: d.city,
@@ -98,7 +117,15 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
   app.post('/team', async (c) => {
     const body = await readBody(c, teamInput);
     if ('response' in body) return body.response;
-    const id = inTransaction(deps.db, () => insertTeamMember(deps.db, c.get('business').id, body.data.name, body.data.role, listTeam(deps.db, c.get('business').id).length));
+    const id = inTransaction(deps.db, () =>
+      insertTeamMember(
+        deps.db,
+        c.get('business').id,
+        body.data.name,
+        body.data.role,
+        listTeam(deps.db, c.get('business').id).length,
+      ),
+    );
     return c.json({ id }, 201);
   });
 

@@ -14,14 +14,28 @@ import { webhookRoutes } from './routes/webhooks';
 import { sessionUser } from './services/auth';
 
 /** Páginas do painel: sem sessão o visitante vai para o login antes de qualquer HTML sair. */
-const PANEL_PAGES = new Set(['conversas', 'conversa', 'agenda', 'servicos', 'faq', 'fluxo', 'testar', 'relatorios', 'ajustes', 'plano', 'comecar', 'estados']);
+const PANEL_PAGES = new Set([
+  'conversas',
+  'conversa',
+  'agenda',
+  'servicos',
+  'faq',
+  'fluxo',
+  'testar',
+  'relatorios',
+  'ajustes',
+  'plano',
+  'comecar',
+  'estados',
+]);
 
 const SECURITY_HEADERS: Record<string, string> = {
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'same-origin',
   'x-frame-options': 'DENY',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
-  'content-security-policy': "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+  'content-security-policy':
+    "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
 };
 
 export function createApp(deps: Deps, publicDir = './public'): Hono {
@@ -45,14 +59,18 @@ export function createApp(deps: Deps, publicDir = './public'): Hono {
   app.route('/api', reportRoutes(deps));
   app.route('/api/conversations', conversationRoutes(deps));
   app.route('/api/billing', billingRoutes(deps));
-  app.notFound((c) => (c.req.path.startsWith('/api/') ? c.json({ error: 'not_found' }, 404) : c.redirect('/404.html')));
+  app.notFound((c) =>
+    c.req.path.startsWith('/api/') ? c.json({ error: 'not_found' }, 404) : c.redirect('/404.html'),
+  );
 
   app.get('/:page{[a-z-]+\\.html}', async (c, next) => {
     const page = c.req.param('page').replace('.html', '');
     if (!PANEL_PAGES.has(page)) return next();
     const token = getCookie(c, SESSION_COOKIE);
     if (token && sessionUser(deps, token)) return next();
-    return c.redirect(`/entrar.html?next=${encodeURIComponent(c.req.path + new URL(c.req.url).search)}`);
+    return c.redirect(
+      `/entrar.html?next=${encodeURIComponent(c.req.path + new URL(c.req.url).search)}`,
+    );
   });
   app.use('/*', serveStatic({ root: publicDir }));
 

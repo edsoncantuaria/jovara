@@ -48,13 +48,26 @@ const toService = (r: ServiceRow): Service => ({
 });
 
 export const listTeam = (db: Db, businessId: string): TeamMember[] =>
-  all<TeamMember>(db, 'SELECT id, name, role FROM team_members WHERE business_id = ? ORDER BY sort, name', businessId);
+  all<TeamMember>(
+    db,
+    'SELECT id, name, role FROM team_members WHERE business_id = ? ORDER BY sort, name',
+    businessId,
+  );
 
 export const listServices = (db: Db, businessId: string): Service[] =>
-  all<ServiceRow>(db, `SELECT ${SERVICE_COLUMNS} FROM services WHERE business_id = ? ORDER BY sort, name_en`, businessId).map(toService);
+  all<ServiceRow>(
+    db,
+    `SELECT ${SERVICE_COLUMNS} FROM services WHERE business_id = ? ORDER BY sort, name_en`,
+    businessId,
+  ).map(toService);
 
 export function getService(db: Db, businessId: string, id: string): Service | undefined {
-  const row = one<ServiceRow>(db, `SELECT ${SERVICE_COLUMNS} FROM services WHERE business_id = ? AND id = ?`, businessId, id);
+  const row = one<ServiceRow>(
+    db,
+    `SELECT ${SERVICE_COLUMNS} FROM services WHERE business_id = ? AND id = ?`,
+    businessId,
+    id,
+  );
   return row ? toService(row) : undefined;
 }
 
@@ -63,10 +76,22 @@ export interface ServicePatch {
   capacity: number;
 }
 
-export const updateService = (db: Db, businessId: string, id: string, patch: ServicePatch): boolean => {
+export const updateService = (
+  db: Db,
+  businessId: string,
+  id: string,
+  patch: ServicePatch,
+): boolean => {
   const before = getService(db, businessId, id);
   if (!before) return false;
-  run(db, 'UPDATE services SET price_cents = ?, capacity = ? WHERE id = ? AND business_id = ?', patch.priceCents, patch.capacity, id, businessId);
+  run(
+    db,
+    'UPDATE services SET price_cents = ?, capacity = ? WHERE id = ? AND business_id = ?',
+    patch.priceCents,
+    patch.capacity,
+    id,
+    businessId,
+  );
   return true;
 };
 
@@ -97,10 +122,19 @@ const toAnswer = (r: RawAnswer): AnswerRow => ({
 });
 
 export const listAnswers = (db: Db, businessId: string): AnswerRow[] =>
-  all<RawAnswer>(db, 'SELECT * FROM answers WHERE business_id = ? ORDER BY created_at, id', businessId).map(toAnswer);
+  all<RawAnswer>(
+    db,
+    'SELECT * FROM answers WHERE business_id = ? ORDER BY created_at, id',
+    businessId,
+  ).map(toAnswer);
 
 export const getAnswer = (db: Db, businessId: string, id: string): AnswerRow | undefined => {
-  const row = one<RawAnswer>(db, 'SELECT * FROM answers WHERE business_id = ? AND id = ?', businessId, id);
+  const row = one<RawAnswer>(
+    db,
+    'SELECT * FROM answers WHERE business_id = ? AND id = ?',
+    businessId,
+    id,
+  );
   return row ? toAnswer(row) : undefined;
 };
 
@@ -117,19 +151,44 @@ export function insertAnswer(db: Db, businessId: string, input: AnswerInput, now
     db,
     `INSERT INTO answers (id, business_id, topic, keywords, q_en, q_pt, q_es, a_en, a_pt, a_es, created_at, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    id, businessId, input.topic ?? '', input.keywords ?? '',
-    input.q.en, input.q.pt, input.q.es, input.a.en, input.a.pt, input.a.es, now, now,
+    id,
+    businessId,
+    input.topic ?? '',
+    input.keywords ?? '',
+    input.q.en,
+    input.q.pt,
+    input.q.es,
+    input.a.en,
+    input.a.pt,
+    input.a.es,
+    now,
+    now,
   );
   return id;
 }
 
-export function updateAnswer(db: Db, businessId: string, id: string, input: AnswerInput, now: number): boolean {
+export function updateAnswer(
+  db: Db,
+  businessId: string,
+  id: string,
+  input: AnswerInput,
+  now: number,
+): boolean {
   if (!getAnswer(db, businessId, id)) return false;
   run(
     db,
     `UPDATE answers SET keywords = ?, q_en = ?, q_pt = ?, q_es = ?, a_en = ?, a_pt = ?, a_es = ?, updated_at = ?
      WHERE id = ? AND business_id = ?`,
-    input.keywords ?? '', input.q.en, input.q.pt, input.q.es, input.a.en, input.a.pt, input.a.es, now, id, businessId,
+    input.keywords ?? '',
+    input.q.en,
+    input.q.pt,
+    input.q.es,
+    input.a.en,
+    input.a.pt,
+    input.a.es,
+    now,
+    id,
+    businessId,
   );
   return true;
 }
@@ -144,14 +203,38 @@ export function insertService(db: Db, businessId: string, input: NewService): st
     db,
     `INSERT INTO services (id, business_id, name_en, name_pt, name_es, minutes, price_cents, capacity, per_class, staff_id, active, sort)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    id, businessId, input.name.en, input.name.pt, input.name.es, input.minutes, input.priceCents, input.capacity,
-    flag(input.perClass), input.staffId, flag(input.active), input.sort,
+    id,
+    businessId,
+    input.name.en,
+    input.name.pt,
+    input.name.es,
+    input.minutes,
+    input.priceCents,
+    input.capacity,
+    flag(input.perClass),
+    input.staffId,
+    flag(input.active),
+    input.sort,
   );
   return id;
 }
 
-export function insertTeamMember(db: Db, businessId: string, name: string, role: TeamMember['role'], sort: number): string {
+export function insertTeamMember(
+  db: Db,
+  businessId: string,
+  name: string,
+  role: TeamMember['role'],
+  sort: number,
+): string {
   const id = newId();
-  run(db, 'INSERT INTO team_members (id, business_id, name, role, sort) VALUES (?, ?, ?, ?, ?)', id, businessId, name, role, sort);
+  run(
+    db,
+    'INSERT INTO team_members (id, business_id, name, role, sort) VALUES (?, ?, ?, ?, ?)',
+    id,
+    businessId,
+    name,
+    role,
+    sort,
+  );
   return id;
 }

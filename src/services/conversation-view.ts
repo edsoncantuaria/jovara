@@ -42,8 +42,16 @@ export interface ConversationDto {
   needsTemplate: boolean;
 }
 
-export function toMessageDto(message: Message, translations: Translations, viewLang: Lang, timeZone: string): MessageDto {
-  const translated = message.author === 'note' || message.author === 'system' ? undefined : translations.get(message.id)?.[viewLang];
+export function toMessageDto(
+  message: Message,
+  translations: Translations,
+  viewLang: Lang,
+  timeZone: string,
+): MessageDto {
+  const translated =
+    message.author === 'note' || message.author === 'system'
+      ? undefined
+      : translations.get(message.id)?.[viewLang];
   const showsTranslation = Boolean(translated) && message.lang !== viewLang;
   const { date, time } = localParts(message.createdAt, timeZone);
   return {
@@ -62,10 +70,21 @@ export function toMessageDto(message: Message, translations: Translations, viewL
   };
 }
 
-function summary(deps: Deps, business: Business, row: Pick<Conversation, 'id' | 'status' | 'handoffReason' | 'unread' | 'lastMessageAt' | 'lastCustomerAt'>, customer: Customer, viewLang: Lang): ConversationDto {
+function summary(
+  deps: Deps,
+  business: Business,
+  row: Pick<
+    Conversation,
+    'id' | 'status' | 'handoffReason' | 'unread' | 'lastMessageAt' | 'lastCustomerAt'
+  >,
+  customer: Customer,
+  viewLang: Lang,
+): ConversationDto {
   const last = lastMessage(deps.db, row.id);
   const now = deps.clock.now();
-  const preview = last ? toMessageDto(last, translationsFor(deps.db, [last.id]), viewLang, business.timezone) : null;
+  const preview = last
+    ? toMessageDto(last, translationsFor(deps.db, [last.id]), viewLang, business.timezone)
+    : null;
   const { date, time } = localParts(row.lastMessageAt, business.timezone);
   return {
     id: row.id,
@@ -83,9 +102,26 @@ function summary(deps: Deps, business: Business, row: Pick<Conversation, 'id' | 
   };
 }
 
-export function listConversationDtos(deps: Deps, business: Business, rows: ConversationListRow[], viewLang: Lang): ConversationDto[] {
+export function listConversationDtos(
+  deps: Deps,
+  business: Business,
+  rows: ConversationListRow[],
+  viewLang: Lang,
+): ConversationDto[] {
   return rows.map((row) =>
-    summary(deps, business, row, { id: row.customerId, name: row.customerName, phone: row.customerPhone, waId: '', lang: row.customerLang }, viewLang),
+    summary(
+      deps,
+      business,
+      row,
+      {
+        id: row.customerId,
+        name: row.customerName,
+        phone: row.customerPhone,
+        waId: '',
+        lang: row.customerLang,
+      },
+      viewLang,
+    ),
   );
 }
 
@@ -95,7 +131,12 @@ export interface ConversationDetail {
   translationAvailable: boolean;
 }
 
-export async function conversationDetail(deps: Deps, business: Business, conversation: Conversation, viewLang: Lang): Promise<ConversationDetail | null> {
+export async function conversationDetail(
+  deps: Deps,
+  business: Business,
+  conversation: Conversation,
+  viewLang: Lang,
+): Promise<ConversationDetail | null> {
   const customer = getCustomer(deps.db, business.id, conversation.customerId);
   if (!customer) return null;
   const messages = listMessages(deps.db, conversation.id);

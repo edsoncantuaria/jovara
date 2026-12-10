@@ -53,15 +53,26 @@ async function startSession(deps: Deps, userId: string): Promise<string> {
 
 export type RegisterResult = { token: string } | { error: 'email_in_use' | 'rate_limited' };
 
-export async function register(deps: Deps, input: z.infer<typeof registerInput>, ip: string): Promise<RegisterResult> {
+export async function register(
+  deps: Deps,
+  input: z.infer<typeof registerInput>,
+  ip: string,
+): Promise<RegisterResult> {
   const now = deps.clock.now();
-  if (!allowAttempt(deps.db, `register:${ip}`, REGISTER_RULE, now)) return { error: 'rate_limited' };
+  if (!allowAttempt(deps.db, `register:${ip}`, REGISTER_RULE, now))
+    return { error: 'rate_limited' };
   if (findUserByEmail(deps.db, input.email)) return { error: 'email_in_use' };
   const passwordHash = await hashPassword(input.password);
   const { userId } = inTransaction(deps.db, () => {
     const account = insertAccount(
       deps.db,
-      { businessName: input.business, userName: input.name, email: input.email, passwordHash, webhookKey: randomToken(16) },
+      {
+        businessName: input.business,
+        userName: input.name,
+        email: input.email,
+        passwordHash,
+        webhookKey: randomToken(16),
+      },
       now,
     );
     insertTeamMember(deps.db, account.businessId, input.name, 'owner', 0);
@@ -72,7 +83,11 @@ export async function register(deps: Deps, input: z.infer<typeof registerInput>,
 
 export type LoginResult = { token: string } | { error: 'invalid_credentials' | 'rate_limited' };
 
-export async function login(deps: Deps, input: z.infer<typeof loginInput>, ip: string): Promise<LoginResult> {
+export async function login(
+  deps: Deps,
+  input: z.infer<typeof loginInput>,
+  ip: string,
+): Promise<LoginResult> {
   const now = deps.clock.now();
   const key = `login:${ip}:${input.email}`;
   if (!allowAttempt(deps.db, key, LOGIN_RULE, now)) return { error: 'rate_limited' };
@@ -87,13 +102,19 @@ export const logout = (deps: Deps, token: string): void => deleteSession(deps.db
 
 export function sessionUser(deps: Deps, token: string): SessionUser | null {
   const user = findSessionUser(deps.db, sha256Hex(token), deps.clock.now());
-  return user ? { userId: user.id, businessId: user.businessId, name: user.name, email: user.email } : null;
+  return user
+    ? { userId: user.id, businessId: user.businessId, name: user.name, email: user.email }
+    : null;
 }
 
 export type ForgotResult = 'sent' | 'rate_limited' | 'mail_unavailable';
 
 /** Sempre responde igual para e-mail existente ou não; só avisa quando o servidor não consegue enviar e-mail. */
-export async function requestReset(deps: Deps, rawEmail: string, ip: string): Promise<ForgotResult> {
+export async function requestReset(
+  deps: Deps,
+  rawEmail: string,
+  ip: string,
+): Promise<ForgotResult> {
   const now = deps.clock.now();
   if (!allowAttempt(deps.db, `forgot:${ip}:${rawEmail}`, FORGOT_RULE, now)) return 'rate_limited';
   if (!deps.mailer.configured) return 'mail_unavailable';
@@ -115,7 +136,10 @@ export async function requestReset(deps: Deps, rawEmail: string, ip: string): Pr
   return delivered ? 'sent' : 'mail_unavailable';
 }
 
-export async function resetPassword(deps: Deps, input: z.infer<typeof resetInput>): Promise<'ok' | 'invalid_token'> {
+export async function resetPassword(
+  deps: Deps,
+  input: z.infer<typeof resetInput>,
+): Promise<'ok' | 'invalid_token'> {
   const now = deps.clock.now();
   const tokenHash = sha256Hex(input.token);
   const reset = findUsableReset(deps.db, tokenHash, now);

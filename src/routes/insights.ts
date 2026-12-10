@@ -19,7 +19,12 @@ const askInput = z.object({
   text: z.string().trim().min(1).max(300),
   lang: z.string().refine(isLang),
   offer: z
-    .object({ date: z.string(), serviceId: z.string(), hours: z.array(z.string()).max(6), people: z.number().int().min(1).max(30) })
+    .object({
+      date: z.string(),
+      serviceId: z.string(),
+      hours: z.array(z.string()).max(6),
+      people: z.number().int().min(1).max(30),
+    })
     .nullish(),
 });
 
@@ -72,7 +77,14 @@ export function reportRoutes(deps: Deps): Hono<AppEnv> {
     const tone = business.assistantTone as Parameters<typeof greeting>[1];
     return c.json({
       texts: Object.fromEntries(
-        LANGS.map((lang) => [lang, { welcome: greeting(lang, tone, business.assistantName, business.name), person: BOT_TEXTS.person[lang], fallback: BOT_TEXTS.fallback[lang] }]),
+        LANGS.map((lang) => [
+          lang,
+          {
+            welcome: greeting(lang, tone, business.assistantName, business.name),
+            person: BOT_TEXTS.person[lang],
+            fallback: BOT_TEXTS.fallback[lang],
+          },
+        ]),
       ),
     });
   });
@@ -80,16 +92,37 @@ export function reportRoutes(deps: Deps): Hono<AppEnv> {
   app.post('/test-chat', async (c) => {
     const body = await readBody(c, askInput);
     if ('response' in body) return body.response;
-    return c.json(await rehearse(deps, c.get('business'), body.data.text, body.data.lang as Lang, (body.data.offer ?? null) as Offer | null));
+    return c.json(
+      await rehearse(
+        deps,
+        c.get('business'),
+        body.data.text,
+        body.data.lang as Lang,
+        (body.data.offer ?? null) as Offer | null,
+      ),
+    );
   });
 
   return app;
 }
 
-async function rehearse(deps: Deps, business: Parameters<typeof decideReply>[1], text: string, lang: Lang, offer: Offer | null) {
+async function rehearse(
+  deps: Deps,
+  business: Parameters<typeof decideReply>[1],
+  text: string,
+  lang: Lang,
+  offer: Offer | null,
+) {
   const decision = await decideReply(deps, business, text, lang, offer);
-  if (decision.kind === 'reply') return { text: decision.text, source: decision.source, handoff: null, offer: decision.offer ?? null };
-  if (decision.kind === 'handoff') return { text: decision.text, source: 'handoff', handoff: decision.reason, offer: null };
+  if (decision.kind === 'reply')
+    return {
+      text: decision.text,
+      source: decision.source,
+      handoff: null,
+      offer: decision.offer ?? null,
+    };
+  if (decision.kind === 'handoff')
+    return { text: decision.text, source: 'handoff', handoff: decision.reason, offer: null };
   return { text: '', source: 'handoff', handoff: 'no-answer', offer: null };
 }
 
@@ -97,12 +130,19 @@ async function rehearse(deps: Deps, business: Parameters<typeof decideReply>[1],
 export function demoRoutes(deps: Deps): Hono {
   const app = new Hono();
   app.post('/ask', async (c) => {
-    if (!allowAttempt(deps.db, `demo:${clientIp(c)}`, DEMO_RULE, deps.clock.now())) return fail(c, 429, 'rate_limited');
+    if (!allowAttempt(deps.db, `demo:${clientIp(c)}`, DEMO_RULE, deps.clock.now()))
+      return fail(c, 429, 'rate_limited');
     const body = await readBody(c, askInput);
     if ('response' in body) return body.response;
     const demo = findDemoBusiness(deps.db);
     if (!demo) return fail(c, 404, 'demo_unavailable');
-    const result = await rehearse({ ...deps, ai: NO_AI }, demo, body.data.text, body.data.lang as Lang, null);
+    const result = await rehearse(
+      { ...deps, ai: NO_AI },
+      demo,
+      body.data.text,
+      body.data.lang as Lang,
+      null,
+    );
     return c.json({ text: result.text, source: result.source, handoff: result.handoff });
   });
   return app;

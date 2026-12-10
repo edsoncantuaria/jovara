@@ -35,7 +35,8 @@ export type Decision =
   | { kind: 'open-question' };
 
 const GREETING = /^(hi|hello|hey|hola|oi|ola|bom dia|boa tarde|buenos dias|buenas tardes)\b/;
-const REFUND = /refund|reembols|devolv|devuelv|dinheiro de volta|money back|complain|reclam|queja|cancel/;
+const REFUND =
+  /refund|reembols|devolv|devuelv|dinheiro de volta|money back|complain|reclam|queja|cancel/;
 const GROUP = /group|grupo|discount|desconto|descuento|wedding|casamento|boda|evento|event\b/;
 const HUMAN = /human|person|someone|atendente|pessoa|humano|persona|alguien/;
 
@@ -49,7 +50,10 @@ function chosenStart(text: string, offer: Offer): string | null {
 
 export function decide(rawText: string, ctx: EngineContext): Decision {
   const text = normalize(rawText.trim());
-  const handoff = (reason: HandoffReason, key: 'person' | 'noPrice' | 'rule' | 'fallback'): Decision => ({
+  const handoff = (
+    reason: HandoffReason,
+    key: 'person' | 'noPrice' | 'rule' | 'fallback',
+  ): Decision => ({
     kind: 'handoff',
     reason,
     text: BOT_TEXTS[key][ctx.lang],
@@ -70,7 +74,8 @@ export function decide(rawText: string, ctx: EngineContext): Decision {
   if (GROUP.test(text)) return handoff('price', 'noPrice');
   if (HUMAN.test(text) && text.length < 40) return handoff('person', 'person');
   const answer = matchAnswer(rawText, ctx.answers, ctx.lang);
-  if (answer) return { kind: 'reply', text: renderAnswer(answer, ctx.lang, ctx.services), source: 'faq' };
+  if (answer)
+    return { kind: 'reply', text: renderAnswer(answer, ctx.lang, ctx.services), source: 'faq' };
   return { kind: 'open-question' };
 }
 

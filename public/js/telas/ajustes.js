@@ -78,7 +78,7 @@
   U.acoes({
     copiar: async () => {
       const campo = main.querySelector('[data-webhook]');
-      try { await navigator.clipboard.writeText(campo.value); U.aviso(L('Address copied.', 'Endereço copiado.', 'Dirección copiada.')); } catch (erro) { campo.select(); U.aviso(L('Press Ctrl+C to copy.', 'Use Ctrl+C para copiar.', 'Usa Ctrl+C para copiar.')); }
+      try { await navigator.clipboard.writeText(campo.value); U.aviso(L('Address copied.', 'Endereço copiado.', 'Dirección copiada.')); } catch { campo.select(); U.aviso(L('Press Ctrl+C to copy.', 'Use Ctrl+C para copiar.', 'Usa Ctrl+C para copiar.')); }
     },
     pessoa: async () => {
       const form = await U.modal({

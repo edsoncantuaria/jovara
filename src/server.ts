@@ -12,7 +12,13 @@ const db = openDatabase(config.databaseFile);
 const applied = migrate(db);
 if (applied.length) console.info(`migrations applied: ${applied.join(', ')}`);
 
-const app = createApp({ config, db, clock: createClock(config), ai: createOpenRouterClient(config), mailer: createSmtpMailer(config) });
+const app = createApp({
+  config,
+  db,
+  clock: createClock(config),
+  ai: createOpenRouterClient(config),
+  mailer: createSmtpMailer(config),
+});
 serve({ fetch: app.fetch, hostname: config.host, port: config.port }, ({ address, port }) => {
   console.info(`alba listening on http://${address}:${port}`);
 });

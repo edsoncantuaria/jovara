@@ -25,7 +25,14 @@ const webhook = z.object({
           field: z.string(),
           value: z.object({
             metadata: z.object({ phone_number_id: z.string() }),
-            contacts: z.array(z.object({ wa_id: z.string().optional(), profile: z.object({ name: z.string().optional() }).optional() })).optional(),
+            contacts: z
+              .array(
+                z.object({
+                  wa_id: z.string().optional(),
+                  profile: z.object({ name: z.string().optional() }).optional(),
+                }),
+              )
+              .optional(),
             messages: z
               .array(
                 z.object({
@@ -73,13 +80,20 @@ export function parseMetaWebhook(payload: unknown): InboundMessage[] {
 }
 
 /** `X-Hub-Signature-256: sha256=<HMAC-SHA256 do corpo cru com o app secret>`, em tempo constante. */
-export function verifyMetaSignature(appSecret: string | undefined, rawBody: string, header: string | undefined): boolean {
+export function verifyMetaSignature(
+  appSecret: string | undefined,
+  rawBody: string,
+  header: string | undefined,
+): boolean {
   if (!appSecret || !header?.startsWith('sha256=')) return false;
   return timingSafeEqual(header.slice('sha256='.length), hmacSha256Hex(appSecret, rawBody));
 }
 
 /** GET de verificação: `hub.mode=subscribe` e `hub.verify_token` certo devolvem `hub.challenge`. */
-export function answerMetaChallenge(config: Config, query: (name: string) => string | undefined): string | null {
+export function answerMetaChallenge(
+  config: Config,
+  query: (name: string) => string | undefined,
+): string | null {
   const token = config.meta.verifyToken;
   const challenge = query('hub.challenge');
   if (!token || query('hub.mode') !== 'subscribe' || !challenge) return null;
@@ -93,7 +107,11 @@ async function postMessage(conn: Connection, message: Record<string, unknown>): 
     const response = await fetch(`${apiBase}/${graphVersion}/${conn.phoneNumberId}/messages`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${accessToken}` },
-      body: JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', ...message }),
+      body: JSON.stringify({
+        messaging_product: 'whatsapp',
+        recipient_type: 'individual',
+        ...message,
+      }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
     return response.ok ? 'sent' : 'failed';
@@ -105,9 +123,17 @@ async function postMessage(conn: Connection, message: Record<string, unknown>): 
 export const meta: WhatsappProvider = {
   id: 'meta',
   enforces24hWindow: true,
-  isConfigured: ({ config, phoneNumberId }) => Boolean(config.meta.accessToken && config.meta.appSecret && config.meta.verifyToken && phoneNumberId),
+  isConfigured: ({ config, phoneNumberId }) =>
+    Boolean(
+      config.meta.accessToken && config.meta.appSecret && config.meta.verifyToken && phoneNumberId,
+    ),
   parseInbound: parseMetaWebhook,
-  sendText: (conn, to: Recipient, text) => postMessage(conn, { to: to.phone, type: 'text', text: { preview_url: false, body: text } }),
+  sendText: (conn, to: Recipient, text) =>
+    postMessage(conn, { to: to.phone, type: 'text', text: { preview_url: false, body: text } }),
   sendTemplate: (conn, to: Recipient, name, language) =>
-    postMessage(conn, { to: to.phone, type: 'template', template: { name, language: { code: language } } }),
+    postMessage(conn, {
+      to: to.phone,
+      type: 'template',
+      template: { name, language: { code: language } },
+    }),
 };

@@ -1,7 +1,18 @@
 import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { Deps } from '../deps';
-import { forgotInput, login, loginInput, logout, register, registerInput, requestReset, resetInput, resetPassword, SESSION_TTL } from '../services/auth';
+import {
+  forgotInput,
+  login,
+  loginInput,
+  logout,
+  register,
+  registerInput,
+  requestReset,
+  resetInput,
+  resetPassword,
+  SESSION_TTL,
+} from '../services/auth';
 import { clientIp, fail, readBody, SESSION_COOKIE } from './http';
 
 export function authRoutes(deps: Deps): Hono {
@@ -20,7 +31,8 @@ export function authRoutes(deps: Deps): Hono {
     const body = await readBody(c, registerInput);
     if ('response' in body) return body.response;
     const result = await register(deps, body.data, clientIp(c));
-    if ('error' in result) return fail(c, result.error === 'rate_limited' ? 429 : 409, result.error);
+    if ('error' in result)
+      return fail(c, result.error === 'rate_limited' ? 429 : 409, result.error);
     startSession(c, result.token);
     return c.json({ ok: true }, 201);
   });
@@ -29,7 +41,8 @@ export function authRoutes(deps: Deps): Hono {
     const body = await readBody(c, loginInput);
     if ('response' in body) return body.response;
     const result = await login(deps, body.data, clientIp(c));
-    if ('error' in result) return fail(c, result.error === 'rate_limited' ? 429 : 401, result.error);
+    if ('error' in result)
+      return fail(c, result.error === 'rate_limited' ? 429 : 401, result.error);
     startSession(c, result.token);
     return c.json({ ok: true });
   });

@@ -25,15 +25,21 @@ function divide(total: number, n: number): number[] {
 }
 
 /** Parcelas de um plano: à vista, 2–12x, metade agora ou uma parte agora e o resto depois. */
-export function splitPayment(total: number, mode: PayMode, options: SplitOptions = {}): number[] | { error: SplitError } {
+export function splitPayment(
+  total: number,
+  mode: PayMode,
+  options: SplitOptions = {},
+): number[] | { error: SplitError } {
   if (mode === 'full') return [total];
   if (mode === 'half') return divide(total, 2);
   if (mode === 'installments') {
     const n = options.installments;
-    const valid = Number.isInteger(n) && (n as number) >= MIN_INSTALLMENTS && (n as number) <= MAX_INSTALLMENTS;
+    const valid =
+      Number.isInteger(n) && (n as number) >= MIN_INSTALLMENTS && (n as number) <= MAX_INSTALLMENTS;
     return valid ? divide(total, n as number) : { error: 'invalid_installments' };
   }
   const part = options.partialCents;
-  const valid = Number.isInteger(part) && (part as number) >= MIN_PART_CENTS && (part as number) < total;
+  const valid =
+    Number.isInteger(part) && (part as number) >= MIN_PART_CENTS && (part as number) < total;
   return valid ? [part as number, total - (part as number)] : { error: 'invalid_partial' };
 }

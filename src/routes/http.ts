@@ -11,10 +11,17 @@ export const SESSION_COOKIE = 'alba_session';
 export type AppEnv = { Variables: { user: SessionUser; business: Business } };
 export type Ctx = Context<AppEnv>;
 
-export const fail = (c: Context, status: 400 | 401 | 403 | 404 | 409 | 422 | 429 | 502 | 503, error: string) => c.json({ error }, status);
+export const fail = (
+  c: Context,
+  status: 400 | 401 | 403 | 404 | 409 | 422 | 429 | 502 | 503,
+  error: string,
+) => c.json({ error }, status);
 
 /** Lê e valida o corpo JSON; devolve a resposta 400 pronta quando inválido. */
-export async function readBody<T>(c: Context, schema: ZodType<T, ZodTypeDef, unknown>): Promise<{ data: T } | { response: Response }> {
+export async function readBody<T>(
+  c: Context,
+  schema: ZodType<T, ZodTypeDef, unknown>,
+): Promise<{ data: T } | { response: Response }> {
   const raw = await c.req.json().catch(() => null);
   const parsed = schema.safeParse(raw);
   if (parsed.success) return { data: parsed.data };
@@ -24,7 +31,8 @@ export async function readBody<T>(c: Context, schema: ZodType<T, ZodTypeDef, unk
 
 /** IP do cliente: o cabeçalho do túnel/proxy quando existe, senão o endereço da conexão. */
 export function clientIp(c: Context): string {
-  const forwarded = c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for')?.split(',')[0]?.trim();
+  const forwarded =
+    c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for')?.split(',')[0]?.trim();
   if (forwarded) return forwarded;
   try {
     return getConnInfo(c).remote.address ?? 'local';
@@ -37,7 +45,8 @@ export function clientIp(c: Context): string {
 export const sameOriginOnly: MiddlewareHandler = async (c, next) => {
   if (['GET', 'HEAD', 'OPTIONS'].includes(c.req.method)) return next();
   const origin = c.req.header('origin');
-  if (origin && new URL(origin).host !== new URL(c.req.url).host) return fail(c, 403, 'forbidden_origin');
+  if (origin && new URL(origin).host !== new URL(c.req.url).host)
+    return fail(c, 403, 'forbidden_origin');
   const type = c.req.header('content-type') ?? '';
   const hasBody = c.req.header('content-length') !== '0' && c.req.raw.body !== null;
   if (hasBody && !type.includes('application/json')) return fail(c, 403, 'json_required');

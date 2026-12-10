@@ -1,6 +1,12 @@
 import { Hono } from 'hono';
 import type { Deps } from '../deps';
-import { listReceipts, purchase, purchaseInput, startCheckout, type BillingError } from '../services/billing';
+import {
+  listReceipts,
+  purchase,
+  purchaseInput,
+  startCheckout,
+  type BillingError,
+} from '../services/billing';
 import { fail, readBody, type AppEnv, type Ctx } from './http';
 
 const STATUS: Record<BillingError, 400 | 404 | 409 | 429 | 502 | 503> = {

@@ -30,7 +30,13 @@ export function createOpenRouterClient(config: Config): AiClient {
           authorization: `Bearer ${apiKey}`,
           'x-openrouter-title': 'Alba',
         },
-        body: JSON.stringify({ model, models: [model, fallbackModel], messages, max_tokens: maxTokens, temperature: 0.2 }),
+        body: JSON.stringify({
+          model,
+          models: [model, fallbackModel],
+          messages,
+          max_tokens: maxTokens,
+          temperature: 0.2,
+        }),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       }).catch(() => null);
       if (response?.ok) return parse(await response.json().catch(() => null));
@@ -61,7 +67,13 @@ export function createOpenRouterClient(config: Config): AiClient {
     async translate(texts, to) {
       if (!texts.length) return null;
       const system = `Translate each text in the JSON array into ${LANGUAGE_NAMES[to]}, keeping meaning, tone and any numbers. Reply with a JSON array of strings only, same order and length.`;
-      const result = await call([{ role: 'system', content: system }, { role: 'user', content: JSON.stringify(texts) }], 220 * texts.length);
+      const result = await call(
+        [
+          { role: 'system', content: system },
+          { role: 'user', content: JSON.stringify(texts) },
+        ],
+        220 * texts.length,
+      );
       const translated = result ? parseStringArray(result.value, texts.length) : null;
       return result && translated ? { value: translated, usage: result.usage } : null;
     },
@@ -93,7 +105,8 @@ function parseStringArray(text: string, length: number): string[] | null {
   if (!json) return null;
   try {
     const value: unknown = JSON.parse(json);
-    const valid = Array.isArray(value) && value.length === length && value.every((v) => typeof v === 'string');
+    const valid =
+      Array.isArray(value) && value.length === length && value.every((v) => typeof v === 'string');
     return valid ? (value as string[]) : null;
   } catch {
     return null;

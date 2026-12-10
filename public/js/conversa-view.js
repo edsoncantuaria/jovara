@@ -40,7 +40,7 @@
     try {
       const e = JSON.parse(corpo);
       return EVENTOS[e.event] ? EVENTOS[e.event](e) : '';
-    } catch (erro) {
+    } catch {
       return '';
     }
   };

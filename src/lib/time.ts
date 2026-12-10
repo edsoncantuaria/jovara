@@ -5,7 +5,10 @@ export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
 
 /** `YYYY-MM-DD` e `HH:MM` de um instante, no fuso do negócio. */
-export function localParts(ms: number, timeZone = DEFAULT_TIMEZONE): { date: string; time: string } {
+export function localParts(
+  ms: number,
+  timeZone = DEFAULT_TIMEZONE,
+): { date: string; time: string } {
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone,
     year: 'numeric',
@@ -16,10 +19,14 @@ export function localParts(ms: number, timeZone = DEFAULT_TIMEZONE): { date: str
     hourCycle: 'h23',
   }).formatToParts(ms);
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '00';
-  return { date: `${get('year')}-${get('month')}-${get('day')}`, time: `${get('hour')}:${get('minute')}` };
+  return {
+    date: `${get('year')}-${get('month')}-${get('day')}`,
+    time: `${get('hour')}:${get('minute')}`,
+  };
 }
 
-export const toMinutes = (time: string): number => Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
+export const toMinutes = (time: string): number =>
+  Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5));
 
 export function fromMinutes(total: number): string {
   return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;

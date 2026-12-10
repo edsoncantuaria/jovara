@@ -55,7 +55,13 @@ export function harness(env: Record<string, string> = {}): Harness {
   migrate(db);
   const ai = new FakeAi();
   const mailer = new FakeMailer();
-  const deps: Deps = { config: loadConfig({ APP_URL: 'http://alba.test', ...env }), db, clock: fixedClock(NOW), ai, mailer };
+  const deps: Deps = {
+    config: loadConfig({ APP_URL: 'http://alba.test', ...env }),
+    db,
+    clock: fixedClock(NOW),
+    ai,
+    mailer,
+  };
   return { app: createApp(deps, './public'), deps, ai, mailer };
 }
 
@@ -75,43 +81,73 @@ export class Client {
   private cookie = '';
   constructor(private readonly app: Hono) {}
 
-  async send<T = Record<string, unknown>>(method: string, path: string, body?: unknown, headers: Record<string, string> = {}): Promise<Reply<T>> {
+  async send<T = Record<string, unknown>>(
+    method: string,
+    path: string,
+    body?: unknown,
+    headers: Record<string, string> = {},
+  ): Promise<Reply<T>> {
     const response = await this.app.request(`http://alba.test${path}`, {
       method,
-      headers: { ...(body === undefined ? {} : { 'content-type': 'application/json' }), ...(this.cookie ? { cookie: this.cookie } : {}), ...headers },
+      headers: {
+        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+        ...(this.cookie ? { cookie: this.cookie } : {}),
+        ...headers,
+      },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
     const setCookie = response.headers.get('set-cookie');
-    if (setCookie) this.cookie = setCookie.includes('Max-Age=0') ? '' : setCookie.split(';')[0] ?? '';
+    if (setCookie)
+      this.cookie = setCookie.includes('Max-Age=0') ? '' : (setCookie.split(';')[0] ?? '');
     const text = await response.text();
-    return { status: response.status, body: (text.startsWith('{') || text.startsWith('[') ? JSON.parse(text) : { text }) as T };
+    return {
+      status: response.status,
+      body: (text.startsWith('{') || text.startsWith('[') ? JSON.parse(text) : { text }) as T,
+    };
   }
 
   get = <T = Record<string, unknown>>(path: string) => this.send<T>('GET', path);
-  post = <T = Record<string, unknown>>(path: string, body: unknown = {}) => this.send<T>('POST', path, body);
-  put = <T = Record<string, unknown>>(path: string, body: unknown) => this.send<T>('PUT', path, body);
+  post = <T = Record<string, unknown>>(path: string, body: unknown = {}) =>
+    this.send<T>('POST', path, body);
+  put = <T = Record<string, unknown>>(path: string, body: unknown) =>
+    this.send<T>('PUT', path, body);
 }
 
 export async function loginDemo(h: Harness): Promise<Client> {
   const client = new Client(h.app);
-  const result = await client.post('/api/auth/login', { email: DEMO_EMAIL, password: DEMO_PASSWORD });
+  const result = await client.post('/api/auth/login', {
+    email: DEMO_EMAIL,
+    password: DEMO_PASSWORD,
+  });
   if (result.status !== 200) throw new Error(`demo login failed: ${result.status}`);
   return client;
 }
 
 export async function registerClient(h: Harness, email = 'owner@example.com'): Promise<Client> {
   const client = new Client(h.app);
-  const result = await client.post('/api/auth/register', { business: 'Studio Teste', name: 'Dona Teste', email, password: 'senha-forte-123' });
+  const result = await client.post('/api/auth/register', {
+    business: 'Studio Teste',
+    name: 'Dona Teste',
+    email,
+    password: 'senha-forte-123',
+  });
   if (result.status !== 201) throw new Error(`register failed: ${result.status}`);
   return client;
 }
 
-export const bootstrap = async (client: Client) => (await client.get<Bootstrap>('/api/bootstrap')).body;
+export const bootstrap = async (client: Client) =>
+  (await client.get<Bootstrap>('/api/bootstrap')).body;
 
 export interface Bootstrap {
   business: { demo: boolean; closedWeekday: number | null; provider: string };
   team: Array<{ id: string; name: string; role: string }>;
-  services: Array<{ id: string; name: { en: string }; priceCents: number; staffId: string; minutes: number }>;
+  services: Array<{
+    id: string;
+    name: { en: string };
+    priceCents: number;
+    staffId: string;
+    minutes: number;
+  }>;
   customers: Array<{ id: string; name: string; phone: string }>;
   today: string;
 }

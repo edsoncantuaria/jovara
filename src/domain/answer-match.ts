@@ -9,7 +9,8 @@ export interface AnswerItem {
   a: Localized;
 }
 
-export const normalize = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const normalize = (text: string): string =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 /** Assuntos que o produto já sabe reconhecer nos três idiomas. */
 const TOPIC_PATTERNS: Record<string, RegExp> = {
@@ -35,7 +36,10 @@ function score(message: string, item: AnswerItem): number {
   let total = 0;
   const pattern = TOPIC_PATTERNS[item.topic];
   if (pattern?.test(message)) total += 3;
-  const keywords = item.keywords.split(',').map((k) => normalize(k).trim()).filter(Boolean);
+  const keywords = item.keywords
+    .split(',')
+    .map((k) => normalize(k).trim())
+    .filter(Boolean);
   total += keywords.filter((k) => message.includes(k)).length * 3;
   const words = new Set(tokens(message));
   const own = new Set(LANGS.flatMap((l) => tokens(item.q[l])));

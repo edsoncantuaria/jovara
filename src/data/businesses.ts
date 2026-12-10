@@ -36,19 +36,43 @@ export const findBusinessByWebhookKey = (db: Db, key: string): Business | undefi
   one<Business>(db, `SELECT ${COLUMNS} FROM businesses WHERE webhook_key = ?`, key);
 
 export const findBusinessByPhoneNumberId = (db: Db, phoneNumberId: string): Business | undefined =>
-  one<Business>(db, `SELECT ${COLUMNS} FROM businesses WHERE provider = 'meta' AND phone_number_id = ?`, phoneNumberId);
+  one<Business>(
+    db,
+    `SELECT ${COLUMNS} FROM businesses WHERE provider = 'meta' AND phone_number_id = ?`,
+    phoneNumberId,
+  );
 
 export const findDemoBusiness = (db: Db): Business | undefined =>
-  one<Business>(db, `SELECT ${COLUMNS} FROM businesses WHERE is_demo = 1 ORDER BY created_at LIMIT 1`);
+  one<Business>(
+    db,
+    `SELECT ${COLUMNS} FROM businesses WHERE is_demo = 1 ORDER BY created_at LIMIT 1`,
+  );
 
 export function servedLanguages(business: Pick<Business, 'languages'>): Lang[] {
   return business.languages.split(',').filter(isLang);
 }
 
-type Editable = 'name' | 'city' | 'assistant_name' | 'assistant_tone' | 'languages' | 'provider' | 'phone_number_id' | 'onboarding_done' | 'plan_id' | 'plan_status' | 'opens_hour' | 'closes_hour' | 'closed_weekday';
+type Editable =
+  | 'name'
+  | 'city'
+  | 'assistant_name'
+  | 'assistant_tone'
+  | 'languages'
+  | 'provider'
+  | 'phone_number_id'
+  | 'onboarding_done'
+  | 'plan_id'
+  | 'plan_status'
+  | 'opens_hour'
+  | 'closes_hour'
+  | 'closed_weekday';
 
 /** Atualiza só as colunas informadas (nomes fixos no código, nunca vindos do cliente). */
-export function updateBusiness(db: Db, id: string, changes: Partial<Record<Editable, Param>>): void {
+export function updateBusiness(
+  db: Db,
+  id: string,
+  changes: Partial<Record<Editable, Param>>,
+): void {
   const entries = Object.entries(changes).filter(([, v]) => v !== undefined);
   if (!entries.length) return;
   const sets = entries.map(([column]) => `${column} = ?`).join(', ');

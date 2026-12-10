@@ -28,7 +28,10 @@ interface MessageRow extends Omit<Message, 'offer'> {
 const COLUMNS = `id, conversation_id AS conversationId, author, lang, body, source, offer, booking_id AS bookingId,
   external_id AS externalId, delivery, created_at AS createdAt`;
 
-const toMessage = (row: MessageRow): Message => ({ ...row, offer: row.offer ? (JSON.parse(row.offer) as Offer) : null });
+const toMessage = (row: MessageRow): Message => ({
+  ...row,
+  offer: row.offer ? (JSON.parse(row.offer) as Offer) : null,
+});
 
 export interface NewMessage {
   businessId: string;
@@ -50,44 +53,91 @@ export function insertMessage(db: Db, input: NewMessage): string {
     db,
     `INSERT INTO messages (id, business_id, conversation_id, author, lang, body, source, offer, booking_id, external_id, delivery, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    id, input.businessId, input.conversationId, input.author, input.lang, input.body, input.source ?? null,
-    input.offer ? JSON.stringify(input.offer) : null, input.bookingId ?? null, input.externalId ?? null,
-    input.delivery ?? 'none', input.createdAt,
+    id,
+    input.businessId,
+    input.conversationId,
+    input.author,
+    input.lang,
+    input.body,
+    input.source ?? null,
+    input.offer ? JSON.stringify(input.offer) : null,
+    input.bookingId ?? null,
+    input.externalId ?? null,
+    input.delivery ?? 'none',
+    input.createdAt,
   );
   return id;
 }
 
 export const listMessages = (db: Db, conversationId: string): Message[] =>
-  all<MessageRow>(db, `SELECT ${COLUMNS} FROM messages WHERE conversation_id = ? ORDER BY created_at, rowid`, conversationId).map(toMessage);
+  all<MessageRow>(
+    db,
+    `SELECT ${COLUMNS} FROM messages WHERE conversation_id = ? ORDER BY created_at, rowid`,
+    conversationId,
+  ).map(toMessage);
 
 export const lastMessage = (db: Db, conversationId: string): Message | undefined => {
-  const row = one<MessageRow>(db, `SELECT ${COLUMNS} FROM messages WHERE conversation_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1`, conversationId);
+  const row = one<MessageRow>(
+    db,
+    `SELECT ${COLUMNS} FROM messages WHERE conversation_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1`,
+    conversationId,
+  );
   return row ? toMessage(row) : undefined;
 };
 
 export const messageExists = (db: Db, businessId: string, externalId: string): boolean =>
-  Boolean(one(db, 'SELECT 1 AS found FROM messages WHERE business_id = ? AND external_id = ?', businessId, externalId));
+  Boolean(
+    one(
+      db,
+      'SELECT 1 AS found FROM messages WHERE business_id = ? AND external_id = ?',
+      businessId,
+      externalId,
+    ),
+  );
 
 export const setMessageBooking = (db: Db, id: string, bookingId: string): void =>
   run(db, 'UPDATE messages SET booking_id = ? WHERE id = ?', bookingId, id);
 
-export function translationsFor(db: Db, messageIds: string[]): Map<string, Partial<Record<Lang, string>>> {
+export function translationsFor(
+  db: Db,
+  messageIds: string[],
+): Map<string, Partial<Record<Lang, string>>> {
   const map = new Map<string, Partial<Record<Lang, string>>>();
   if (!messageIds.length) return map;
   const marks = messageIds.map(() => '?').join(',');
   const rows = all<{ messageId: string; lang: Lang; body: string }>(
-    db, `SELECT message_id AS messageId, lang, body FROM message_translations WHERE message_id IN (${marks})`, ...messageIds,
+    db,
+    `SELECT message_id AS messageId, lang, body FROM message_translations WHERE message_id IN (${marks})`,
+    ...messageIds,
   );
-  for (const row of rows) map.set(row.messageId, { ...map.get(row.messageId), [row.lang]: row.body });
+  for (const row of rows)
+    map.set(row.messageId, { ...map.get(row.messageId), [row.lang]: row.body });
   return map;
 }
 
 export const saveTranslation = (db: Db, messageId: string, lang: Lang, body: string): void =>
-  run(db, 'INSERT OR REPLACE INTO message_translations (message_id, lang, body) VALUES (?, ?, ?)', messageId, lang, body);
-
-export const getMessageOwner = (db: Db, id: string): { conversationId: string; offer: Offer | null; bookingId: string | null } | undefined => {
-  const row = one<{ conversationId: string; offer: string | null; bookingId: string | null }>(
-    db, 'SELECT conversation_id AS conversationId, offer, booking_id AS bookingId FROM messages WHERE id = ?', id,
+  run(
+    db,
+    'INSERT OR REPLACE INTO message_translations (message_id, lang, body) VALUES (?, ?, ?)',
+    messageId,
+    lang,
+    body,
   );
-  return row && { conversationId: row.conversationId, offer: row.offer ? (JSON.parse(row.offer) as Offer) : null, bookingId: row.bookingId };
+
+export const getMessageOwner = (
+  db: Db,
+  id: string,
+): { conversationId: string; offer: Offer | null; bookingId: string | null } | undefined => {
+  const row = one<{ conversationId: string; offer: string | null; bookingId: string | null }>(
+    db,
+    'SELECT conversation_id AS conversationId, offer, booking_id AS bookingId FROM messages WHERE id = ?',
+    id,
+  );
+  return (
+    row && {
+      conversationId: row.conversationId,
+      offer: row.offer ? (JSON.parse(row.offer) as Offer) : null,
+      bookingId: row.bookingId,
+    }
+  );
 };

@@ -59,7 +59,7 @@
   .janela-longa{display:none}
   .janela-curta{display:inline}
   .comp .comp-linha textarea{min-height:96px}
-  .comp{padding:10px 12px calc(10px + env(safe-area-inset-bottom));gap:8px}
+  .comp{padding:10px 12px calc(12px + env(safe-area-inset-bottom));gap:8px}
   .comp:not(.nota-aberta) .abas{display:none}
   .comp:not(.nota-aberta):not(.espera){padding-top:8px}
   .comp:not(.nota-aberta) .comp-topo:not(:has(.ferramentas)){display:none}
