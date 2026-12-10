@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,7 +11,9 @@ import { startStack } from './stack';
  * dublês locais, entra na conta de demonstração e grava cada tela nas quatro larguras
  * (390, 768, 1366 e 1440) em `capturas/<tela>-<largura>.png`. O conjunto do README vai
  * para `docs/screenshots/` (EN, pt e es) e a assinatura da landing vira
- * `docs/assets/preview.gif` (ffmpeg, se instalado).
+ * `docs/assets/preview.gif` (ffmpeg, se instalado) — o GIF só é reescrito quando o conteúdo
+ * muda de verdade (compare por decode/PSNR), porque o raster do Chromium oscila ±1 em bordas
+ * subpixel e bytes nunca batem entre execuções.
  */
 const WIDTHS = [390, 768, 1366, 1440] as const;
 const DEMO = { email: 'demo@alba.test', password: 'demo-alba-2026' };
@@ -71,6 +73,35 @@ const GIF_FRAMES = 84;
 const GIF_FPS = 12;
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+/** Limiar de PSNR (dB) para considerar o GIF novo visualmente igual ao commitado. */
+const PSNR_MINIMO = 40;
+
+/* MD5 do vídeo decodificado: se os pixels decodificados forem iguais, é o mesmo conteúdo. */
+const md5Decodificado = (file: string): string | null => {
+  const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-map', '0:v', '-f', 'md5', '-']);
+  const hash = r.stdout.toString().match(/MD5=([0-9a-f]+)/)?.[1];
+  return r.status === 0 && hash ? hash : null;
+};
+
+/* PSNR médio entre dois GIFs; null se o ffmpeg não conseguir comparar. */
+const psnr = (novo: string, atual: string): number | null => {
+  const r = spawnSync('ffmpeg', ['-i', novo, '-i', atual, '-lavfi', '[0:v][1:v]psnr', '-f', 'null', '-']);
+  const m = r.stderr.toString().match(/average:(inf|[\d.]+)/);
+  return m ? (m[1] === 'inf' ? Number.POSITIVE_INFINITY : Number(m[1])) : null;
+};
+
+/* Verdadeiro quando o candidato pode manter o arquivo commitado: mesmo decode (mudança só de
+   bytes/quantização) ou diferença dentro do ruído de raster (PSNR alto), sem mudança visual. */
+function conteudoEquivalente(candidato: string, atual: string): boolean {
+  if (!existsSync(atual)) return false;
+  const a = md5Decodificado(candidato);
+  if (a !== null && a === md5Decodificado(atual)) return true;
+  const p = psnr(candidato, atual);
+  if (p === null) return false;
+  console.info(`preview.gif candidate PSNR vs committed asset: ${p.toFixed(1)} dB (threshold ${PSNR_MINIMO})`);
+  return p >= PSNR_MINIMO;
+}
 
 async function openConversationPath(page: Page): Promise<string | null> {
   const data = (await (await page.request.get(`${stack.baseUrl}/api/conversations`)).json()) as {
@@ -184,11 +215,15 @@ try {
       const progress = i / (GIF_FRAMES - 1);
       await page.evaluate((y) => window.scrollTo(0, y), Math.round(distance * progress));
       await sleep(110);
-      await page.screenshot({ path: join(frames, `f${String(i).padStart(3, '0')}.png`) });
+      /* animations: 'disabled' adianta transições e animações CSS ao estado final, então o
+         quadro não depende do timing real (sem isso, a transição de escala das marcas de
+         hora podia ser capturada no meio e o GIF nunca saía igual entre execuções). */
+      await page.screenshot({ path: join(frames, `f${String(i).padStart(3, '0')}.png`), animations: 'disabled' });
     }
     await context.close();
     mkdirSync(join(process.cwd(), 'docs', 'assets'), { recursive: true });
     const gif = join(process.cwd(), 'docs', 'assets', 'preview.gif');
+    const candidato = join(process.cwd(), 'docs', 'assets', 'preview.new.gif');
     const encode = spawnSync('ffmpeg', [
       '-y',
       '-framerate',
@@ -196,20 +231,37 @@ try {
       '-i',
       join(frames, 'f%03d.png'),
       '-vf',
-      'fps=12,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4',
-      gif,
+      /* A quantização em passos de 4 por canal vem antes do palettegen: o anti-aliasing de
+         bordas em posição subpixel oscila ±1 entre execuções e, sem ela, o palettegen escolhe
+         cores levemente diferentes e a paleta global muda a cada rebuild. Valores quantizados
+         são exatos dentro do seu degrau, então a paleta escolhida é estável; o dithering bayer
+         mascara o passo, e o GIF já é 256 cores. */
+      "fps=12,format=rgb24,lutrgb=r='trunc(val/4)*4':g='trunc(val/4)*4':b='trunc(val/4)*4'," +
+        'split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4',
+      candidato,
     ]);
     rmSync(frames, { recursive: true, force: true });
     if (encode.status !== 0) {
       console.error('ffmpeg failed to encode preview.gif');
+      rmSync(candidato, { force: true });
       failures += 1;
+    } else if (conteudoEquivalente(candidato, gif)) {
+      /* O rasterizador do Chromium não é bit-reproduzível em bordas subpixel (±1 em uns poucos
+         pixels de anti-aliasing por execução), então reencodar sempre produz bytes diferentes
+         sem mudança visual. Substituir o asset commitado nessa condição sujaria a árvore a cada
+         validação: o candidato só vira o arquivo oficial quando o conteúdo muda de verdade. */
+      rmSync(candidato, { force: true });
+      console.info('preview.gif content is equivalent to the committed asset; keeping it');
     } else {
+      rmSync(gif, { force: true });
+      cpSync(candidato, gif);
+      rmSync(candidato, { force: true });
       const mb = statSync(gif).size / (1024 * 1024);
       if (mb > 8) {
         console.error(`preview.gif is ${mb.toFixed(1)} MB (limit 8 MB)`);
         failures += 1;
       } else {
-        console.info(`docs/assets/preview.gif written (${mb.toFixed(1)} MB)`);
+        console.info(`docs/assets/preview.gif updated (${mb.toFixed(1)} MB)`);
       }
     }
   }
