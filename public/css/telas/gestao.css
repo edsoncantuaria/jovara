@@ -1,0 +1,28 @@
+.tabela{width:100%;border-collapse:collapse;font-size:15px}
+.tabela th{text-align:left;font-size:13px;color:var(--txt2);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--linha)}
+.tabela td{padding:12px 10px;border-bottom:1px solid var(--linha);vertical-align:middle}
+.duas{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+.item-faq{padding:18px 0;border-top:1px solid var(--linha);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}
+.item-faq .pergunta{font-size:17px;letter-spacing:-.01em;font-weight:700}
+.item-faq>.btn{align-self:start}
+.item-faq p{color:var(--txt2);font-size:15px}
+.lacuna{padding:14px 0;border-top:1px solid var(--linha);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.escolha{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px solid var(--linha);border-radius:var(--raio);cursor:pointer;min-height:var(--toque)}
+.escolha:has(input:checked){border-color:var(--txt2);background:var(--sup2)}
+.escolha input{width:20px;height:20px;margin-top:2px;accent-color:var(--info-txt)}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.menu-linha{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--linha)}
+.menu-num{width:44px;height:44px;border-radius:22px 22px 0 0;border:1.5px solid var(--txt2);border-bottom-width:3px;display:grid;place-items:center;font-weight:800;font-size:18px}
+.nunca{list-style:none}
+.nunca li{padding:10px 0;border-top:1px solid var(--linha);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.celular{border:1px solid var(--linha);border-radius:24px;overflow:hidden;background:var(--noite)}
+.celular .fio{max-height:520px;overflow-y:auto;padding-top:20px}
+.entrada{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linha)}
+.entrada input{flex:1;min-width:0;min-height:var(--toque);padding:0 14px;border-radius:var(--raio);border:1.5px solid var(--linha);background:var(--sup)}
+@media (max-width:900px){.duas{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  .tabela thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .tabela tr{display:block;padding:12px 0;border-bottom:1px solid var(--linha)}
+  .tabela td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;align-items:center;text-align:right}
+  .tabela td::before{content:attr(data-r);color:var(--txt2);font-size:13px;text-align:left}
+}

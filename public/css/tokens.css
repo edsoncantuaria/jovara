@@ -1,0 +1,14 @@
+:root{
+  --noite:#14162A; --sup:#1D2040; --sup2:#262A52; --linha:#353A68;
+  --txt:#F2EEE7; --txt2:#B4B8D6; --txt3:#8A8FB5;
+  --damasco:#FFB37C; --no-damasco:#14162A;
+  --ok-txt:#6FD3A6; --ok-bg:#16322F; --ok-borda:#2F6B57;
+  --alerta-txt:#F0C463; --alerta-bg:#33291F; --alerta-borda:#7A6330;
+  --erro-txt:#FF8A80; --erro-bg:#341D2C; --erro-borda:#8A4150;
+  --info-txt:#9DB2FF; --info-bg:#222A52; --info-borda:#47599C;
+  --raio:12px; --raio-balao:16px; --toque:48px; --barra:64px;
+  --dur-fast:160ms; --dur-base:260ms; --dur-slow:320ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1);
+}
+@font-face{font-family:"Albert Sans";src:url("../fonts/albert-sans-latin.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Albert Sans";src:url("../fonts/albert-sans-latin-ext.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}

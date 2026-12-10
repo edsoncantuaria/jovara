@@ -1,0 +1,24 @@
+/* O dia da página: horizonte fixo no rodapé da jornada; o sol segue a rolagem nos dois sentidos. */
+:root{--palco:176px}
+.dia{position:sticky;bottom:0;z-index:15;height:var(--palco);margin-inline:calc(50% - 50vw);padding:8px clamp(16px,5vw,64px) 6px;background:var(--sup);border-top:1px solid var(--linha);overflow:hidden}
+.dia-rot{display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--txt2);font-weight:600;white-space:nowrap;overflow:hidden}
+.dia-rot b{font-size:20px;color:var(--txt);letter-spacing:-.02em}
+.dia .hz{--faixa:108px}
+.dia .hz-slot{height:34px;border-radius:17px 17px 0 0;font-size:12.5px;z-index:1}
+.dia .hz-faixa{border-bottom-color:var(--txt2);overflow:hidden}
+.dia .hz-slot.marcado,.dia .hz-slot.livre{background-color:var(--sup2)}
+.arco{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--linha);stroke-width:1.5;stroke-dasharray:4 6}
+.astro{position:absolute;left:0;bottom:0;width:36px;height:36px;z-index:2;border-radius:50%;background:var(--damasco)}
+.momento .hora{transition:transform var(--dur-base) var(--ease-out);transform-origin:left}
+.momento .hora.agora{color:var(--txt);transform:scale(1.35)}
+.escolhas{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.escolhas .linha-f{display:flex;flex-wrap:wrap;gap:10px}
+.depois{display:flex;flex-wrap:wrap;column-gap:18px;align-items:center}
+.fala.chega{animation:surge var(--dur-slow) var(--ease-out) both}
+.resposta{display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;min-height:200px}
+.resposta .fala.alba{align-self:flex-end}
+.perguntar{display:flex;gap:10px;width:100%}
+.perguntar input{flex:1;min-width:0;min-height:var(--toque);padding:10px 14px;border-radius:var(--raio);border:1.5px solid var(--linha);background:var(--noite)}
+.demo .pill{white-space:normal;text-align:left}
+@media (max-width:600px){:root{--palco:136px}.dia .hz{--faixa:64px}.dia .hz-slot{height:26px;font-size:11.5px}.astro{width:24px;height:24px;margin-bottom:-12px}.dia-rot{white-space:normal}.dia-rot span{font-size:11.5px;line-height:1.25}}
+@media (max-height:520px){.dia{position:static}}

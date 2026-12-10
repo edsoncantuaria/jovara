@@ -51,7 +51,12 @@ export function bookingRoutes(deps: Deps): Hono<AppEnv> {
     const to = c.req.query('to');
     const valid = from && to && isValidDate(from) && isValidDate(to) && from <= to && to <= addDays(from, MAX_RANGE_DAYS);
     if (!valid) return fail(c, 400, 'invalid_range');
-    return c.json({ bookings: listBookings(deps.db, c.get('business').id, { from, to }) });
+    const businessId = c.get('business').id;
+    const bookings = listBookings(deps.db, businessId, { from, to }).map((b) => ({
+      ...b,
+      conversationId: b.conversationId ?? latestConversationOf(deps.db, businessId, b.customerId) ?? null,
+    }));
+    return c.json({ bookings });
   });
 
   app.get('/availability', (c) => {

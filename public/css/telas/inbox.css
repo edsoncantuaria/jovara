@@ -1,0 +1,33 @@
+.inbox{display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr) minmax(280px,320px);height:calc(100dvh - 64px)}
+.col{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--linha)}
+.col:last-child{border-right:0;overflow-y:auto}
+.lista-topo{padding:14px;border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:10px}
+.lista-topo .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lista-topo .pill{padding:0 8px;font-size:13px;min-height:44px;justify-content:center}
+.lista{flex:1;overflow-y:auto;list-style:none}
+.item{display:block;padding:12px 14px;border-bottom:1px solid var(--linha);color:var(--txt);text-decoration:none;position:relative}
+.item:hover{background:var(--sup)}
+.item[aria-current="true"]{background:var(--sup2);box-shadow:inset 3px 0 0 var(--txt)}
+.item .l1{display:flex;gap:8px;align-items:baseline}
+.item .l1 b{flex:1}
+.item .l1 time{font-size:12.5px;color:var(--txt2);white-space:nowrap}
+.item .l2{display:flex;align-items:center;gap:8px;color:var(--txt2);font-size:14px;margin:2px 0 6px}
+.item .l2 .elipse{flex:1}
+.item.nova .l2{color:var(--txt);font-weight:700}
+.nao-lidas{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--info-txt);color:var(--noite);font-size:12px;font-weight:800;line-height:20px;text-align:center}
+.grupo{padding:10px 14px 6px;font-size:13px;font-weight:700;color:var(--txt2);border-bottom:1px solid var(--linha)}
+.item .l3{display:flex;flex-wrap:wrap;gap:6px}
+.rolagem{flex:1;overflow-y:auto;min-height:0;-webkit-mask-image:linear-gradient(transparent,#000 20px);mask-image:linear-gradient(transparent,#000 20px)}
+.vazio{padding:32px 20px;text-align:center;color:var(--txt2)}
+@media (max-width:1179px){
+  .inbox{grid-template-columns:320px minmax(0,1fr)}
+  .inbox>.col:last-child{display:none}
+  .inbox{height:calc(100dvh - 64px - var(--barra) - 24px)}
+}
+@media (max-width:767px){
+  .inbox{display:block;height:auto}
+  .inbox>.col{display:none;border:0}
+  .inbox>.col:first-child{display:flex}
+  .lista{overflow:visible}
+  .lista-topo{position:sticky;top:64px;z-index:5;background:var(--noite)}
+}

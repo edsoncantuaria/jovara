@@ -1,0 +1,61 @@
+.lp-topo{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px clamp(16px,5vw,64px);background:var(--noite)}
+.marca{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:800;font-size:22px;letter-spacing:-.04em;color:var(--txt);text-decoration:none}
+.marca svg{width:30px;height:30px}
+.linguas{display:flex;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
+.linguas button{min-width:48px;min-height:48px;border:0;background:none;color:var(--txt2);font-weight:700;font-size:13px;cursor:pointer}
+.linguas button[aria-pressed="true"]{background:var(--sup2);color:#fff}
+main,.lp-rodape{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;min-height:calc(100svh - 64px - var(--palco));padding-block:24px 32px}
+.hero h1{font-size:clamp(38px,4.5vw,60px);line-height:1.04;margin-bottom:20px}
+.sub{font-size:18px;color:var(--txt2);max-width:46ch;margin-bottom:26px}
+.hero .btn{min-height:56px;padding:0 26px;font-size:17px}
+.hero .peq{margin-top:14px}
+.hero-produto{display:flex;flex-direction:column;gap:26px;min-width:0}
+.conversa-hero{display:flex;flex-direction:column;gap:10px}
+.fala{max-width:88%;padding:12px 16px;border-radius:var(--raio-balao);border:1px solid var(--linha);position:relative}
+.fala .trad{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--txt3);font-style:normal;font-size:13.5px;line-height:1.4;color:var(--txt2)}
+.trad b{font-size:11px;margin-right:4px}
+.conversa-hero .fala{padding-block:9px}
+.fala.cli{align-self:flex-start;background:var(--sup2)}
+.fala.alba{align-self:flex-end;background:var(--sup);margin-left:auto}
+.fala span{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;font-weight:800;color:var(--txt2)}
+.fala span::before{content:"";flex:1;min-width:48px;border-top:1.5px solid var(--txt3)}
+.momento{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:88px;border-top:1px solid var(--linha);align-items:start}
+.momento .hora{font-weight:800;font-size:20px;color:var(--txt2);letter-spacing:-.02em}
+.momento h2{font-size:clamp(26px,3vw,38px);margin-bottom:14px}
+.momento h2+p{color:var(--txt2);max-width:42ch;font-size:17px}
+.demo{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.demo .fala{margin:0}
+.demo .fala.alba{align-self:flex-end}
+.traducao{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%}
+.provedores dt{font-weight:800;font-size:20px;border-bottom:1.5px solid var(--txt3);padding-bottom:4px}
+.provedores dd{color:var(--txt2);margin:8px 0 18px}
+.lp-rodape{border-top:1.5px solid var(--txt3);padding-block:28px 40px;color:var(--txt2);font-size:14px}
+.js .reveal{opacity:.35;transform:translateY(28px);transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.js .reveal.visivel{opacity:1;transform:none}
+.js [data-assinatura]{opacity:0;transform:translateY(28px)}
+.js [data-assinatura].hz-sobe{opacity:1;transform:none;animation-delay:.7s}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0}
+  .momento{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:56px}
+}
+.lp-topo{gap:16px}
+.lp-nav{display:flex;gap:4px;margin-right:auto}
+.lp-nav a,.lp-entrar{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 10px;color:var(--txt2);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.lp-nav a:hover,.lp-entrar:hover{color:var(--txt)}
+.lp-fim{display:flex;align-items:center;gap:8px}
+.hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
+.momento{scroll-margin-top:64px}
+.precos{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.precos div{border-top:1.5px solid var(--txt3);padding-top:10px}
+.precos dt{font-weight:700}
+.precos dd:first-of-type{font-size:32px;font-weight:800;letter-spacing:-.03em}
+.precos dd+dd{font-size:14px}
+@media (max-width:899px){
+  .lp-topo{flex-wrap:wrap;gap:0 8px;padding-block:4px}
+  .lp-nav{order:3;width:100%;gap:16px;margin-left:-10px}
+  .lp-fim{margin-left:auto}
+  .lp-fim .lp-criar{display:none}
+  .lp-topo{position:static}
+}
+@media (max-width:420px){.lp-fim .linguas button{min-width:44px}.lp-fim{gap:8px}.lp-topo .marca{gap:6px;font-size:19px}.lp-entrar{padding:0}.lp-topo{padding-inline:12px}}
