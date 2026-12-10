@@ -5,7 +5,9 @@
   "description": "Alba: a WhatsApp assistant for small service businesses, in English, Portuguese and Spanish, with FAQ, simple booking and handoff to a person.",
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
