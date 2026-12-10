@@ -69,11 +69,14 @@
     const base = innerHeight - palco.parentElement.offsetHeight;
     reveals.forEach((bloco) => {
       const pecas = bloco.classList.contains('demo') ? [...bloco.children] : [bloco];
+      /* O deslocamento horizontal da entrada não pode passar do espaço do bloco na tela. */
+      const caixa = bloco.getBoundingClientRect();
+      const alcance = Math.min(64, caixa.left, innerWidth - caixa.right);
       pecas.forEach((el, i) => {
         const topo = el.getBoundingClientRect().top - Number(el.dataset.y || 0);
         const k = limitar((base - topo - i * 14) / (innerHeight * 0.26));
         const y = (1 - k) * 56;
-        const x = bloco.classList.contains('demo') ? (1 - k) * (el.matches('.alba') ? 64 : -64) : 0;
+        const x = bloco.classList.contains('demo') ? (1 - k) * (el.matches('.alba') ? alcance : -alcance) : 0;
         el.dataset.y = y;
         el.style.opacity = 0.12 + k * 0.88;
         el.style.transform = k < 1 ? `translate(${x}px, ${y}px)` : '';
