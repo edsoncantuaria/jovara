@@ -24,14 +24,6 @@
 </main>
 <script src="js/i18n.js"></script>
 <script src="js/api.js"></script>
-<script>
-  const A = window.Alba;
-  const T = {
-    titulo: ['This page is below the horizon', 'Esta página está abaixo do horizonte', 'Esta página está bajo el horizonte'],
-    texto: ['The address does not exist or was moved.', 'O endereço não existe ou mudou de lugar.', 'La dirección no existe o cambió de lugar.'],
-    botao: ['Back to the start', 'Voltar ao início', 'Volver al inicio'],
-  };
-  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = A.L(...T[el.dataset.t]); });
-</script>
+<script src="js/telas/nao-encontrada.js"></script>
 </body>
 </html>

@@ -3,7 +3,9 @@
   const U = A.ui;
   const L = A.L;
   const main = document.getElementById('conteudo');
-  const filtro = { busca: '', status: 'todas' };
+  const MOTIVOS = ['price', 'refund', 'no-answer'];
+  const motivoUrl = new URLSearchParams(location.search).get('motivo');
+  const filtro = { busca: '', status: 'todas', motivo: MOTIVOS.includes(motivoUrl) ? motivoUrl : '' };
   let boot;
   let lista = [];
   let detail = null;
@@ -11,6 +13,7 @@
   const norma = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
   const bate = (c) => {
+    if (filtro.motivo && c.handoffReason !== filtro.motivo) return false;
     const { name, phone, lang } = c.customer;
     return norma([name, phone, phone.replace(/\D/g, ''), A.nomeLingua(lang), lang].join(' ')).includes(norma(filtro.busca.trim()));
   };
@@ -32,6 +35,8 @@
     const pill = (st, nome) => `<button type="button" class="pill" aria-pressed="${filtro.status === st}" data-acao="filtrar" data-id="${st}">${nome} <span>${lista.filter((c) => passa(c, st)).length}</span></button>`;
     main.querySelector('[data-pills]').innerHTML = pill('todas', L('All', 'Todas', 'Todas')) + pill('novas', L('Unread', 'Não lidas', 'Sin leer')) + pill('waiting', L('Waiting', 'Aguardando', 'En espera'))
       + pill('alba', L('With Alba', 'Com a Alba', 'Con Alba')) + pill('mine', L('With me', 'Comigo', 'Conmigo')) + pill('resolvida', L('Resolved', 'Resolvidas', 'Resueltas'));
+    const nomes = { 'no-answer': L('No approved answer', 'Sem resposta aprovada', 'Sin respuesta aprobada'), price: L('Price not on the list', 'Preço fora da lista', 'Precio fuera de la lista'), refund: L('Refund request', 'Pedido de reembolso', 'Pedido de reembolso') };
+    main.querySelector('[data-motivo]').innerHTML = filtro.motivo ? `<button type="button" class="pill" data-acao="sem-motivo" aria-label="${U.esc(`${L('Remove filter', 'Remover filtro', 'Quitar filtro')}: ${nomes[filtro.motivo]}`)}">${L('Handoff reason', 'Motivo da passagem', 'Motivo del traspaso')}: ${nomes[filtro.motivo]} ✕</button>` : '';
     main.querySelector('[data-lista]').innerHTML = visiveis.length ? itens(visiveis)
       : `<li class="vazio">${lista.length ? L('Nothing matches this search or filter.', 'Nada encontrado com essa busca ou filtro.', 'Nada coincide con la búsqueda o el filtro.') : L('No conversations yet. They appear here when a client writes on WhatsApp.', 'Nenhuma conversa ainda. Elas aparecem aqui quando um cliente escrever no WhatsApp.', 'Aún no hay conversaciones. Aparecen aquí cuando un cliente escribe por WhatsApp.')}<br>${lista.length ? `<button type="button" class="lnk" data-acao="limpar">${L('Clear search and filters', 'Limpar busca e filtros', 'Limpiar búsqueda y filtros')}</button>` : ''}</li>`;
   }
@@ -86,6 +91,7 @@
         <div class="lista-topo">
           <label class="busca">${U.icone('busca')}<span class="so-leitor">${L('Search conversations', 'Buscar conversas', 'Buscar conversaciones')}</span><input type="search" data-busca placeholder="${L('Name, phone or language', 'Nome, telefone ou idioma', 'Nombre, teléfono o idioma')}"></label>
           <div class="pills" data-pills></div>
+          <div data-motivo></div>
         </div>
         <ul class="lista" data-lista></ul>
       </section>
@@ -100,7 +106,8 @@
     });
     U.acoes({
       filtrar: (b) => { filtro.status = b.dataset.id; desenharLista(); },
-      limpar: () => { filtro.busca = ''; filtro.status = 'todas'; main.querySelector('[data-busca]').value = ''; desenharLista(); },
+      'sem-motivo': () => { filtro.motivo = ''; desenharLista(); },
+      limpar: () => { filtro.busca = ''; filtro.status = 'todas'; filtro.motivo = ''; main.querySelector('[data-busca]').value = ''; desenharLista(); },
     });
     A.ligarConversa(ctl);
     await recarregarLista();

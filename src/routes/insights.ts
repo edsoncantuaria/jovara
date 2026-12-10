@@ -2,7 +2,8 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import type { AiClient } from '../ai/types';
 import { findDemoBusiness } from '../data/businesses';
-import { isLang, type Lang } from '../domain/languages';
+import { BOT_TEXTS, greeting } from '../domain/bot-texts';
+import { isLang, LANGS, type Lang } from '../domain/languages';
 import type { Offer } from '../domain/engine';
 import type { Deps } from '../deps';
 import { allowAttempt } from '../lib/rate-limit';
@@ -62,6 +63,17 @@ export function reportRoutes(deps: Deps): Hono<AppEnv> {
       current: buildReport(deps, business, from, today),
       previous: buildReport(deps, business, addDays(from, -days), addDays(from, -1)),
       assumption: costAssumption(deps),
+    });
+  });
+
+  /** Textos fixos do menu, por idioma, para a tela de fluxo mostrar exatamente o que o cliente recebe. */
+  app.get('/bot-texts', (c) => {
+    const business = c.get('business');
+    const tone = business.assistantTone as Parameters<typeof greeting>[1];
+    return c.json({
+      texts: Object.fromEntries(
+        LANGS.map((lang) => [lang, { welcome: greeting(lang, tone, business.assistantName, business.name), person: BOT_TEXTS.person[lang], fallback: BOT_TEXTS.fallback[lang] }]),
+      ),
     });
   });
 

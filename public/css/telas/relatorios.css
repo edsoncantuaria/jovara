@@ -11,9 +11,9 @@
 .grafico .col-g>b{font-size:12px;color:var(--txt2)}
 .grafico i{display:block;width:100%;max-width:38px}
 .grafico i:first-of-type{border-radius:3px 3px 0 0}
-.c-en{background:var(--info-txt)}
-.c-es{background:var(--ok-txt)}
-.c-pt{background:var(--txt2)}
+.c-en{background:#7C9BFF}
+.c-es{background:#4CC38F}
+.c-pt{background:#F2EEE7}
 .eixo-g{display:flex;gap:clamp(3px,1.4vw,16px);padding-left:24px}
 .eixo-g span{flex:1;text-align:center;font-size:12px;color:var(--txt2)}
 .legenda{display:flex;flex-wrap:wrap;gap:16px;font-size:14px}
@@ -36,3 +36,10 @@
 .motivos li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-top:1px solid var(--linha)}
 .motivos b{font-size:20px;line-height:1.2}
 .motivos i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--info-txt);transform-origin:left}
+
+.numeros .delta{margin-top:6px;color:var(--txt);font-weight:600}
+.motivo-link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;color:inherit;text-decoration:none;min-height:var(--toque)}
+.motivo-link:hover span{text-decoration:underline}
+.motivos li{display:block;padding:0}
+.motivos li+li{border-top:1px solid var(--linha)}
+.motivo-link{padding:12px 0}
