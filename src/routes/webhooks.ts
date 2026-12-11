@@ -1,9 +1,11 @@
 import { Hono } from 'hono';
 import { fetchPayment, verifyWebhookSignature } from '../billing/mercadopago';
 import { findBusinessByWebhookKey } from '../data/businesses';
+import { applyReceipt } from '../data/messages';
 import type { Deps } from '../deps';
 import { providerFor } from '../providers';
 import { answerMetaChallenge, verifyMetaSignature } from '../providers/meta';
+import { verifyWahaSignature } from '../providers/waha';
 import { applyPayment } from '../services/billing';
 import { businessForMeta, handleInbound } from '../services/inbound';
 import { fail } from './http';
@@ -15,7 +17,18 @@ export function webhookRoutes(deps: Deps): Hono {
   app.post('/waha/:key', async (c) => {
     const business = findBusinessByWebhookKey(deps.db, c.req.param('key'));
     if (!business || business.provider !== 'waha') return fail(c, 404, 'not_found');
-    const messages = providerFor('waha').parseInbound(await c.req.json().catch(() => null));
+    const { hmacKey } = deps.config.waha;
+    if (!hmacKey) {
+      console.error('waha webhook refused: WAHA_HMAC_KEY is not set');
+      return fail(c, 503, 'not_configured');
+    }
+    const raw = await c.req.text();
+    if (!verifyWahaSignature(hmacKey, raw, c.req.header('x-webhook-hmac')))
+      return fail(c, 401, 'invalid_signature');
+    const payload = safeJson(raw);
+    for (const receipt of providerFor('waha').parseStatuses(payload))
+      applyReceipt(deps.db, business.id, receipt.externalId, receipt.status, deps.clock.now());
+    const messages = providerFor('waha').parseInbound(payload);
     for (const message of messages) await handleInbound(deps, business, message);
     return c.json({ ok: true, received: messages.length });
   });
@@ -29,7 +42,13 @@ export function webhookRoutes(deps: Deps): Hono {
     const raw = await c.req.text();
     if (!verifyMetaSignature(deps.config.meta.appSecret, raw, c.req.header('x-hub-signature-256')))
       return fail(c, 401, 'invalid_signature');
-    const messages = providerFor('meta').parseInbound(safeJson(raw));
+    const payload = safeJson(raw);
+    for (const receipt of providerFor('meta').parseStatuses(payload)) {
+      const business = businessForMeta(deps, receipt);
+      if (business)
+        applyReceipt(deps.db, business.id, receipt.externalId, receipt.status, deps.clock.now());
+    }
+    const messages = providerFor('meta').parseInbound(payload);
     for (const message of messages) {
       const business = businessForMeta(deps, message);
       if (business) await handleInbound(deps, business, message);

@@ -1,0 +1,4 @@
+ALTER TABLE messages ADD COLUMN delivered_at INTEGER;
+ALTER TABLE messages ADD COLUMN read_at INTEGER;
+ALTER TABLE messages ADD COLUMN failed_at INTEGER;
+ALTER TABLE invoices ADD COLUMN installments INTEGER NOT NULL DEFAULT 1;

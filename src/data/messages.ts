@@ -5,7 +5,7 @@ import { newId } from '../lib/crypto';
 
 export type Author = 'customer' | 'alba' | 'team' | 'note' | 'system';
 export type Source = 'faq' | 'schedule' | 'menu' | 'handoff' | 'ai';
-export type DeliveryState = 'none' | 'sent' | 'failed' | 'not_configured' | 'demo';
+export type DeliveryState = 'none' | 'sent' | 'failed' | 'not_configured';
 
 export interface Message {
   id: string;
@@ -141,3 +141,26 @@ export const getMessageOwner = (
     }
   );
 };
+
+const RECEIPT_SQL = {
+  delivered: 'delivered_at = COALESCE(delivered_at, :now)',
+  read: 'delivered_at = COALESCE(delivered_at, :now), read_at = COALESCE(read_at, :now)',
+  failed: "delivery = 'failed', failed_at = :now",
+} as const;
+
+/** Aplica o recibo do provedor à mensagem enviada; devolve `false` se ela não é deste negócio. */
+export function applyReceipt(
+  db: Db,
+  businessId: string,
+  externalId: string,
+  status: keyof typeof RECEIPT_SQL,
+  now: number,
+): boolean {
+  const result = db
+    .prepare(
+      `UPDATE messages SET ${RECEIPT_SQL[status]}
+       WHERE business_id = :businessId AND external_id = :externalId AND author != 'customer'`,
+    )
+    .run({ now, businessId, externalId });
+  return result.changes > 0;
+}

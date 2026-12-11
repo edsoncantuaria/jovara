@@ -44,3 +44,6 @@ export const hmacSha256Hex = (secret: string, data: string): string =>
   createHmac('sha256', secret).update(data).digest('hex');
 export const randomToken = (bytes = 32): string => randomBytes(bytes).toString('hex');
 export const newId = (): string => randomUUID();
+
+export const hmacSha512Hex = (secret: string, data: string): string =>
+  createHmac('sha512', secret).update(data).digest('hex');

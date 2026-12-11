@@ -95,7 +95,7 @@ function addMessage(
     body: message.text[lang],
     source: message.source,
     offer,
-    delivery: message.from === 'customer' ? 'none' : 'demo',
+    delivery: 'none',
     createdAt,
   });
   for (const other of LANGS)

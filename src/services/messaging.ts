@@ -1,17 +1,13 @@
 import type { Business } from '../data/businesses';
 import { touchConversation, type Conversation } from '../data/conversations';
 import type { Customer } from '../data/customers';
-import {
-  insertMessage,
-  saveTranslation,
-  type DeliveryState,
-  type NewMessage,
-} from '../data/messages';
+import { insertMessage, messageExists, saveTranslation, type NewMessage } from '../data/messages';
 import type { Offer } from '../domain/engine';
 import type { Lang } from '../domain/languages';
 import type { Deps } from '../deps';
 import { HOUR } from '../lib/time';
 import { providerFor } from '../providers';
+import type { Delivery } from '../providers/types';
 
 export const WINDOW_HOURS = 24;
 
@@ -31,17 +27,6 @@ export const needsTemplate = (
 ): boolean =>
   providerFor(business.provider).enforces24hWindow && windowHoursLeft(conversation, now) <= 0;
 
-/** Envia pelo provedor do negócio; negócio de demonstração nunca fala com o WhatsApp de verdade. */
-async function deliver(
-  deps: Deps,
-  business: Business,
-  customer: Customer,
-  run: (to: { phone: string; waId: string }) => Promise<DeliveryState>,
-): Promise<DeliveryState> {
-  if (business.isDemo) return 'demo';
-  return run({ phone: customer.phone, waId: customer.waId });
-}
-
 export interface Outgoing {
   author: 'alba' | 'team';
   text: string;
@@ -53,6 +38,8 @@ export interface Outgoing {
   authored?: { lang: Lang; text: string };
 }
 
+const recipient = (customer: Customer) => ({ phone: customer.phone, waId: customer.waId });
+
 export async function sendInConversation(
   deps: Deps,
   business: Business,
@@ -62,9 +49,7 @@ export async function sendInConversation(
 ): Promise<string> {
   const provider = providerFor(business.provider);
   const conn = { config: deps.config, phoneNumberId: business.phoneNumberId };
-  const delivery = await deliver(deps, business, customer, (to) =>
-    provider.sendText(conn, to, out.text),
-  );
+  const delivery = await provider.sendText(conn, recipient(customer), out.text);
   return recordOutgoing(deps, business, conversation, out, delivery);
 }
 
@@ -78,11 +63,14 @@ export async function sendTemplateInConversation(
   const provider = providerFor(business.provider);
   const conn = { config: deps.config, phoneNumberId: business.phoneNumberId };
   const language = customer.lang === 'pt' ? 'pt_BR' : customer.lang;
-  const delivery = await deliver(deps, business, customer, async (to) =>
-    provider.sendTemplate
-      ? provider.sendTemplate(conn, to, deps.config.meta.templateName, language)
-      : 'not_configured',
-  );
+  const delivery: Delivery = provider.sendTemplate
+    ? await provider.sendTemplate(
+        conn,
+        recipient(customer),
+        deps.config.meta.templateName,
+        language,
+      )
+    : { state: 'not_configured' };
   return recordOutgoing(
     deps,
     business,
@@ -97,9 +85,11 @@ function recordOutgoing(
   business: Business,
   conversation: Conversation,
   out: Outgoing,
-  delivery: DeliveryState,
+  delivery: Delivery,
 ): string {
   const now = deps.clock.now();
+  const { state, externalId } = delivery;
+  const known = externalId ? messageExists(deps.db, business.id, externalId) : false;
   const id = insertMessage(deps.db, {
     businessId: business.id,
     conversationId: conversation.id,
@@ -109,7 +99,8 @@ function recordOutgoing(
     source: out.source,
     offer: out.offer,
     bookingId: out.bookingId,
-    delivery,
+    delivery: state,
+    externalId: known ? undefined : externalId,
     createdAt: now,
   });
   if (out.authored && out.authored.lang !== out.lang)

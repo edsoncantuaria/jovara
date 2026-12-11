@@ -8,6 +8,7 @@ import {
   type Delivery,
   type InboundMessage,
   type Recipient,
+  type StatusUpdate,
   type WhatsappProvider,
 } from './types';
 
@@ -44,6 +45,7 @@ const webhook = z.object({
                 }),
               )
               .optional(),
+            statuses: z.array(z.object({ id: z.string(), status: z.string() })).optional(),
           }),
         }),
       ),
@@ -51,7 +53,9 @@ const webhook = z.object({
   ),
 });
 
-/** Só `messages[]` de texto; `statuses[]` (enviada, entregue, lida) e outros tipos são ignorados. */
+const sent = z.object({ messages: z.array(z.object({ id: z.string() })).min(1) });
+
+/** Só `messages[]` de texto; os recibos (`statuses[]`) saem por `parseMetaStatuses`. */
 export function parseMetaWebhook(payload: unknown): InboundMessage[] {
   const parsed = webhook.safeParse(payload);
   if (!parsed.success) return [];
@@ -79,6 +83,21 @@ export function parseMetaWebhook(payload: unknown): InboundMessage[] {
   return out;
 }
 
+/** Recibos `delivered`, `read` e `failed`; `sent` já é o estado gravado no envio. */
+export function parseMetaStatuses(payload: unknown): StatusUpdate[] {
+  const parsed = webhook.safeParse(payload);
+  if (!parsed.success) return [];
+  return parsed.data.entry.flatMap((entry) =>
+    entry.changes.flatMap(({ value }) =>
+      (value.statuses ?? []).flatMap((s) =>
+        s.status === 'delivered' || s.status === 'read' || s.status === 'failed'
+          ? [{ externalId: s.id, status: s.status, phoneNumberId: value.metadata.phone_number_id }]
+          : [],
+      ),
+    ),
+  );
+}
+
 /** `X-Hub-Signature-256: sha256=<HMAC-SHA256 do corpo cru com o app secret>`, em tempo constante. */
 export function verifyMetaSignature(
   appSecret: string | undefined,
@@ -102,7 +121,7 @@ export function answerMetaChallenge(
 
 async function postMessage(conn: Connection, message: Record<string, unknown>): Promise<Delivery> {
   const { accessToken, apiBase, graphVersion } = conn.config.meta;
-  if (!accessToken || !conn.phoneNumberId) return 'not_configured';
+  if (!accessToken || !conn.phoneNumberId) return { state: 'not_configured' };
   try {
     const response = await fetch(`${apiBase}/${graphVersion}/${conn.phoneNumberId}/messages`, {
       method: 'POST',
@@ -114,9 +133,11 @@ async function postMessage(conn: Connection, message: Record<string, unknown>): 
       }),
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
-    return response.ok ? 'sent' : 'failed';
+    if (!response.ok) return { state: 'failed' };
+    const body = sent.safeParse(await response.json().catch(() => null));
+    return { state: 'sent', externalId: body.success ? body.data.messages[0]?.id : undefined };
   } catch {
-    return 'failed';
+    return { state: 'failed' };
   }
 }
 
@@ -128,6 +149,7 @@ export const meta: WhatsappProvider = {
       config.meta.accessToken && config.meta.appSecret && config.meta.verifyToken && phoneNumberId,
     ),
   parseInbound: parseMetaWebhook,
+  parseStatuses: parseMetaStatuses,
   sendText: (conn, to: Recipient, text) =>
     postMessage(conn, { to: to.phone, type: 'text', text: { preview_url: false, body: text } }),
   sendTemplate: (conn, to: Recipient, name, language) =>

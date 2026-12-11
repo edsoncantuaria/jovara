@@ -1,7 +1,18 @@
 import type { Config } from '../config';
 
 export type ProviderId = 'waha' | 'meta';
-export type Delivery = 'sent' | 'failed' | 'not_configured';
+export interface Delivery {
+  state: 'sent' | 'failed' | 'not_configured';
+  /** Id da mensagem no provedor, usado para casar os recibos de entrega. */
+  externalId?: string;
+}
+
+/** Recibo de entrega que o provedor devolve sobre uma mensagem enviada. */
+export interface StatusUpdate {
+  externalId: string;
+  status: 'delivered' | 'read' | 'failed';
+  phoneNumberId?: string;
+}
 
 /** Mensagem de cliente já normalizada, igual para qualquer provedor. */
 export interface InboundMessage {
@@ -39,6 +50,7 @@ export interface WhatsappProvider {
   enforces24hWindow: boolean;
   isConfigured(conn: Connection): boolean;
   parseInbound(payload: unknown): InboundMessage[];
+  parseStatuses(payload: unknown): StatusUpdate[];
   sendText(conn: Connection, to: Recipient, text: string): Promise<Delivery>;
   sendTemplate?(conn: Connection, to: Recipient, name: string, language: string): Promise<Delivery>;
 }

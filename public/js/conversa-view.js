@@ -58,7 +58,6 @@
   const ENTREGA = {
     failed: L('Not delivered', 'Não entregue', 'No entregado'),
     not_configured: L('WhatsApp is not connected', 'WhatsApp não conectado', 'WhatsApp no conectado'),
-    demo: L('Demo: not sent to WhatsApp', 'Demonstração: não enviada ao WhatsApp', 'Demo: no enviada a WhatsApp'),
   };
   const autor = (m, c, boot) => {
     if (m.author === 'customer') return `${U.esc(primeiroNome(c.customer.name))} ${U.selo('neutro', m.lang.toUpperCase())}`;

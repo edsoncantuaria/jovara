@@ -47,7 +47,10 @@ function replyLanguage(business: Business, detected: Lang): Lang {
 }
 
 /** Rotas de entrada: resolve o negócio de uma mensagem da Meta pelo número que a recebeu. */
-export const businessForMeta = (deps: Deps, message: InboundMessage): Business | undefined =>
+export const businessForMeta = (
+  deps: Deps,
+  message: Pick<InboundMessage, 'phoneNumberId'>,
+): Business | undefined =>
   message.phoneNumberId ? findBusinessByPhoneNumberId(deps.db, message.phoneNumberId) : undefined;
 
 export async function handleInbound(
