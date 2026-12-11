@@ -7,20 +7,22 @@ import {
   listInvoices,
   markPartPaid,
   paymentKnown,
+  reopenPart,
   setPartCheckout,
   unpaidPartsOf,
   type Invoice,
+  type PartOwner,
 } from '../data/billing';
 import { updateBusiness, type Business } from '../data/businesses';
 import { inTransaction } from '../db/connection';
-import { PLANS, splitPayment, type SplitError } from '../domain/payment-plan';
+import { splitPayment, type SplitError } from '../domain/payment-plan';
 import type { Deps } from '../deps';
 import { allowAttempt } from '../lib/rate-limit';
 import { MINUTE } from '../lib/time';
 
 export const purchaseInput = z.object({
   planId: z.enum(['studio', 'team']),
-  mode: z.enum(['full', 'installments', 'half', 'partial']),
+  mode: z.enum(['full', 'card', 'installments', 'half', 'partial']),
   installments: z.number().int().optional(),
   partialCents: z.number().int().optional(),
 });
@@ -44,7 +46,7 @@ export async function purchase(
   business: Business,
   input: z.infer<typeof purchaseInput>,
 ): Promise<{ checkoutUrl: string; invoiceId: string } | { error: BillingError }> {
-  const plan = PLANS.find((p) => p.id === input.planId);
+  const plan = deps.config.plans.find((p) => p.id === input.planId);
   if (!plan) return { error: 'part_not_found' };
   const parts = splitPayment(plan.cents, input.mode, {
     installments: input.installments,
@@ -56,9 +58,10 @@ export async function purchase(
     deps.db,
     business.id,
     plan.id,
-    input.mode,
+    input.mode === 'card' ? 'full' : input.mode,
     parts,
     deps.clock.now(),
+    input.mode === 'card' ? input.installments : 1,
   );
   const first = listInvoices(deps.db, business.id).find((i) => i.id === invoiceId)?.parts[0];
   if (!first) return { error: 'part_not_found' };
@@ -81,18 +84,28 @@ export async function startCheckout(
     partId,
     title: `Alba · ${part.planId} · ${part.seq}`,
     amountCents: part.amountCents,
+    installments: part.installments,
   });
   if (!preference) return { error: 'checkout_unavailable' };
   setPartCheckout(deps.db, partId, preference.checkoutUrl);
   return { checkoutUrl: preference.checkoutUrl };
 }
 
-/** Aplica um pagamento aprovado (idempotente pelo id do provedor) e atualiza o status do plano. */
-export function applyPayment(deps: Deps, payment: MpPayment): 'applied' | 'duplicate' | 'ignored' {
-  if (payment.status !== 'approved') return 'ignored';
+const REVERSED = new Set(['refunded', 'charged_back', 'cancelled']);
+
+export type PaymentOutcome = 'applied' | 'reverted' | 'duplicate' | 'ignored';
+
+/** Aplica o estado do pagamento relido no provedor (idempotente pelo id) e atualiza o plano. */
+export function applyPayment(deps: Deps, payment: MpPayment): PaymentOutcome {
   const part = findPartForWebhook(deps.db, payment.externalReference);
-  if (!part || part.amountCents !== payment.amountCents) return 'ignored';
-  if (part.status === 'paid' || paymentKnown(deps.db, payment.id)) return 'duplicate';
+  if (!part) return 'ignored';
+  if (REVERSED.has(payment.status)) return revertPayment(deps, part, payment.id);
+  if (payment.status !== 'approved' || part.amountCents !== payment.amountCents) return 'ignored';
+  if (part.status === 'paid' || paymentKnown(deps.db, payment.id)) {
+    if (part.providerPaymentId !== payment.id)
+      console.error(`mercadopago: payment ${payment.id} charged an already paid part; refund it`);
+    return 'duplicate';
+  }
   inTransaction(deps.db, () => {
     markPartPaid(deps.db, part.partId, payment.id, deps.clock.now());
     const settled = unpaidPartsOf(deps.db, part.invoiceId) === 0;
@@ -102,4 +115,17 @@ export function applyPayment(deps: Deps, payment: MpPayment): 'applied' | 'dupli
     });
   });
   return 'applied';
+}
+
+function revertPayment(
+  deps: Deps,
+  part: PartOwner & { businessId: string },
+  paymentId: string,
+): PaymentOutcome {
+  if (part.status !== 'paid' || part.providerPaymentId !== paymentId) return 'ignored';
+  inTransaction(deps.db, () => {
+    reopenPart(deps.db, part.partId);
+    updateBusiness(deps.db, part.businessId, { plan_status: 'balance_due' });
+  });
+  return 'reverted';
 }

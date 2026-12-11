@@ -16,6 +16,8 @@ export interface Invoice {
   planId: string;
   totalCents: number;
   mode: PayMode;
+  /** Parcelas no cartão (1 = sem parcelamento). */
+  installments: number;
   createdAt: number;
   parts: InvoicePart[];
 }
@@ -23,7 +25,7 @@ export interface Invoice {
 type InvoiceRow = Omit<Invoice, 'parts'>;
 
 const INVOICE_COLUMNS =
-  'id, number, plan_id AS planId, total_cents AS totalCents, mode, created_at AS createdAt';
+  'id, number, plan_id AS planId, total_cents AS totalCents, mode, installments, created_at AS createdAt';
 const PART_COLUMNS = 'id, seq, amount_cents AS amountCents, status, paid_at AS paidAt';
 
 export function insertInvoice(
@@ -33,6 +35,7 @@ export function insertInvoice(
   mode: PayMode,
   parts: number[],
   now: number,
+  installments = 1,
 ): string {
   const id = newId();
   const next =
@@ -43,7 +46,7 @@ export function insertInvoice(
     )?.n ?? 1;
   run(
     db,
-    'INSERT INTO invoices (id, business_id, number, plan_id, total_cents, mode, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)',
+    'INSERT INTO invoices (id, business_id, number, plan_id, total_cents, mode, created_at, installments) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
     id,
     businessId,
     next,
@@ -51,6 +54,7 @@ export function insertInvoice(
     parts.reduce((a, b) => a + b, 0),
     mode,
     now,
+    installments,
   );
   parts.forEach((amount, i) =>
     run(
@@ -88,13 +92,18 @@ export interface PartOwner {
   amountCents: number;
   status: InvoicePart['status'];
   seq: number;
+  installments: number;
+  providerPaymentId: string | null;
 }
+
+const OWNER_COLUMNS = `p.id AS partId, i.id AS invoiceId, i.plan_id AS planId, p.amount_cents AS amountCents,
+  p.status, p.seq, i.installments, p.provider_payment_id AS providerPaymentId`;
 
 /** A parcela só é achada se a fatura for do negócio (autorização por dono). */
 export const findPart = (db: Db, businessId: string, partId: string): PartOwner | undefined =>
   one<PartOwner>(
     db,
-    `SELECT p.id AS partId, i.id AS invoiceId, i.plan_id AS planId, p.amount_cents AS amountCents, p.status, p.seq
+    `SELECT ${OWNER_COLUMNS}
      FROM invoice_parts p JOIN invoices i ON i.id = p.invoice_id WHERE p.id = ? AND i.business_id = ?`,
     partId,
     businessId,
@@ -106,7 +115,7 @@ export const findPartForWebhook = (
 ): (PartOwner & { businessId: string }) | undefined =>
   one<PartOwner & { businessId: string }>(
     db,
-    `SELECT p.id AS partId, i.id AS invoiceId, i.business_id AS businessId, i.plan_id AS planId, p.amount_cents AS amountCents, p.status, p.seq
+    `SELECT ${OWNER_COLUMNS}, i.business_id AS businessId
      FROM invoice_parts p JOIN invoices i ON i.id = p.invoice_id WHERE p.id = ?`,
     partId,
   );
@@ -148,3 +157,11 @@ export const unpaidPartsOf = (db: Db, invoiceId: string): number =>
     "SELECT COUNT(*) AS n FROM invoice_parts WHERE invoice_id = ? AND status != 'paid'",
     invoiceId,
   )?.n ?? 0;
+
+/** Estorno ou contestação: a parcela volta a ficar em aberto. */
+export const reopenPart = (db: Db, partId: string): void =>
+  run(
+    db,
+    "UPDATE invoice_parts SET status = 'open', provider_payment_id = NULL, paid_at = NULL, checkout_url = NULL WHERE id = ?",
+    partId,
+  );

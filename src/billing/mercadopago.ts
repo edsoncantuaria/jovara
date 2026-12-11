@@ -15,12 +15,21 @@ export interface MpPayment {
   amountCents: number;
 }
 
-export const isConfigured = (config: Config): boolean => Boolean(config.mercadopago.accessToken);
+/** Sem o segredo do webhook o pagamento seria cobrado e nunca confirmado: os dois são exigidos. */
+export const isConfigured = (config: Config): boolean =>
+  Boolean(config.mercadopago.accessToken && config.mercadopago.webhookSecret);
+
+/** Cobrança parcelada: só cartão de crédito, com até `installments` parcelas. */
+const cardOnly = (installments: number) => ({
+  installments,
+  default_installments: installments,
+  excluded_payment_types: ['debit_card', 'ticket', 'bank_transfer', 'atm'].map((id) => ({ id })),
+});
 
 /** Cria a preferência do Checkout Pro para uma parcela; `external_reference` é o id da parcela. */
 export async function createPreference(
   config: Config,
-  input: { partId: string; title: string; amountCents: number },
+  input: { partId: string; title: string; amountCents: number; installments: number },
 ): Promise<Preference | null> {
   const { accessToken, apiBase } = config.mercadopago;
   const response = await fetch(`${apiBase}/checkout/preferences`, {
@@ -36,6 +45,7 @@ export async function createPreference(
         },
       ],
       external_reference: input.partId,
+      ...(input.installments > 1 ? { payment_methods: cardOnly(input.installments) } : {}),
       notification_url: `${config.appUrl}/api/webhooks/mercadopago`,
       back_urls: {
         success: `${config.appUrl}/plano.html?pagamento=ok`,

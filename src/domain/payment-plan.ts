@@ -4,7 +4,8 @@ export const PLANS = [
 ] as const;
 
 export type PlanId = (typeof PLANS)[number]['id'];
-export type PayMode = 'full' | 'installments' | 'half' | 'partial';
+/** `card`: uma cobrança só, parcelada no cartão. As demais dividem o total em cobranças separadas. */
+export type PayMode = 'full' | 'card' | 'installments' | 'half' | 'partial';
 
 export const MIN_PART_CENTS = 5_000;
 export const MIN_INSTALLMENTS = 2;
@@ -32,11 +33,12 @@ export function splitPayment(
 ): number[] | { error: SplitError } {
   if (mode === 'full') return [total];
   if (mode === 'half') return divide(total, 2);
-  if (mode === 'installments') {
+  if (mode === 'installments' || mode === 'card') {
     const n = options.installments;
     const valid =
       Number.isInteger(n) && (n as number) >= MIN_INSTALLMENTS && (n as number) <= MAX_INSTALLMENTS;
-    return valid ? divide(total, n as number) : { error: 'invalid_installments' };
+    if (!valid) return { error: 'invalid_installments' };
+    return mode === 'card' ? [total] : divide(total, n as number);
   }
   const part = options.partialCents;
   const valid =

@@ -9,10 +9,12 @@
   };
   A.pagamento = {
     MINIMO,
-    /* modo: full | installments | half | partial. Devolve as partes ou null se o valor for inválido. */
+    /* modo: full | card | installments | half | partial. Devolve as partes ou null se o valor for inválido. */
     partes(total, modo, { parcelas = 2, valor = 0 } = {}) {
       if (modo === 'full') return [total];
-      if (modo === 'installments') return Number.isInteger(parcelas) && parcelas >= 2 && parcelas <= 12 ? dividir(total, parcelas) : null;
+      const parcelasOk = Number.isInteger(parcelas) && parcelas >= 2 && parcelas <= 12;
+      if (modo === 'card') return parcelasOk ? [total] : null;
+      if (modo === 'installments') return parcelasOk ? dividir(total, parcelas) : null;
       if (modo === 'half') return dividir(total, 2);
       return Number.isInteger(valor) && valor >= MINIMO && valor < total ? [valor, total - valor] : null;
     },
