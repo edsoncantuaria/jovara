@@ -4,6 +4,36 @@ All notable changes to Alba are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-11
+
+### Added
+
+- Deployment: multi-stage non-root Dockerfile with a data volume and health check,
+  `docker-compose.yml`, systemd units, Caddy and nginx examples, and a SQLite backup
+  script with a daily timer.
+- Credit card payment in 2–12 installments as a single charge.
+- Delivery, read and failure receipts from WAHA and the Meta Cloud API.
+- Refunds, chargebacks and cancellations reopen the paid installment.
+- Plan prices from `PLAN_STUDIO_CENTS` / `PLAN_TEAM_CENTS`.
+- Start-up warnings listing missing settings.
+
+### Changed
+
+- **Breaking:** the WAHA webhook requires an HMAC signature (`WAHA_HMAC_KEY`).
+- **Breaking:** payments require the Mercado Pago webhook secret as well as the token.
+- **Breaking:** email needs a sender (`SMTP_FROM` or `MAIL_FROM`) besides `SMTP_HOST`.
+- Every business sends through its real provider; the example business is no longer
+  simulated. The example seed is explicit, needs credentials chosen by the operator and
+  refuses to run on a server with WhatsApp credentials.
+- Forwarding headers are used for rate limits only with `TRUST_PROXY=1`.
+- Demonstration wording removed from the pages and the plan screen.
+
+### Fixed
+
+- Empty variables in an env file no longer break start-up.
+- A Meta phone number ID can belong to only one account.
+- The server ignores `ALBA_FIXED_NOW`, which exists for tests and screenshots only.
+
 ## [1.0.0] - 2026-12-10
 
 ### Added

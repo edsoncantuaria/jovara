@@ -26,18 +26,17 @@
 
 <p align="center">
   <a href="https://github.com/edsoncantuaria/alba/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-informational"></a>
-  <img alt="Testes: 200 (76 Vitest + 124 Playwright)" src="https://img.shields.io/badge/testes-200-informational">
+  <img alt="Testes: 218 (94 Vitest + 124 Playwright)" src="https://img.shields.io/badge/testes-218-informational">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-informational">
 </p>
 
 > [!IMPORTANT]
-> Tudo aqui roda com **dados fictícios** do estúdio de demonstração "Ateliê Horizonte"
-> (cerâmica em Paraty). Nada é enviado ao WhatsApp, nenhum modelo é cobrado sem chave de
-> API, e os preços dos planos são valores de demonstração, a confirmar. A Alba é um
-> produto funcionando de verdade, não um serviço de consultoria.
+> Uma instalação nova vem vazia e envia mensagens e cobranças reais pelos provedores que
+> você configurar. Nada é simulado: o que não estiver configurado falha de forma visível.
+> O estúdio "Ateliê Horizonte" das capturas é um exemplo fictício, carregado só a pedido.
 
 <p align="center">
-  <img src="docs/assets/preview.gif" alt="Landing da Alba: conforme você rola, a faixa do horizonte funciona como o relógio do dia de demonstração, movendo o sol das 9h às 18h" width="760">
+  <img src="docs/assets/preview.gif" alt="Landing da Alba: conforme você rola, a faixa do horizonte funciona como o relógio do dia de exemplo, movendo o sol das 9h às 18h" width="760">
 </p>
 
 ## O que é
@@ -55,8 +54,8 @@ o chat com um botão. Enquanto uma pessoa está no controle, a Alba fica quieta 
 quando a conversa for devolvida.
 
 É uma aplicação Node.js completa: contas próprias com recuperação de senha, acesso
-restrito ao dono dos dados, interface trilíngue, pagamento em parcelas com recibos e
-uma demonstração determinística que roda offline a partir de um clone limpo.
+restrito ao dono dos dados, interface trilíngue e pagamento parcelado no cartão ou em partes,
+com recibos.
 
 ### O que não é
 
@@ -65,30 +64,30 @@ uma demonstração determinística que roda offline a partir de um clone limpo.
 - Não é ferramenta de marketing em massa: sem campanhas nem disparos.
 - Não é ponte não oficial do WhatsApp: os provedores são WAHA (auto-hospedado) e a Meta
   Cloud API, ambos com webhooks verificados por assinatura.
-- Não é software de movimentação de dinheiro: os links de checkout do Mercado Pago são
-  gerados e confirmados por webhook, mas reembolsos são registrados como lembrete para a
-  equipe — o dinheiro volta por fora da Alba.
+- Não é processador de pagamento: o Mercado Pago cobra e confirma. Reembolsos de
+  reservas de clientes são lembretes para a equipe; o dinheiro volta por fora da Alba.
 
 ## Início rápido
 
 ```bash
 npm ci
-npm run seed:demo
-npm run dev
+cp .env.example .env   # preencha o que for usar
+npm run dev            # http://127.0.0.1:8788
 ```
 
-Abra `http://127.0.0.1:8788`. A conta de demonstração é criada pelo script de seed:
+Crie sua conta em `/entrar.html?modo=criar`. Ao subir, o servidor lista o que ainda falta
+configurar.
 
-```
-demo account created: demo@alba.test (password in the README)
+### Dados de exemplo (opcional)
+
+Para conhecer as telas com um estúdio fictício, escolha suas próprias credenciais e rode,
+numa instância **sem** credenciais de WhatsApp:
+
+```bash
+DEMO_EMAIL=voce@seudominio.com DEMO_PASSWORD='uma-senha-longa' npm run seed:demo
 ```
 
-Entre com **demo@alba.test / demo-alba-2026** (credenciais de demonstração só aqui e em
-`scripts/seed-demo.ts` — nunca exibidas em tela). A caixa de entrada abre com 37
-conversas, um dia agendado e a tela de plano, tudo fictício e derivado da mesma seed,
-com o relógio fixado em quinta-feira, 10 de dezembro de 2026, 14:30. Sem chaves de API,
-a assistente responde só pela lista aprovada e a tela de recuperação avisa que o
-servidor não consegue enviar e-mail — dois comportamentos honestos, ambos com teste.
+A página pública só oferece a caixa "pergunte você" quando essa conta de exemplo existe.
 
 ## Funcionalidades
 
@@ -138,6 +137,7 @@ servidor não consegue enviar e-mail — dois comportamentos honestos, ambos com
 | O rascunho do modelo que cita preço não aprovado nunca chega à cliente                                              | [`test/unit/domain.test.ts`](test/unit/domain.test.ts), [`test/integration/conversations.test.ts`](test/integration/conversations.test.ts) |
 | Segunda entrega do mesmo webhook é ignorada; chave errada é recusada                                                | [`test/integration/conversations.test.ts`](test/integration/conversations.test.ts)                                                         |
 | Sem rolagem horizontal em 390/768/1366/1440; sem violações sérias do axe; movimento reduzido desliga toda animação  | [`e2e/screens.spec.ts`](e2e/screens.spec.ts), [`e2e/behavior.spec.ts`](e2e/behavior.spec.ts)                                               |
+| Webhooks do WAHA e da Meta recusam requisição sem assinatura; recibos atualizam a mensagem                          | [`test/integration/webhooks.test.ts`](test/integration/webhooks.test.ts)                                                                   |
 
 ## Capturas
 
@@ -153,35 +153,106 @@ servidor não consegue enviar e-mail — dois comportamentos honestos, ambos com
 
 ## Requisitos
 
-- Node.js **22.13+** (usa o `node:sqlite` embutido)
-- npm (vem com o Node)
-- Chromium para o Playwright (instalado com `npx playwright install chromium`)
-- ffmpeg, opcional, só para regenerar o `docs/assets/preview.gif`
+- Node.js **22.13+** (usa o `node:sqlite` embutido) e npm, ou Docker com Compose
+- Um domínio com HTTPS em produção (os provedores só chamam webhooks `https`)
+- Chromium do Playwright (`npx playwright install chromium`) e, opcionalmente, ffmpeg
 
-## Instalação
+## Configuração
+
+Copie `.env.example` para `.env`. Valor vazio significa padrão ou desligado.
+
+| Variável                                                                                                                                            | O que é                                                                                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`                                                                                                                                           | Endereço público, ex.: `https://alba.seudominio.com`. Usado nos links de e-mail, webhooks e retornos de pagamento. Com `https`, o cookie de sessão sai `Secure`. |
+| `HOST`, `PORT`                                                                                                                                      | Onde o servidor escuta (padrão `127.0.0.1:8788`).                                                                                                                |
+| `DATABASE_FILE`                                                                                                                                     | Arquivo SQLite (padrão `data/alba.sqlite`).                                                                                                                      |
+| `COOKIE_SECURE`                                                                                                                                     | `1`/`0` para contrariar a escolha automática.                                                                                                                    |
+| `TRUST_PROXY`                                                                                                                                       | `1` atrás de proxy reverso, para o limite de taxa enxergar o IP do cliente. Vazio se o app é exposto direto.                                                     |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `SMTP_FROM`                                                                      | E-mail de recuperação de senha. Host e remetente são obrigatórios; porta 587 por padrão; `SMTP_SECURE=1` na porta 465.                                           |
+| `META_ACCESS_TOKEN`, `META_APP_SECRET`, `META_VERIFY_TOKEN`                                                                                         | Meta Cloud API.                                                                                                                                                  |
+| `META_TEMPLATE_NAME`, `META_GRAPH_VERSION`, `META_API_BASE`                                                                                         | Modelo aprovado (padrão `resume_conversation`) e ajustes da API.                                                                                                 |
+| `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION`, `WAHA_HMAC_KEY`                                                                                         | WAHA. A chave HMAC é obrigatória para aceitar mensagens recebidas.                                                                                               |
+| `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`, `MERCADOPAGO_API_BASE`                                                                    | Pagamentos. As duas credenciais são obrigatórias.                                                                                                                |
+| `PLAN_STUDIO_CENTS`, `PLAN_TEAM_CENTS`                                                                                                              | Preço anual dos planos em centavos de real (padrão `89000`, `169000`; mínimo `10000`).                                                                           |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_FALLBACK_MODEL`, `OPENROUTER_BASE_URL`, `OPENROUTER_USD_PER_M_IN`, `OPENROUTER_USD_PER_M_OUT` | Respostas e tradução por IA; os dois preços só alimentam a estimativa de custo.                                                                                  |
+| `DEMO_EMAIL`, `DEMO_PASSWORD`                                                                                                                       | Lidas apenas pelo `npm run seed:demo`.                                                                                                                           |
+
+### Como obter cada credencial
+
+- **SMTP**: seu provedor de e-mail. No Gmail, ligue a verificação em duas etapas e crie uma
+  _senha de app_; use `smtp.gmail.com`, porta `587`, seu endereço como usuário.
+- **Meta Cloud API**: em [developers.facebook.com](https://developers.facebook.com) crie um
+  app Business e adicione o _WhatsApp_. Token: um token permanente de _usuário do sistema_
+  com `whatsapp_business_messaging`. `META_APP_SECRET`: _Configurações do app → Básico_.
+  `META_VERIFY_TOKEN`: invente um (`openssl rand -hex 32`). Em _WhatsApp → Configuração_,
+  use `APP_URL/api/webhooks/meta` como URL de retorno com esse token e assine `messages`.
+  Cole o **ID do número de telefone** em Alba → Ajustes. Crie um modelo sem variáveis
+  chamado `resume_conversation` em `en`, `es` e `pt_BR` para respostas após 24 h.
+- **WAHA** (não oficial; o número pode ser bloqueado): rode o
+  [WAHA](https://waha.devlike.pro), use a chave de API dele em `WAHA_API_KEY`, gere
+  `WAHA_HMAC_KEY` com `openssl rand -hex 32` e configure o webhook da sessão com a URL
+  mostrada em Alba → Ajustes, eventos `message` e `message.ack`, e o mesmo valor como chave
+  HMAC. Uma sessão do WAHA atende um negócio.
+- **Mercado Pago**: em [Suas integrações](https://www.mercadopago.com.br/developers/panel/app)
+  copie o _Access token_ de produção. Em _Webhooks_, cadastre
+  `APP_URL/api/webhooks/mercadopago` para _Pagamentos_ e copie a _assinatura secreta_.
+  Os juros do parcelamento no cartão são definidos na sua conta Mercado Pago.
+- **OpenRouter**: crie uma chave com limite de gasto em
+  [openrouter.ai/keys](https://openrouter.ai/keys).
+
+## Deploy
+
+Um servidor, um arquivo SQLite, um operador. O cadastro é aberto a quem acessar o site.
+
+### Docker Compose
 
 ```bash
-git clone https://github.com/edsoncantuaria/alba.git
-cd alba
-npm ci
+git clone https://github.com/edsoncantuaria/alba.git && cd alba
+cp .env.example .env && chmod 600 .env   # defina APP_URL=https://seu-dominio e os provedores
+docker compose up -d --build
+curl http://127.0.0.1:8788/api/health
 ```
 
-Nenhum `.env` é preciso para rodar a demonstração. Copie `.env.example` para `.env`
-somente ao conectar provedores reais (OpenRouter, SMTP, WAHA/Meta, Mercado Pago); cada
-variável está documentada por nome nesse arquivo.
-
-## Rodar do código-fonte
+O app escuta só no loopback do host. Ponha HTTPS na frente com
+[`deploy/Caddyfile`](deploy/Caddyfile) (`sudo cp deploy/Caddyfile /etc/caddy/Caddyfile`,
+edite o domínio, `sudo systemctl reload caddy`) ou [`deploy/nginx.conf`](deploy/nginx.conf)
+com `certbot --nginx`.
 
 ```bash
-npm run seed:demo   # cria data/alba.sqlite com o estúdio fictício
-npm run dev         # http://127.0.0.1:8788 (modo watch)
-npm start           # sem watch
+# backup (agende no cron) e cópia para fora do servidor
+docker compose exec alba node --import tsx scripts/backup.ts /data/backups
+docker compose cp alba:/data/backups ./backups
+
+# restaurar
+docker compose stop alba
+docker compose run --rm alba sh -c 'cp /data/backups/ARQUIVO.sqlite /data/alba.sqlite && rm -f /data/alba.sqlite-wal /data/alba.sqlite-shm'
+docker compose start alba
+
+# atualizar
+git pull && docker compose up -d --build
 ```
 
-Conecte um provedor de WhatsApp apontando `WAHA_URL` (ou as variáveis da Meta) para a
-sua instância; os webhooks ficam em `/api/webhooks/waha` e `/api/webhooks/meta`. Defina
-`OPENROUTER_API_KEY` para a assistente rascunhar respostas livres — sem ela, o motor
-responde só pela lista aprovada, que é também o comportamento quando o modelo falha.
+### systemd numa VPS
+
+Com o Node.js 22 instalado em `/usr/bin/node`:
+
+```bash
+sudo useradd --system --home /var/lib/alba --shell /usr/sbin/nologin alba
+sudo git clone https://github.com/edsoncantuaria/alba.git /opt/alba
+cd /opt/alba && sudo npm ci --omit=dev
+sudo install -D -m 600 .env.example /etc/alba/alba.env
+sudoedit /etc/alba/alba.env   # APP_URL, DATABASE_FILE=/var/lib/alba/alba.sqlite, TRUST_PROXY=1, provedores
+sudo cp deploy/alba.service deploy/alba-backup.service deploy/alba-backup.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now alba alba-backup.timer
+journalctl -u alba -n 30
+```
+
+Depois configure o proxy reverso como acima. O backup roda todo dia em
+`/var/lib/alba/backups` (14 dias guardados); copie para outra máquina. Para restaurar:
+`sudo systemctl stop alba`, copie o backup sobre `alba.sqlite` (dono `alba`), apague
+`alba.sqlite-wal` e `alba.sqlite-shm` e inicie de novo. Para atualizar: `sudo git pull &&
+sudo npm ci --omit=dev && sudo systemctl restart alba`.
 
 ## Como testar
 
@@ -190,7 +261,7 @@ Os mesmos comandos do CI:
 ```bash
 npm run check        # typecheck + lint
 npm run format:check
-npm test             # 76 testes de unidade e integração
+npm test             # 94 testes de unidade e integração
 npm run test:e2e     # 124 testes Playwright em 390, 768, 1366 e 1440
 ```
 
@@ -227,18 +298,16 @@ de cada tela.
 
 ## Perguntas frequentes
 
-**Precisa de conta WhatsApp Business para experimentar?** Não. Rode o seed de
-demonstração: caixa, agenda e relatórios funcionam inteiramente offline. Provedor só é
-necessário para entrega real de mensagens.
+**Precisa de conta WhatsApp Business para experimentar?** Não. Carregue os dados de
+exemplo: caixa, agenda e relatórios funcionam sem provedor. As mensagens aparecem como não entregues.
 
 **Quanto custa a IA?** Sem `OPENROUTER_API_KEY`, nada — só a lista aprovada responde.
 Com ela, a tela de ajustes mostra o custo estimado por 100 mensagens a partir das
 variáveis de preço do `.env.example`; a estimativa é um cálculo, não uma medição, e o
 preço dos modelos muda.
 
-**Dá para usar num negócio real?** O código tem forma de produção (autenticação,
-isolamento, limites, webhooks verificados por assinatura), mas sai com dados fictícios
-e sem história de hospedagem: você roda no seu servidor e conecta seus provedores.
+**Dá para usar num negócio real?** Sim: siga o [Deploy](#deploy) no seu servidor e
+conecte seus provedores.
 
 **Por que a assistente passa tanta conversa para a equipe?** Por regra: reembolso,
 reclamação, qualquer coisa fora da lista aprovada. Passar quieta é recurso, não falha.
@@ -267,12 +336,11 @@ privadamente para o contato em [`SECURITY.md`](SECURITY.md).
 
 ## Privacidade
 
-Sem telemetria, sem analytics, sem requisição a terceiros em execução. O banco da
-demonstração é local (`data/alba.sqlite`, fora do git). Em produção, só os provedores
-que você configurar são tocados: seu provedor de WhatsApp, seu SMTP, o OpenRouter quando
+Sem telemetria e sem analytics. O banco é um arquivo local sob seu controle. Só os
+provedores que você configurar são tocados: seu provedor de WhatsApp, seu SMTP, o OpenRouter quando
 há chave e o Mercado Pago quando pagamentos estão ligados.
 
 ---
 
 Feito por Edson Cantuaria · [edsondev.com.br](https://edsondev.com.br). O Ateliê
-Horizonte, seus clientes e seus preços são fictícios.
+Horizonte e seus clientes são fictícios.

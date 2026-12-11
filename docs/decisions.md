@@ -76,3 +76,22 @@ The largest file outside seeds is `src/data/catalog.ts` (240 lines), also a text
   committed asset only when the decoded frames differ (md5) beyond raster noise
   (PSNR below 40 dB). Re-running `npm run screenshots` therefore leaves the tree clean
   unless the landing actually changed, in which case the updated GIF is committed once.
+
+## Production
+
+| Decision                                                                         | Instead of                    | Why                                                                                                             |
+| -------------------------------------------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| One container or systemd service plus a SQLite file                              | managed database              | One operator and low write volume; backup is one consistent file (`VACUUM INTO`)                                |
+| `tsx` as a runtime dependency                                                    | a compile step                | The sources use bundler-style imports; adding a build only for deploy would create a second way to run the code |
+| Reverse proxy on the host, app bound to loopback                                 | TLS inside the app            | Certificates are renewed by Caddy or certbot                                                                    |
+| A fail-closed answer for every unconfigured provider                             | simulated success             | Mail answers 503, payments answer 503 and create no receipt, messages show as not delivered                     |
+| WAHA webhook requires HMAC besides the secret path                               | secret path alone             | A leaked URL (logs, screenshots) must not be enough to inject messages                                          |
+| Card installments as one charge (`card`), next to split charges (`installments`) | replacing split charges       | The first is the card's own installment plan; the second is partial payment over time                           |
+| Receipts in `delivered_at`, `read_at`, `failed_at`                               | widening the `delivery` check | SQLite cannot alter a `CHECK` without rebuilding the table                                                      |
+| Example data only through `npm run seed:demo` with chosen credentials            | default account               | No published password exists on any installation                                                                |
+
+There is no Cloudflare D1 or `wrangler.toml` in this project: it runs on Node with a local
+SQLite file, so there is no database id to configure.
+
+Not covered: plans are charged and recorded, but their limits (people per plan) are not
+enforced by the application.

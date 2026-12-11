@@ -12,8 +12,7 @@ until a fix is released.
 
 ## Scope
 
-Alba is a self-hosted demo/production starting point for a WhatsApp assistant. The
-following are in scope:
+Alba is a self-hosted WhatsApp assistant. The following are in scope:
 
 - The HTTP server (`src/server.ts`, `src/routes/`): authentication, sessions, business
   data isolation, webhooks (WhatsApp WAHA/Meta, Mercado Pago), rate limiting.
@@ -22,17 +21,18 @@ following are in scope:
 
 ## Out of scope
 
-- Anything running on a machine you do not control (the demo intentionally runs with
-  external providers stubbed out and no secrets).
+- Anything running on a machine you do not control (the test suite runs against local
+  doubles of the external providers, with no secrets).
 - Reports that require access to a deployment with real credentials.
 
 ## Threat model in one paragraph
 
 Alba assumes a single operator per database file. Session cookies are `HttpOnly` and
-`SameSite=Lax` (`Secure` when `COOKIE_SECURE=1`). Writes require a JSON `Content-Type`
-and a same-origin `Origin`. Provider webhooks verify shared-secret HMAC signatures
-(WAHA/Meta `x-hub-signature-256`, Mercado Pago `x-signature`) and re-read payment state
-from the provider API before marking an installment paid. Sensitive routes (sign up,
-sign in, password recovery, insights export) are rate limited per IP. Passwords are
-salted and hashed with scrypt; password recovery links are single-use, expire, and
+`SameSite=Lax`, `Secure` when `APP_URL` is `https`. Writes require a JSON `Content-Type`
+and a same-origin `Origin`. Every provider webhook verifies the provider's signature in
+constant time and refuses requests without it: WAHA `X-Webhook-Hmac` (SHA-512), Meta
+`X-Hub-Signature-256`, Mercado Pago `x-signature`; payment state is re-read from the
+Mercado Pago API before anything changes. Sign up, sign in and password recovery are rate
+limited per client address (forwarding headers are trusted only with `TRUST_PROXY=1`).
+Passwords are salted and hashed with scrypt; recovery links are single-use, expire, and
 revoke existing sessions. Every business may only read and write rows that belong to it.
