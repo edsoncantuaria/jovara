@@ -1,6 +1,6 @@
 {
   "name": "alba",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Alba: a WhatsApp assistant for small service businesses, in English, Portuguese and Spanish, with FAQ, simple booking and handoff to a person.",
   "license": "MIT",
@@ -9,9 +9,9 @@
     "node": ">=22.13"
   },
   "scripts": {
-    "dev": "tsx watch src/server.ts",
-    "start": "tsx src/server.ts",
-    "seed:demo": "tsx scripts/seed-demo.ts",
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "start": "tsx --env-file-if-exists=.env src/server.ts",
+    "seed:demo": "tsx --env-file-if-exists=.env scripts/seed-demo.ts",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
@@ -20,12 +20,14 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "screenshots": "tsx scripts/screenshots.ts",
-    "measure": "python3 scripts/measure_code.py"
+    "measure": "python3 scripts/measure_code.py",
+    "backup": "tsx --env-file-if-exists=.env scripts/backup.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.14.0",
     "hono": "^4.8.0",
     "nodemailer": "^7.0.0",
+    "tsx": "^4.19.0",
     "zod": "^3.25.0"
   },
   "devDependencies": {
@@ -39,7 +41,6 @@
     "globals": "^16.2.0",
     "prettier": "^3.5.0",
     "smtp-server": "^3.13.6",
-    "tsx": "^4.19.0",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.33.0",
     "vitest": "^3.2.0"

@@ -7,10 +7,18 @@ import { createSmtpMailer } from '../src/mail/mailer';
 import { seedDemo } from '../src/seed/demo';
 
 const config = loadConfig();
+const email = process.env.DEMO_EMAIL;
+const password = process.env.DEMO_PASSWORD;
+if (!email || !password || password.length < 8) {
+  console.error('set DEMO_EMAIL and DEMO_PASSWORD (8 or more characters) to seed the example data');
+  process.exit(1);
+}
+if (config.waha.url || config.meta.accessToken) {
+  console.error('refusing to seed fictional clients on a server with WhatsApp credentials');
+  process.exit(1);
+}
 const db = openDatabase(config.databaseFile);
 migrate(db);
-const email = process.env.DEMO_EMAIL ?? 'demo@alba.test';
-const password = process.env.DEMO_PASSWORD ?? 'demo-alba-2026';
 const result = await seedDemo(
   {
     config,
@@ -23,6 +31,6 @@ const result = await seedDemo(
 );
 console.info(
   result === 'created'
-    ? `demo account created: ${email} (password in the README)`
-    : 'demo account already exists, nothing changed',
+    ? `example account created: ${email}`
+    : 'that account already exists, nothing changed',
 );

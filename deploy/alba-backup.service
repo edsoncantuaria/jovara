@@ -1,0 +1,13 @@
+[Unit]
+Description=Back up the Alba database
+
+[Service]
+Type=oneshot
+User=alba
+Group=alba
+WorkingDirectory=/opt/alba
+EnvironmentFile=/etc/alba/alba.env
+StateDirectory=alba
+UMask=0077
+ExecStart=/usr/bin/node --import tsx scripts/backup.ts /var/lib/alba/backups
+ExecStartPost=/usr/bin/find /var/lib/alba/backups -name 'alba-*.sqlite' -mtime +14 -delete

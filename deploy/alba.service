@@ -1,0 +1,23 @@
+[Unit]
+Description=Alba WhatsApp assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=alba
+Group=alba
+WorkingDirectory=/opt/alba
+EnvironmentFile=/etc/alba/alba.env
+ExecStart=/usr/bin/node --import tsx src/server.ts
+Restart=on-failure
+RestartSec=5
+StateDirectory=alba
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+# Replace alba.example.com with your domain. Caddy issues and renews the certificate.
+alba.example.com {
+	reverse_proxy 127.0.0.1:8788 {
+		header_up -CF-Connecting-IP
+	}
+}
