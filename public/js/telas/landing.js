@@ -1,5 +1,5 @@
 'use strict';
-/* Landing: troca de idioma sobre o HTML em inglês, tradução da equipe e perguntas ao motor da demo. */
+/* Landing: troca de idioma sobre o HTML em inglês, tradução da equipe e perguntas ao motor do negócio de exemplo. */
 (function (A) {
   const nos = [...document.querySelectorAll('[data-pt]')];
   const rotulados = [...document.querySelectorAll('[data-pt-label]')];
@@ -17,14 +17,14 @@
   let original = true;
   let pergunta = { texto: '¿Me devuelven el dinero si no puedo ir?', lingua: 'es' };
 
-  /* Alterna entre o que o cliente escreveu (inglês) e o que a equipe da demo lê (português). */
+  /* Alterna entre o que o cliente escreveu (inglês) e o que a equipe do exemplo lê (português). */
   function pintarTraducao() {
     const lingua = original ? 'en' : 'pt';
     traducao.firstChild.textContent = FRASES[lingua];
     traducao.lang = lingua;
     traducao.querySelector('span').textContent = lingua.toUpperCase();
   }
-  /* Pergunta de verdade ao servidor: só regras e respostas aprovadas da demonstração, sem modelo. */
+  /* Pergunta de verdade ao servidor: só regras e respostas aprovadas do exemplo, sem modelo. */
   async function responder() {
     const { texto, lingua } = pergunta;
     let corpo = '';
@@ -37,6 +37,14 @@
     }
     resposta.innerHTML = `<p class="fala cli chega" lang="${lingua}">${A.ui.esc(texto)}<span>${lingua.toUpperCase()}</span></p>${corpo}`;
   }
+  const pintarPrecos = () => document.querySelectorAll('[data-preco]').forEach((n) => { n.textContent = A.brl(Number(n.dataset.preco)).replace(/[.,]00$/, ''); });
+  /* Os preços são os do servidor; sem negócio de exemplo não há a quem perguntar. */
+  async function sincronizar() {
+    const { plans, example } = await A.api.get('/plans');
+    plans.forEach((p) => { document.querySelector(`[data-plano="${p.id}"]`).dataset.preco = p.cents; });
+    pintarPrecos();
+    if (!example) document.querySelectorAll('[data-pergunte] > :not([data-resposta])').forEach((n) => n.remove());
+  }
   function aplicar(lingua) {
     A.lang = lingua;
     document.documentElement.lang = lingua === 'pt' ? 'pt-BR' : lingua;
@@ -44,7 +52,7 @@
     rotulados.forEach((n) => n.setAttribute('aria-label', n.dataset[`${lingua}Label`]));
     campos.forEach((n) => { n.placeholder = n.dataset[`${lingua}Ph`]; });
     custo.textContent = A.usd(CUSTO_POR_100);
-    document.querySelectorAll('[data-preco]').forEach((n) => { n.textContent = A.brl(Number(n.dataset.preco)).replace(/[.,]00$/, ''); });
+    pintarPrecos();
     document.querySelectorAll('[data-lp]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lp === lingua));
     try { localStorage.setItem('alba:lang', lingua); } catch (e) { console.warn('storage', e.name); }
     A.vivo.pintar();
@@ -68,4 +76,5 @@
     pintarTraducao();
   });
   aplicar(A.lang);
+  sincronizar().catch((err) => console.warn('plans', err.code || err.name));
 })(window.Alba);
