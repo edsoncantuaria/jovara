@@ -86,7 +86,17 @@ const md5Decodificado = (file: string): string | null => {
 
 /* PSNR médio entre dois GIFs; null se o ffmpeg não conseguir comparar. */
 const psnr = (novo: string, atual: string): number | null => {
-  const r = spawnSync('ffmpeg', ['-i', novo, '-i', atual, '-lavfi', '[0:v][1:v]psnr', '-f', 'null', '-']);
+  const r = spawnSync('ffmpeg', [
+    '-i',
+    novo,
+    '-i',
+    atual,
+    '-lavfi',
+    '[0:v][1:v]psnr',
+    '-f',
+    'null',
+    '-',
+  ]);
   const m = r.stderr.toString().match(/average:(inf|[\d.]+)/);
   return m ? (m[1] === 'inf' ? Number.POSITIVE_INFINITY : Number(m[1])) : null;
 };
@@ -99,7 +109,9 @@ function conteudoEquivalente(candidato: string, atual: string): boolean {
   if (a !== null && a === md5Decodificado(atual)) return true;
   const p = psnr(candidato, atual);
   if (p === null) return false;
-  console.info(`preview.gif candidate PSNR vs committed asset: ${p.toFixed(1)} dB (threshold ${PSNR_MINIMO})`);
+  console.info(
+    `preview.gif candidate PSNR vs committed asset: ${p.toFixed(1)} dB (threshold ${PSNR_MINIMO})`,
+  );
   return p >= PSNR_MINIMO;
 }
 
@@ -218,7 +230,10 @@ try {
       /* animations: 'disabled' adianta transições e animações CSS ao estado final, então o
          quadro não depende do timing real (sem isso, a transição de escala das marcas de
          hora podia ser capturada no meio e o GIF nunca saía igual entre execuções). */
-      await page.screenshot({ path: join(frames, `f${String(i).padStart(3, '0')}.png`), animations: 'disabled' });
+      await page.screenshot({
+        path: join(frames, `f${String(i).padStart(3, '0')}.png`),
+        animations: 'disabled',
+      });
     }
     await context.close();
     mkdirSync(join(process.cwd(), 'docs', 'assets'), { recursive: true });
