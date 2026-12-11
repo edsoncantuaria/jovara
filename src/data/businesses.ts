@@ -42,6 +42,17 @@ export const findBusinessByPhoneNumberId = (db: Db, phoneNumberId: string): Busi
     phoneNumberId,
   );
 
+/** Um número da Meta pertence a um só negócio: é ele que roteia as mensagens recebidas. */
+export const phoneNumberTaken = (db: Db, phoneNumberId: string, exceptId: string): boolean =>
+  Boolean(
+    one(
+      db,
+      'SELECT 1 AS found FROM businesses WHERE phone_number_id = ? AND id != ?',
+      phoneNumberId,
+      exceptId,
+    ),
+  );
+
 export const findDemoBusiness = (db: Db): Business | undefined =>
   one<Business>(
     db,

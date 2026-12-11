@@ -29,11 +29,17 @@ export async function readBody<T>(
   return { response: c.json({ error: 'invalid_data', details }, 400) };
 }
 
-/** IP do cliente: o cabeçalho do túnel/proxy quando existe, senão o endereço da conexão. */
-export function clientIp(c: Context): string {
-  const forwarded =
-    c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for')?.split(',')[0]?.trim();
-  if (forwarded) return forwarded;
+/**
+ * IP do cliente. Os cabeçalhos são forjáveis, então só valem atrás de um proxy confiável: o
+ * último item de `x-forwarded-for` é o que o próprio proxy acrescentou.
+ */
+export function clientIp(c: Context, trustProxy: boolean): string {
+  if (trustProxy) {
+    const forwarded =
+      c.req.header('cf-connecting-ip') ||
+      c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim();
+    if (forwarded) return forwarded;
+  }
   try {
     return getConnInfo(c).remote.address ?? 'local';
   } catch {

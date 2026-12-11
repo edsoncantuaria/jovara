@@ -130,7 +130,14 @@ async function rehearse(
 export function demoRoutes(deps: Deps): Hono {
   const app = new Hono();
   app.post('/ask', async (c) => {
-    if (!allowAttempt(deps.db, `demo:${clientIp(c)}`, DEMO_RULE, deps.clock.now()))
+    if (
+      !allowAttempt(
+        deps.db,
+        `demo:${clientIp(c, deps.config.trustProxy)}`,
+        DEMO_RULE,
+        deps.clock.now(),
+      )
+    )
       return fail(c, 429, 'rate_limited');
     const body = await readBody(c, askInput);
     if ('response' in body) return body.response;

@@ -30,7 +30,7 @@ export function authRoutes(deps: Deps): Hono {
   app.post('/register', async (c) => {
     const body = await readBody(c, registerInput);
     if ('response' in body) return body.response;
-    const result = await register(deps, body.data, clientIp(c));
+    const result = await register(deps, body.data, clientIp(c, deps.config.trustProxy));
     if ('error' in result)
       return fail(c, result.error === 'rate_limited' ? 429 : 409, result.error);
     startSession(c, result.token);
@@ -40,7 +40,7 @@ export function authRoutes(deps: Deps): Hono {
   app.post('/login', async (c) => {
     const body = await readBody(c, loginInput);
     if ('response' in body) return body.response;
-    const result = await login(deps, body.data, clientIp(c));
+    const result = await login(deps, body.data, clientIp(c, deps.config.trustProxy));
     if ('error' in result)
       return fail(c, result.error === 'rate_limited' ? 429 : 401, result.error);
     startSession(c, result.token);
@@ -57,7 +57,7 @@ export function authRoutes(deps: Deps): Hono {
   app.post('/forgot', async (c) => {
     const body = await readBody(c, forgotInput);
     if ('response' in body) return body.response;
-    const result = await requestReset(deps, body.data.email, clientIp(c));
+    const result = await requestReset(deps, body.data.email, clientIp(c, deps.config.trustProxy));
     if (result === 'rate_limited') return fail(c, 429, result);
     if (result === 'mail_unavailable') return fail(c, 503, result);
     return c.json({ ok: true });

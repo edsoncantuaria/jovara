@@ -1,12 +1,11 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { isConfigured as paymentsConfigured } from '../billing/mercadopago';
-import { updateBusiness } from '../data/businesses';
+import { phoneNumberTaken, updateBusiness } from '../data/businesses';
 import { insertTeamMember, listServices, listTeam } from '../data/catalog';
 import { listCustomers } from '../data/customers';
 import { inTransaction } from '../db/connection';
 import { LANGS } from '../domain/languages';
-import { PLANS } from '../domain/payment-plan';
 import type { Deps } from '../deps';
 import { localParts } from '../lib/time';
 import { providerFor } from '../providers';
@@ -87,7 +86,7 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
         payments: paymentsConfigured(deps.config),
         mail: deps.mailer.configured,
       },
-      plans: PLANS,
+      plans: deps.config.plans,
     });
   });
 
@@ -98,6 +97,8 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
     const business = c.get('business');
     if ((d.opensHour ?? business.opensHour) >= (d.closesHour ?? business.closesHour))
       return fail(c, 400, 'invalid_hours');
+    if (d.phoneNumberId && phoneNumberTaken(deps.db, d.phoneNumberId, business.id))
+      return fail(c, 409, 'phone_number_taken');
     updateBusiness(deps.db, business.id, {
       name: d.name,
       city: d.city,

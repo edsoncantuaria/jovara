@@ -1,6 +1,8 @@
 import { serveStatic } from '@hono/node-server/serve-static';
 import { Hono } from 'hono';
 import { getCookie } from 'hono/cookie';
+import { findDemoBusiness } from './data/businesses';
+import { one } from './db/connection';
 import type { Deps } from './deps';
 import { accountRoutes } from './routes/account';
 import { authRoutes } from './routes/auth';
@@ -46,7 +48,14 @@ export function createApp(deps: Deps, publicDir = './public'): Hono {
     for (const [name, value] of Object.entries(SECURITY_HEADERS)) c.header(name, value);
   });
 
-  app.get('/api/health', (c) => c.json({ ok: true }));
+  app.get('/api/health', (c) => {
+    one(deps.db, 'SELECT 1 AS ok');
+    return c.json({ ok: true });
+  });
+  /* Preços da página pública; `example` diz se há negócio de exemplo para ela perguntar. */
+  app.get('/api/plans', (c) =>
+    c.json({ plans: deps.config.plans, example: Boolean(findDemoBusiness(deps.db)) }),
+  );
   app.use('/api/*', sameOriginOnly);
   app.route('/api/auth', authRoutes(deps));
   app.route('/api/demo', demoRoutes(deps));

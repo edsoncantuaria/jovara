@@ -15,7 +15,7 @@ export interface Mailer {
 
 export function createSmtpMailer(config: Config): Mailer {
   const { host, port, user, pass, secure, from } = config.mail;
-  if (!host) return { configured: false, send: async () => false };
+  if (!host || !from) return { configured: false, send: async () => false };
   const transport = nodemailer.createTransport({
     host,
     port,

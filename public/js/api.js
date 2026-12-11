@@ -48,6 +48,7 @@
     unauthenticated: ['Your session ended. Sign in again.', 'Sua sessão terminou. Entre de novo.', 'Tu sesión terminó. Entra de nuevo.'],
     slot_unavailable: ['That time was just taken. Pick another.', 'Esse horário acabou de ser ocupado. Escolha outro.', 'Ese horario acaba de ocuparse. Elige otro.'],
     not_configured: ['This is not set up on the server yet.', 'Isso ainda não está configurado no servidor.', 'Esto aún no está configurado en el servidor.'],
+    phone_number_taken: ['That phone number ID is already used by another account.', 'Esse ID de número já está em uso por outra conta.', 'Ese ID de número ya lo usa otra cuenta.'],
     invalid_data: ['Check the highlighted fields.', 'Confira os campos destacados.', 'Revisa los campos marcados.'],
   };
   A.erroTexto = (err) => {
