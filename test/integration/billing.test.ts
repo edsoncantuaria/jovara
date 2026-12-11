@@ -171,6 +171,24 @@ describe('payment webhook', () => {
     expect((await receipts(owner))[0]?.parts[0]?.status).toBe('paid');
   });
 
+  it('reopens the part when the money is refunded or charged back', async () => {
+    const { mp, h, owner, partId } = await pending();
+    const approved = {
+      status: 'approved',
+      external_reference: partId,
+      transaction_amount: 890,
+    };
+    mp.payments.set('5', approved);
+    await webhook(h, '5');
+    mp.payments.set('5', { ...approved, status: 'charged_back' });
+    expect(await (await webhook(h, '5')).json()).toMatchObject({ result: 'reverted' });
+    expect((await receipts(owner))[0]?.parts[0]?.status).toBe('open');
+    expect(
+      (await owner.get<{ business: { planStatus: string } }>('/api/bootstrap')).body.business
+        .planStatus,
+    ).toBe('balance_due');
+  });
+
   it('does not accept a pending payment as paid', async () => {
     const { mp, h, owner, partId } = await pending();
     mp.payments.set('4', {

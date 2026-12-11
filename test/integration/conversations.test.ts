@@ -1,5 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { Client, harnessWithDemo, loginDemo, NOW, registerClient } from '../helpers';
+import {
+  Client,
+  harnessWithDemo,
+  loginDemo,
+  NOW,
+  registerClient,
+  WAHA_HMAC_KEY,
+  wahaPost,
+} from '../helpers';
 
 interface MessageBody {
   id: string;
@@ -34,7 +42,7 @@ interface ListBody {
 afterEach(() => vi.unstubAllGlobals());
 
 async function wahaSetup() {
-  const h = await harnessWithDemo();
+  const h = await harnessWithDemo({ WAHA_HMAC_KEY });
   const demo = await loginDemo(h);
   await demo.put('/api/business', { provider: 'waha' });
   const { connection } = (await demo.get<{ connection: { webhookUrl: string } }>('/api/bootstrap'))
@@ -42,19 +50,15 @@ async function wahaSetup() {
   const path = new URL(connection.webhookUrl).pathname;
   let seq = 0;
   const customerSays = (text: string, from = '5521999990000@c.us', id = `wamid-${(seq += 1)}`) =>
-    h.app.request(`http://alba.test${path}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        event: 'message',
-        payload: {
-          id,
-          from,
-          body: text,
-          timestamp: Date.parse(NOW) / 1000,
-          _data: { pushName: 'Visitante' },
-        },
-      }),
+    wahaPost(h.app, path, {
+      event: 'message',
+      payload: {
+        id,
+        from,
+        body: text,
+        timestamp: Date.parse(NOW) / 1000,
+        _data: { pushName: 'Visitante' },
+      },
     });
   const conversation = async (phone = '5521999990000') => {
     const list = (await demo.get<ListBody>('/api/conversations?lang=en')).body.conversations;
@@ -188,7 +192,7 @@ describe('the team side', () => {
     expect(sent.status).toBe(200);
     const mine = await conversation();
     expect(mine.conversation.status).toBe('mine');
-    expect(mine.messages.at(-1)).toMatchObject({ author: 'team', delivery: 'demo' });
+    expect(mine.messages.at(-1)).toMatchObject({ author: 'team', delivery: 'not_configured' });
     expect((await demo.post(`/api/conversations/${id}/return`)).status).toBe(200);
     expect((await conversation()).conversation.status).toBe('alba');
     expect((await conversation()).messages.filter((m) => m.author === 'system')).toHaveLength(2);
@@ -310,20 +314,20 @@ describe('sending through the provider', () => {
       calls.push({ url, body: String(init.body), key: new Headers(init.headers).get('x-api-key') });
       return new Response('{}', { status: 201 });
     });
-    const h = await harnessWithDemo({ WAHA_URL: 'http://waha.local:3000', WAHA_API_KEY: 'k-test' });
+    const h = await harnessWithDemo({
+      WAHA_URL: 'http://waha.local:3000',
+      WAHA_API_KEY: 'k-test',
+      WAHA_HMAC_KEY,
+    });
     const owner = await registerClient(h, 'sender@example.com');
     await owner.put('/api/business', { provider: 'waha' });
     const key = new URL(
       (await owner.get<{ connection: { webhookUrl: string } }>('/api/bootstrap')).body.connection
         .webhookUrl,
     ).pathname;
-    await h.app.request(`http://alba.test${key}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        event: 'message',
-        payload: { id: 'a1', from: '5511988887777@c.us', body: 'hi' },
-      }),
+    await wahaPost(h.app, key, {
+      event: 'message',
+      payload: { id: 'a1', from: '5511988887777@c.us', body: 'hi' },
     });
     expect(calls).toHaveLength(1);
     expect(calls[0]).toMatchObject({ url: 'http://waha.local:3000/api/sendText', key: 'k-test' });
@@ -336,17 +340,13 @@ describe('sending through the provider', () => {
 
   it('marks the message as not delivered when the provider is down', async () => {
     vi.stubGlobal('fetch', async () => new Response('boom', { status: 500 }));
-    const h = await harnessWithDemo({ WAHA_URL: 'http://waha.local:3000' });
+    const h = await harnessWithDemo({ WAHA_URL: 'http://waha.local:3000', WAHA_HMAC_KEY });
     const owner = await registerClient(h, 'sender@example.com');
     await owner.put('/api/business', { provider: 'waha' });
     const key = new URL((await bootstrapConnection(owner)).webhookUrl).pathname;
-    await h.app.request(`http://alba.test${key}`, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        event: 'message',
-        payload: { id: 'a1', from: '5511988887777@c.us', body: 'hi' },
-      }),
+    await wahaPost(h.app, key, {
+      event: 'message',
+      payload: { id: 'a1', from: '5511988887777@c.us', body: 'hi' },
     });
     const list = (await owner.get<ListBody>('/api/conversations?lang=en')).body.conversations;
     const detail = (await owner.get<ConversationBody>(`/api/conversations/${list[0]?.id}?lang=en`))

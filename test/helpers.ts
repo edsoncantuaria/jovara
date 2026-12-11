@@ -1,6 +1,7 @@
 import type { Hono } from 'hono';
 import type { AiClient, AiResult, OpenQuestion } from '../src/ai/types';
 import { createApp } from '../src/app';
+import { createHmac } from 'node:crypto';
 import { fixedClock } from '../src/clock';
 import { loadConfig } from '../src/config';
 import { openDatabase } from '../src/db/connection';
@@ -13,6 +14,20 @@ import { seedDemo } from '../src/seed/demo';
 export const NOW = '2026-12-10T14:30:00-03:00';
 export const DEMO_EMAIL = 'demo@alba.test';
 export const DEMO_PASSWORD = 'demo-alba-2026';
+export const WAHA_HMAC_KEY = 'test-waha-hmac';
+
+/** Entrega um evento do WAHA como o provedor faz: corpo cru assinado com HMAC-SHA512. */
+export const wahaPost = (app: Hono, path: string, event: unknown, key = WAHA_HMAC_KEY) => {
+  const body = JSON.stringify(event);
+  return app.request(`http://alba.test${path}`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-webhook-hmac': createHmac('sha512', key).update(body).digest('hex'),
+    },
+    body,
+  });
+};
 
 const usage = { model: 'test-model', tokensIn: 100, tokensOut: 20, costUsd: 0.000006 };
 

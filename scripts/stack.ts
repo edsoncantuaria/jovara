@@ -20,6 +20,7 @@ export const FIXED_NOW = '2026-12-10T14:30:00-03:00';
 export const DEMO_EMAIL = 'demo@alba.test';
 export const DEMO_PASSWORD = 'demo-alba-2026';
 export const MP_WEBHOOK_SECRET = 'e2e-webhook-secret';
+export const WAHA_HMAC_KEY = 'e2e-waha-hmac';
 
 export interface Stack {
   baseUrl: string;
@@ -56,6 +57,7 @@ function createStub(appUrl: () => string, mails: Array<{ to: string; text: strin
     { status: string; external_reference: string; transaction_amount: number }
   >();
   let nextPayment = 9000;
+  let nextMessage = 0;
 
   return createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://stub');
@@ -126,7 +128,8 @@ function createStub(appUrl: () => string, mails: Array<{ to: string; text: strin
         usage: { prompt_tokens: 300, completion_tokens: 5 },
       });
     }
-    if (req.method === 'POST' && path === '/api/sendText') return json(res, { id: 'sent' }, 201);
+    if (req.method === 'POST' && path === '/api/sendText')
+      return json(res, { id: `true_sent_${(nextMessage += 1)}` }, 201);
     return json(res, { error: 'not_found' }, 404);
   });
 }
@@ -177,7 +180,9 @@ export async function startStack(options: {
     OPENROUTER_BASE_URL: stubUrl,
     SMTP_HOST: '127.0.0.1',
     SMTP_PORT: String(smtpPort),
+    SMTP_FROM: 'Alba <no-reply@alba.test>',
     WAHA_URL: stubUrl,
+    WAHA_HMAC_KEY,
     MERCADOPAGO_ACCESS_TOKEN: 'stub-token',
     MERCADOPAGO_WEBHOOK_SECRET: MP_WEBHOOK_SECRET,
     MERCADOPAGO_API_BASE: stubUrl,

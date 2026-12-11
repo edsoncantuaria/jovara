@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto';
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 
 export const DEMO_EMAIL = 'demo@alba.test';
@@ -50,18 +51,23 @@ export async function inboundWhatsapp(
   webhookUrl: string,
   input: { phone: string; name: string; text: string; id: string },
 ): Promise<void> {
-  const response = await request.post(webhookUrl, {
-    data: {
-      event: 'message',
-      payload: {
-        id: input.id,
-        timestamp: Math.floor(Date.parse('2026-12-10T14:30:00-03:00') / 1000),
-        from: `${input.phone}@c.us`,
-        fromMe: false,
-        body: input.text,
-        _data: { pushName: input.name },
-      },
+  const data = JSON.stringify({
+    event: 'message',
+    payload: {
+      id: input.id,
+      timestamp: Math.floor(Date.parse('2026-12-10T14:30:00-03:00') / 1000),
+      from: `${input.phone}@c.us`,
+      fromMe: false,
+      body: input.text,
+      _data: { pushName: input.name },
     },
+  });
+  const response = await request.post(webhookUrl, {
+    headers: {
+      'content-type': 'application/json',
+      'x-webhook-hmac': createHmac('sha512', 'e2e-waha-hmac').update(data).digest('hex'),
+    },
+    data,
   });
   expect(response.ok()).toBeTruthy();
 }
