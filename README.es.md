@@ -1,14 +1,14 @@
 <a id="readme-top"></a>
 
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="Logo de Alba: un sol apoyado en la línea del horizonte" width="160">
+  <img src="docs/assets/logo.svg" alt="Logo de Trivon: un sol apoyado en la línea del horizonte" width="160">
 </p>
 
-<h1 align="center">Alba</h1>
+<h1 align="center">Trivon</h1>
 
 <p align="center">
-  <strong>La asistente de WhatsApp que responde en el idioma de tu cliente y deja la reserva en tu día.</strong><br>
-  Para estudios, guías y talleres pequeños que atienden a turistas y clientes locales — con preguntas frecuentes, agendado simple y una persona que toma el control cuando importa.
+  <strong>El asistente de WhatsApp con IA trilingüe (inglés, portugués, español) que responde en el idioma del visitante y deja la reserva en tu día.</strong><br>
+  Para turismo, hotelería y negocios que atienden a extranjeros — con preguntas frecuentes, agendado simple y una persona que toma el control cuando importa.
 </p>
 
 <p align="center">
@@ -36,14 +36,15 @@
 > El estudio "Ateliê Horizonte" de las capturas es un ejemplo ficticio, cargado solo a pedido.
 
 <p align="center">
-  <img src="docs/assets/preview.gif" alt="Landing de Alba: al desplazarte, la franja del horizonte funciona como el reloj del día de ejemplo, moviendo el sol de 9:00 a 18:00" width="760">
+  <img src="docs/assets/preview.gif" alt="Landing de Trivon: al desplazarte, la franja del horizonte funciona como el reloj del día de ejemplo, moviendo el sol de 9:00 a 18:00" width="760">
 </p>
 
 ## Qué es
 
-Alba es una asistente de WhatsApp para negocios que pierden reservas por idioma y por
+Trivon es un asistente de WhatsApp para turismo, hotelería y otros negocios que atienden a
+extranjeros y pierden reservas por idioma y por
 horario: la cliente escribe en español a medianoche, el dueño responde horas después en
-el idioma equivocado, y el horario ya se fue. Alba lee el mensaje, responde desde una
+el idioma equivocado, y el horario ya se fue. Trivon lee el mensaje, responde desde una
 lista aprobada en el idioma de la cliente, ofrece los horarios libres de la agenda real,
 reserva el que ella elija y pasa la conversación a una persona siempre que la pregunta
 no esté en la lista aprobada — reembolsos, quejas, cualquier cosa con dinero o
@@ -51,7 +52,7 @@ sentimiento.
 
 El equipo lee cada mensaje traducido, con el original a un toque, responde en su propio
 idioma, revisa la vista previa traducida antes de enviar (o edita la traducción
-directamente) y toma el chat con un botón. Mientras una persona está al mando, Alba
+directamente) y toma el chat con un botón. Mientras una persona está al mando, Trivon
 guarda silencio y vuelve cuando la conversación se le devuelve.
 
 Es una aplicación Node.js completa: cuentas propias con recuperación de contraseña,
@@ -60,13 +61,15 @@ o en partes, con recibos.
 
 ### Qué no es
 
+- No es un bot simple de menú de barrio ni un vendedor multicanal con embudo: un canal
+  (WhatsApp), tres idiomas, preguntas frecuentes, agendado simple y paso a una persona.
 - No es un constructor de bots sin código: las respuestas aprobadas y el flujo del menú
   se editan en el producto, pero no hay lienzo de arrastrar y soltar.
 - No es una herramienta de marketing masivo: sin campañas ni envíos masivos.
 - No es un puente no oficial de WhatsApp: los proveedores son WAHA (autoalojado) y la
   Meta Cloud API, ambos con webhooks verificados por firma.
 - No es un procesador de pagos: Mercado Pago cobra y confirma. Los reembolsos de
-  reservas de clientes son recordatorios para el equipo; el dinero se devuelve por fuera de Alba.
+  reservas de clientes son recordatorios para el equipo; el dinero se devuelve por fuera de Trivon.
 
 ## Inicio rápido
 
@@ -107,14 +110,14 @@ La página pública solo ofrece la caja "pregunta tú" cuando existe esa cuenta 
 ## Qué hace
 
 - **Bandeja**: tres columnas (lista, conversación, ficha de la cliente), filtros de no
-  leídas, esperando al equipo, con Alba, conmigo y resueltas, búsqueda por nombre,
+  leídas, esperando al equipo, con Trivon, conmigo y resueltas, búsqueda por nombre,
   teléfono e idioma, notas internas, respuestas rápidas, adjuntos por nombre de archivo.
 - **Agenda**: un horizonte por persona y por día, solo horas enteras libres, el horario
   confirmado sube a la línea, reserva manual desde el mostrador.
 - **Automatización**: respuestas aprobadas con palabras clave por idioma, servicios con
   duración, precio aprobado, capacidad y responsable, un flujo de menú que la cliente
   recorre por número y una pantalla de ensayo que ejecuta el motor real.
-- **Informes**: reservas hechas por Alba, valor reservado a precio de lista, tasa de
+- **Informes**: reservas hechas por Trivon, valor reservado a precio de lista, tasa de
   resolución, motivos del traspaso que abren la bandeja filtrada, mensajes por idioma
   con comparación de períodos y exportación CSV.
 - **Pagos**: dos planes anuales (Studio, Team), al contado / 2–12 cuotas / mitad ahora /
@@ -163,21 +166,21 @@ La página pública solo ofrece la caja "pregunta tú" cuando existe esa cuenta 
 
 Copia `.env.example` a `.env`. Un valor vacío significa por defecto o apagado.
 
-| Variable                                                                                                                                            | Qué es                                                                                                                                                                |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                                                                                                                                           | Dirección pública, p. ej. `https://alba.tudominio.com`. Se usa en los enlaces de correo, webhooks y retornos de pago. Con `https`, la cookie de sesión sale `Secure`. |
-| `HOST`, `PORT`                                                                                                                                      | Dónde escucha el servidor (por defecto `127.0.0.1:8788`).                                                                                                             |
-| `DATABASE_FILE`                                                                                                                                     | Archivo SQLite (por defecto `data/alba.sqlite`).                                                                                                                      |
-| `COOKIE_SECURE`                                                                                                                                     | `1`/`0` para cambiar la elección automática.                                                                                                                          |
-| `TRUST_PROXY`                                                                                                                                       | `1` detrás de un proxy inverso, para que el límite de tasa vea la IP del cliente. Vacío si la app está expuesta directamente.                                         |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `SMTP_FROM`                                                                      | Correo de recuperación de contraseña. Host y remitente son obligatorios; puerto 587 por defecto; `SMTP_SECURE=1` en el puerto 465.                                    |
-| `META_ACCESS_TOKEN`, `META_APP_SECRET`, `META_VERIFY_TOKEN`                                                                                         | Meta Cloud API.                                                                                                                                                       |
-| `META_TEMPLATE_NAME`, `META_GRAPH_VERSION`, `META_API_BASE`                                                                                         | Plantilla aprobada (por defecto `resume_conversation`) y ajustes de la API.                                                                                           |
-| `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION`, `WAHA_HMAC_KEY`                                                                                         | WAHA. La clave HMAC es obligatoria para aceptar mensajes entrantes.                                                                                                   |
-| `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`, `MERCADOPAGO_API_BASE`                                                                    | Pagos. Las dos credenciales son obligatorias.                                                                                                                         |
-| `PLAN_STUDIO_CENTS`, `PLAN_TEAM_CENTS`                                                                                                              | Precio anual de los planes en centavos de real (por defecto `89000`, `169000`; mínimo `10000`).                                                                       |
-| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_FALLBACK_MODEL`, `OPENROUTER_BASE_URL`, `OPENROUTER_USD_PER_M_IN`, `OPENROUTER_USD_PER_M_OUT` | Respuestas y traducción con IA; los dos precios solo alimentan la estimación de costo.                                                                                |
-| `DEMO_EMAIL`, `DEMO_PASSWORD`                                                                                                                       | Solo las lee `npm run seed:demo`.                                                                                                                                     |
+| Variable                                                                                                                                            | Qué es                                                                                                                                                                  |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`                                                                                                                                           | Dirección pública, p. ej. `https://trivon.tudominio.com`. Se usa en los enlaces de correo, webhooks y retornos de pago. Con `https`, la cookie de sesión sale `Secure`. |
+| `HOST`, `PORT`                                                                                                                                      | Dónde escucha el servidor (por defecto `127.0.0.1:8788`).                                                                                                               |
+| `DATABASE_FILE`                                                                                                                                     | Archivo SQLite (por defecto `data/alba.sqlite`).                                                                                                                        |
+| `COOKIE_SECURE`                                                                                                                                     | `1`/`0` para cambiar la elección automática.                                                                                                                            |
+| `TRUST_PROXY`                                                                                                                                       | `1` detrás de un proxy inverso, para que el límite de tasa vea la IP del cliente. Vacío si la app está expuesta directamente.                                           |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `SMTP_FROM`                                                                      | Correo de recuperación de contraseña. Host y remitente son obligatorios; puerto 587 por defecto; `SMTP_SECURE=1` en el puerto 465.                                      |
+| `META_ACCESS_TOKEN`, `META_APP_SECRET`, `META_VERIFY_TOKEN`                                                                                         | Meta Cloud API.                                                                                                                                                         |
+| `META_TEMPLATE_NAME`, `META_GRAPH_VERSION`, `META_API_BASE`                                                                                         | Plantilla aprobada (por defecto `resume_conversation`) y ajustes de la API.                                                                                             |
+| `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION`, `WAHA_HMAC_KEY`                                                                                         | WAHA. La clave HMAC es obligatoria para aceptar mensajes entrantes.                                                                                                     |
+| `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`, `MERCADOPAGO_API_BASE`                                                                    | Pagos. Las dos credenciales son obligatorias.                                                                                                                           |
+| `PLAN_STUDIO_CENTS`, `PLAN_TEAM_CENTS`                                                                                                              | Precio anual de los planes en centavos de real (por defecto `89000`, `169000`; mínimo `10000`).                                                                         |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_FALLBACK_MODEL`, `OPENROUTER_BASE_URL`, `OPENROUTER_USD_PER_M_IN`, `OPENROUTER_USD_PER_M_OUT` | Respuestas y traducción con IA; los dos precios solo alimentan la estimación de costo.                                                                                  |
+| `DEMO_EMAIL`, `DEMO_PASSWORD`                                                                                                                       | Solo las lee `npm run seed:demo`.                                                                                                                                       |
 
 ### Cómo obtener cada credencial
 
@@ -188,12 +191,12 @@ Copia `.env.example` a `.env`. Un valor vacío significa por defecto o apagado.
   `whatsapp_business_messaging`. `META_APP_SECRET`: _Configuración de la app → Básica_.
   `META_VERIFY_TOKEN`: invéntalo (`openssl rand -hex 32`). En _WhatsApp → Configuración_,
   usa `APP_URL/api/webhooks/meta` como URL de devolución con ese token y suscribe
-  `messages`. Pega el **ID del número de teléfono** en Alba → Ajustes. Crea una plantilla
+  `messages`. Pega el **ID del número de teléfono** en Trivon → Ajustes. Crea una plantilla
   sin variables llamada `resume_conversation` en `en`, `es` y `pt_BR` para respuestas tras 24 h.
 - **WAHA** (no oficial; el número puede ser bloqueado): ejecuta
   [WAHA](https://waha.devlike.pro), usa su clave de API en `WAHA_API_KEY`, genera
   `WAHA_HMAC_KEY` con `openssl rand -hex 32` y configura el webhook de la sesión con la URL
-  que muestra Alba → Ajustes, eventos `message` y `message.ack`, y el mismo valor como clave
+  que muestra Trivon → Ajustes, eventos `message` y `message.ack`, y el mismo valor como clave
   HMAC. Una sesión de WAHA atiende un negocio.
 - **Mercado Pago**: en [Tus integraciones](https://www.mercadopago.com.br/developers/panel/app)
   copia el _Access token_ de producción. En _Webhooks_, registra

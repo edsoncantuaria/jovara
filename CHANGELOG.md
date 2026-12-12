@@ -1,8 +1,21 @@
 # Changelog
 
-All notable changes to Alba are documented here. The format follows
+All notable changes to Trivon are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+
+- The product is now called **Trivon** in the interface, page metadata, emails and documentation.
+  New accounts name their assistant Trivon; existing accounts keep the name they have saved.
+  Internal identifiers (repository URL, service and volume names, database path, environment
+  variables, session cookie) are unchanged.
+- The landing page addresses tourism, hospitality and businesses that serve foreign customers.
+- State colours: peach for done, twilight blue for waiting, dawn rose for failure, each with an
+  icon and a label. Corners have a 24 px radius.
+- The horizon arc opens the landing page and the inbox.
 
 ## [1.1.0] - 2026-12-11
 
@@ -42,10 +55,10 @@ All notable changes to Alba are documented here. The format follows
   refund/complaint handoff rules, and handoff to a person who stays in charge of the chat.
 - Trilingual assistant and interface: English, Portuguese, Spanish; client language
   detection with fallback.
-- Team inbox: 3-column view, filters (unread, waiting, with Alba, with me, resolved),
+- Team inbox: 3-column view, filters (unread, waiting, with Trivon, with me, resolved),
   translated messages with the original one tap away, reply preview translated before
   sending, edit-the-translation or write-directly modes, internal notes, quick replies,
-  take over / return to Alba.
+  take over / return to Trivon.
 - Schedule: horizon day view per staff member, free whole hours, book/reschedule/cancel
   with refund note, manual booking from the counter with new customer and attachment name.
 - Automation screens: approved answers, services, menu flow, answer rehearsal.

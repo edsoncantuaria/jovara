@@ -95,3 +95,12 @@ SQLite file, so there is no database id to configure.
 
 Not covered: plans are charged and recorded, but their limits (people per plan) are not
 enforced by the application.
+
+## Name and audience
+
+| Decision                                                                  | Instead of                       | Why                                                                                                                     |
+| ------------------------------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Trivon in every visible text; old identifiers kept                        | renaming paths, services, tables | Renaming `data/alba.sqlite`, `/etc/alba`, volumes or the cookie would break running installations                       |
+| New accounts write `assistant_name` explicitly                            | a new migration                  | The column default in `0001_init.sql` still says Alba; applied migrations are not edited and saved names stay untouched |
+| Positioning for tourism, hospitality and businesses with foreign clients  | any small service business       | Three languages and a handoff to a person matter most where the client writes from abroad                               |
+| Twilight blue only on the night background, base surface and its own chip | using it on every surface        | On `#262A52` it falls below 4.5:1                                                                                       |

@@ -1,14 +1,14 @@
 <a id="readme-top"></a>
 
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="Alba logo: a sun resting on a horizon line" width="160">
+  <img src="docs/assets/logo.svg" alt="Trivon logo: a sun resting on a horizon line" width="160">
 </p>
 
-<h1 align="center">Alba</h1>
+<h1 align="center">Trivon</h1>
 
 <p align="center">
-  <strong>A WhatsApp assistant that answers in your client's language and lands the booking on your day.</strong><br>
-  For small studios, guides and workshops that serve visitors and locals — with FAQ, simple scheduling and a human who takes over when it matters.
+  <strong>A trilingual AI assistant on WhatsApp (English, Portuguese, Spanish) that answers in your visitor's language and lands the booking on your day.</strong><br>
+  For tourism, hospitality and businesses that serve foreign customers — with FAQ, simple scheduling and a human who takes over when it matters.
 </p>
 
 <p align="center">
@@ -36,21 +36,22 @@
 > "Ateliê Horizonte" in the screenshots is fictional example data, loaded only on request.
 
 <p align="center">
-  <img src="docs/assets/preview.gif" alt="Alba landing: as you scroll, the horizon strip acts as the example day's clock, moving the sun from 9:00 to 18:00" width="760">
+  <img src="docs/assets/preview.gif" alt="Trivon landing: as you scroll, the horizon strip acts as the example day's clock, moving the sun from 9:00 to 18:00" width="760">
 </p>
 
 ## What it is
 
-Alba is a WhatsApp assistant for businesses that lose bookings to language and time:
+Trivon is a WhatsApp assistant for tourism, hospitality and other businesses that serve foreign
+customers and lose bookings to language and time:
 the client writes in Spanish at midnight, the owner answers hours later in the wrong
-language, and the slot is gone. Alba reads the message, answers from an approved list
+language, and the slot is gone. Trivon reads the message, answers from an approved list
 in the client's language, offers free whole hours from the real schedule, books the
 one the client picks, and hands the conversation to a person whenever the question is
 not on the approved list — refunds, complaints, anything with money or feelings.
 
 The team reads every incoming message translated, with the original one tap away,
 replies in their own language, checks the translated preview before sending (or edits
-the translation directly), and takes the chat back with one button. Alba stays quiet
+the translation directly), and takes the chat back with one button. Trivon stays quiet
 while a person is in charge and resumes when they return the conversation.
 
 It is a complete Node.js application: own accounts with password recovery, owner-only
@@ -59,13 +60,15 @@ receipts.
 
 ### What it is not
 
+- Not a simple neighbourhood menu bot, and not a multichannel sales funnel: one channel
+  (WhatsApp), three languages, FAQ, simple booking and handoff.
 - Not a no-code bot builder: the approved answers and menu flow are edited in the
   product, but there is no drag-and-drop canvas.
 - Not a mass-marketing tool: no campaigns, no broadcasts.
 - Not an unofficial WhatsApp bridge: providers are WAHA (self-hosted) and the Meta
   Cloud API, both with signature-verified webhooks.
 - Not a payment processor: Mercado Pago charges and confirms. Refunds of client
-  bookings are notes for the team; the money is returned outside Alba.
+  bookings are notes for the team; the money is returned outside Trivon.
 
 ## Quickstart
 
@@ -106,14 +109,14 @@ The public page offers its "ask it yourself" box only when this example account 
 ## What it does
 
 - **Inbox**: three columns (list, conversation, client card), filters for unread,
-  waiting-for-team, with-Alba, with-me and resolved, search by name/phone/language,
+  waiting-for-team, with-Trivon, with-me and resolved, search by name/phone/language,
   internal notes, quick replies, attachments by file name.
 - **Scheduling**: one horizon per staff member per day, free whole hours only, booked
   slots rise onto the horizon line when confirmed, manual booking from the counter.
 - **Automation**: approved answers with keywords per language, services with length,
   approved price, capacity and staff, a menu flow the client navigates by number, and
   an answer rehearsal screen that runs the real engine.
-- **Reports**: bookings made by Alba, value booked at list price, resolution rate,
+- **Reports**: bookings made by Trivon, value booked at list price, resolution rate,
   handoff reasons that deep-link into a filtered inbox, messages by language with a
   period comparison and CSV export.
 - **Payments**: two yearly plans (Studio, Team), full / 2–12 installments / half now /
@@ -161,21 +164,21 @@ The public page offers its "ask it yourself" box only when this example account 
 
 Copy `.env.example` to `.env`. An empty value means default or off.
 
-| Variable                                                                                                                                            | What it is                                                                                                                                                   |
-| --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `APP_URL`                                                                                                                                           | Public address, e.g. `https://alba.yourdomain.com`. Used in email links, webhook URLs and payment callbacks. `https` also makes the session cookie `Secure`. |
-| `HOST`, `PORT`                                                                                                                                      | Where the server listens (default `127.0.0.1:8788`).                                                                                                         |
-| `DATABASE_FILE`                                                                                                                                     | SQLite file (default `data/alba.sqlite`).                                                                                                                    |
-| `COOKIE_SECURE`                                                                                                                                     | `1`/`0` to override the automatic choice.                                                                                                                    |
-| `TRUST_PROXY`                                                                                                                                       | `1` behind a reverse proxy, so rate limits see the client address. Leave empty if the app is exposed directly.                                               |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `SMTP_FROM`                                                                      | Password recovery email. Host and sender are required; port 587 by default; `SMTP_SECURE=1` for port 465.                                                    |
-| `META_ACCESS_TOKEN`, `META_APP_SECRET`, `META_VERIFY_TOKEN`                                                                                         | Meta Cloud API.                                                                                                                                              |
-| `META_TEMPLATE_NAME`, `META_GRAPH_VERSION`, `META_API_BASE`                                                                                         | Approved template (default `resume_conversation`) and API overrides.                                                                                         |
-| `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION`, `WAHA_HMAC_KEY`                                                                                         | WAHA. The HMAC key is required to accept incoming messages.                                                                                                  |
-| `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`, `MERCADOPAGO_API_BASE`                                                                    | Payments. Both credentials are required.                                                                                                                     |
-| `PLAN_STUDIO_CENTS`, `PLAN_TEAM_CENTS`                                                                                                              | Yearly plan prices in BRL cents (defaults `89000`, `169000`; minimum `10000`).                                                                               |
-| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_FALLBACK_MODEL`, `OPENROUTER_BASE_URL`, `OPENROUTER_USD_PER_M_IN`, `OPENROUTER_USD_PER_M_OUT` | AI answers and translation; the two prices only feed the cost estimate.                                                                                      |
-| `DEMO_EMAIL`, `DEMO_PASSWORD`                                                                                                                       | Only read by `npm run seed:demo`.                                                                                                                            |
+| Variable                                                                                                                                            | What it is                                                                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `APP_URL`                                                                                                                                           | Public address, e.g. `https://trivon.yourdomain.com`. Used in email links, webhook URLs and payment callbacks. `https` also makes the session cookie `Secure`. |
+| `HOST`, `PORT`                                                                                                                                      | Where the server listens (default `127.0.0.1:8788`).                                                                                                           |
+| `DATABASE_FILE`                                                                                                                                     | SQLite file (default `data/alba.sqlite`).                                                                                                                      |
+| `COOKIE_SECURE`                                                                                                                                     | `1`/`0` to override the automatic choice.                                                                                                                      |
+| `TRUST_PROXY`                                                                                                                                       | `1` behind a reverse proxy, so rate limits see the client address. Leave empty if the app is exposed directly.                                                 |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE`, `SMTP_FROM`                                                                      | Password recovery email. Host and sender are required; port 587 by default; `SMTP_SECURE=1` for port 465.                                                      |
+| `META_ACCESS_TOKEN`, `META_APP_SECRET`, `META_VERIFY_TOKEN`                                                                                         | Meta Cloud API.                                                                                                                                                |
+| `META_TEMPLATE_NAME`, `META_GRAPH_VERSION`, `META_API_BASE`                                                                                         | Approved template (default `resume_conversation`) and API overrides.                                                                                           |
+| `WAHA_URL`, `WAHA_API_KEY`, `WAHA_SESSION`, `WAHA_HMAC_KEY`                                                                                         | WAHA. The HMAC key is required to accept incoming messages.                                                                                                    |
+| `MERCADOPAGO_ACCESS_TOKEN`, `MERCADOPAGO_WEBHOOK_SECRET`, `MERCADOPAGO_API_BASE`                                                                    | Payments. Both credentials are required.                                                                                                                       |
+| `PLAN_STUDIO_CENTS`, `PLAN_TEAM_CENTS`                                                                                                              | Yearly plan prices in BRL cents (defaults `89000`, `169000`; minimum `10000`).                                                                                 |
+| `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, `OPENROUTER_FALLBACK_MODEL`, `OPENROUTER_BASE_URL`, `OPENROUTER_USD_PER_M_IN`, `OPENROUTER_USD_PER_M_OUT` | AI answers and translation; the two prices only feed the cost estimate.                                                                                        |
+| `DEMO_EMAIL`, `DEMO_PASSWORD`                                                                                                                       | Only read by `npm run seed:demo`.                                                                                                                              |
 
 ### Where each credential comes from
 
@@ -186,12 +189,12 @@ Copy `.env.example` to `.env`. An empty value means default or off.
   `whatsapp_business_messaging`. `META_APP_SECRET`: _App settings → Basic_.
   `META_VERIFY_TOKEN`: invent one (`openssl rand -hex 32`). Under _WhatsApp → Configuration_
   set the callback URL to `APP_URL/api/webhooks/meta` with that token and subscribe to
-  `messages`. Paste the **Phone number ID** in Alba → Settings. Create a template without
+  `messages`. Paste the **Phone number ID** in Trivon → Settings. Create a template without
   variables named `resume_conversation` in `en`, `es` and `pt_BR` for replies after 24 h.
 - **WAHA** (unofficial; the number can be blocked): run
   [WAHA](https://waha.devlike.pro), set its API key as `WAHA_API_KEY`, generate
   `WAHA_HMAC_KEY` with `openssl rand -hex 32`, and configure the session webhook with the
-  URL shown in Alba → Settings, events `message` and `message.ack`, and the same value as
+  URL shown in Trivon → Settings, events `message` and `message.ack`, and the same value as
   HMAC key. One WAHA session serves one business.
 - **Mercado Pago**: in [Your integrations](https://www.mercadopago.com.br/developers/panel/app)
   copy the production _Access token_. Under _Webhooks_ add
@@ -283,6 +286,10 @@ report tracked in [`docs/decisions.md`](docs/decisions.md).
 | `public/`                                                | One HTML file per screen; vanilla JS modules; no build step                         |
 | `migrations/`                                            | Numbered SQL, applied by `src/db/migrate.ts`                                        |
 | `scripts/stack.ts`                                       | One local stack: app + doubles, used by e2e and screenshots                         |
+
+Trivon was previously called Alba. Internal identifiers keep the old name so that existing
+installations keep working: the repository URL, service and volume names, `/etc/alba`,
+`data/alba.sqlite`, the `ALBA_FIXED_NOW` variable and the session cookie.
 
 More context in [`docs/decisions.md`](docs/decisions.md) (n8n as the reference
 repository, why `node:sqlite`, why no frontend framework).
