@@ -36,10 +36,17 @@ const serviceInput = z.object({
   capacity: z.number().int().min(1).max(30),
   perClass: z.boolean().default(false),
   staffId: z.string().min(1),
+  photoUrl: z
+    .string()
+    .trim()
+    .max(360_000)
+    .refine((v) => v === '' || /^https:\/\//.test(v) || /^data:image\/(png|jpeg|webp);base64,/.test(v))
+    .default(''),
 });
 const servicePatch = z.object({
   priceCents: serviceInput.shape.priceCents,
   capacity: serviceInput.shape.capacity,
+  photoUrl: serviceInput.shape.photoUrl.optional(),
 });
 
 export function catalogRoutes(deps: Deps): Hono<AppEnv> {

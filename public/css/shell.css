@@ -16,7 +16,7 @@
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
 .cab p{color:var(--txt2);margin-top:4px;font-size:15px}
 .titulo-i{display:flex;align-items:center;gap:2px}
-.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:24px;padding:20px}
+.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:12px;padding:20px}
 .pilha{display:flex;flex-direction:column;gap:14px}
 .linha-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .entre{justify-content:space-between}
@@ -33,7 +33,7 @@
 @media (max-width:600px){
   .topo{padding:0 12px;gap:8px}
   .pagina{padding:20px 14px 8px}
-  .cartao{padding:16px;border-radius:24px}
+  .cartao{padding:16px;border-radius:12px}
   .marca span{font-size:19px}
   .demo-tag{display:none}
 }

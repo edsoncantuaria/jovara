@@ -49,7 +49,7 @@
     const botoes = c.status === 'mine'
       ? `<button type="button" class="btn so-largo" data-acao="devolver">${devolver}</button><button type="button" class="btn discreto so-largo" data-acao="resolver">${resolver}</button>` : '';
     return `<div class="cab-conversa">${voltar ? `<a class="btn icone" href="conversas.html" aria-label="${L('Back to inbox', 'Voltar às conversas', 'Volver a la bandeja')}">${U.icone('voltar')}</a>` : ''}
-      <div class="quem"><h2 class="elipse" title="${U.esc(c.customer.name)}">${U.esc(c.customer.name)}</h2><div class="situacao">${A.situacao(c)}${seloJanela(c)}</div></div>
+      <div class="quem"><h2 class="elipse" aria-label="${U.esc(c.customer.name)}">${U.esc(c.customer.name)}</h2><div class="situacao">${A.situacao(c)}${seloJanela(c)}</div></div>
       <div class="acoes">${botoes}${atalho}${U.menu(itens)}</div></div>`;
   };
 

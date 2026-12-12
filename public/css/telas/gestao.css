@@ -15,7 +15,7 @@
 .menu-num{width:44px;height:44px;border-radius:22px 22px 0 0;border:1.5px solid var(--txt2);border-bottom-width:3px;display:grid;place-items:center;font-weight:800;font-size:18px}
 .nunca{list-style:none}
 .nunca li{padding:10px 0;border-top:1px solid var(--linha);display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
-.celular{border:1px solid var(--linha);border-radius:24px;overflow:hidden;background:var(--noite)}
+.celular{border:1px solid var(--linha);border-radius:12px;overflow:hidden;background:var(--noite)}
 .celular .fio{max-height:520px;overflow-y:auto;padding-top:20px}
 .entrada{display:flex;gap:8px;padding:12px;border-top:1px solid var(--linha)}
 .entrada input{flex:1;min-width:0;min-height:var(--toque);padding:0 14px;border-radius:var(--raio);border:1.5px solid var(--linha);background:var(--sup)}

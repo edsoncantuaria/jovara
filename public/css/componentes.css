@@ -1,4 +1,4 @@
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--toque);padding:0 18px;border-radius:var(--raio);border:1.5px solid var(--txt2);background:transparent;color:var(--txt);font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer;text-align:center;transition:opacity var(--dur-fast),transform var(--dur-fast) var(--ease-out)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--txt2);background:transparent;color:var(--txt);font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer;text-align:center;transition:opacity var(--dur-fast),transform var(--dur-fast) var(--ease-out)}
 .btn .seta{display:inline-block;transition:transform var(--dur-base) var(--ease-out)}
 .btn:hover .seta{transform:translateX(5px)}
 .btn:active{transform:translateY(1px)}
@@ -8,9 +8,9 @@
 .btn.icone{padding:0;width:var(--toque);border-color:var(--linha)}
 .lnk{display:inline-flex;align-items:center;gap:8px;min-height:var(--toque);background:none;border:0;color:var(--info-txt);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:6px;min-height:var(--toque);min-width:var(--toque);justify-content:center;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--txt2);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:var(--toque);min-width:var(--toque);justify-content:center;padding:0 14px;border-radius:8px;border:1px solid var(--linha);background:transparent;color:var(--txt2);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .pill[aria-pressed="true"],.pill[aria-selected="true"],.pill[aria-current="true"]{background:var(--sup2);border-color:var(--txt2);color:#fff}
-.selo{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;border:1px solid;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+.selo{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;border:1px solid;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap}
 .selo svg.i{width:13px;height:13px;stroke-width:2}
 .selo.ok{color:var(--ok-txt);background:var(--ok-bg);border-color:var(--ok-borda)}
 .selo.alerta{color:var(--alerta-txt);background:var(--alerta-bg);border-color:var(--alerta-borda)}
@@ -34,7 +34,7 @@
 .erro-campo:not(:empty)::before,.balao .entrega::before,.toast::before{display:inline-block;margin-right:6px;vertical-align:-3px}
 .campo{display:flex;flex-direction:column;gap:6px}
 .campo>label,.rotulo{font-weight:600;font-size:14px}
-.campo input,.campo select,.campo textarea,.busca input,.sel{min-height:var(--toque);padding:10px 14px;border-radius:var(--raio);border:1.5px solid var(--linha);background:var(--noite);width:100%}
+.campo input,.campo textarea,.busca input,.sel{min-height:44px;padding:10px 12px;border-radius:8px;border:1.5px solid var(--linha);background:var(--noite);width:100%}
 .campo input:focus,.campo textarea:focus,.busca input:focus{border-color:var(--txt2)}
 .campo textarea{resize:vertical;min-height:88px}
 .campo .erro-campo{color:var(--erro-txt);font-size:14px}
@@ -50,7 +50,7 @@
 .menu-caixa :is(button,a){display:flex;align-items:center;gap:10px;width:100%;min-height:var(--toque);padding:0 12px;border:0;background:none;color:var(--txt);text-align:left;text-decoration:none;font-weight:600;font-size:14px;border-radius:8px;cursor:pointer}
 .menu-caixa :is(button,a):hover{background:var(--sup)}
 .menu-caixa .perigo{color:var(--erro-txt);background:var(--erro-bg)}
-dialog{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border-radius:24px;border:1px solid var(--linha);background:var(--sup);color:var(--txt);animation:surge var(--dur-base) var(--ease-out)}
+dialog{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border-radius:12px;border:1px solid var(--linha);background:var(--sup);color:var(--txt);animation:surge var(--dur-base) var(--ease-out)}
 dialog::backdrop{background:rgba(8,9,20,.74)}
 dialog h2{margin-bottom:10px}
 .dialog-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
@@ -61,3 +61,30 @@ dialog h2{margin-bottom:10px}
 
 .menu-caixa{max-width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto}
 .menu-caixa :is(button,a){line-height:1.35;padding-block:8px}
+
+/* Controles proprios (seletor, calendario, numero, foto) */
+.controle-oculto{display:none!important}
+.seletor{position:relative;display:block;width:100%}
+.seletor-botao{width:100%;min-height:44px;padding:10px 36px 10px 12px;position:relative;border:1.5px solid var(--linha);border-radius:8px;background:var(--noite);color:var(--txt);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
+.seletor-seta{position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg)}
+.seletor-caixa,.calendario-caixa{position:fixed;z-index:80;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:10px;background:var(--sup2);color:var(--txt);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.seletor-opcao{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+.seletor-opcao.ativa{background:var(--sup)}
+.seletor-opcao[aria-selected="true"]{font-weight:700}
+.calendario-caixa{width:288px;padding:12px}
+.cal-cab{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;text-transform:capitalize}
+.cal-cab button{width:40px;height:40px;border:1px solid var(--linha);border-radius:8px;background:var(--sup);color:var(--txt);cursor:pointer;font-size:18px}
+.cal-grade{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grade button{min-height:40px;border:0;border-radius:6px;background:transparent;color:var(--txt);cursor:pointer;font:inherit;font-variant-numeric:tabular-nums}
+.cal-grade button:hover:not(:disabled){background:var(--sup)}
+.cal-grade button:disabled{opacity:.35;cursor:not-allowed}
+.cal-grade button.escolhido{background:var(--damasco);color:var(--no-damasco);font-weight:800}
+.numero{display:grid;grid-template-columns:44px 1fr 44px;border:1.5px solid var(--linha);border-radius:8px;background:var(--noite);overflow:hidden}
+.numero button{border:0;background:var(--sup2);color:var(--txt);font-size:18px;cursor:pointer;min-height:44px}
+.numero input{border:0!important;border-radius:0!important;text-align:center;min-height:44px;background:transparent;width:100%}
+.foto-campo{display:flex;gap:12px;align-items:center}
+.foto-previa,.foto-mini{width:56px;height:56px;flex:none;display:grid;place-items:center;overflow:hidden;border:1px solid var(--linha);border-radius:8px;background:var(--sup2);color:var(--damasco);font-size:22px}
+.foto-previa img,.foto-mini img{width:100%;height:100%;object-fit:cover}
+.foto-mini{width:40px;height:40px;border-radius:6px;font-size:16px}
+.foto-acoes{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nome-foto{display:flex;gap:10px;align-items:center}

@@ -74,7 +74,8 @@ test('a long client name is truncated safely in the header', async ({ page }) =>
   const long = list.conversations.find((c) => c.customer.name.length > 28);
   await page.goto(`/conversa.html?id=${long?.id}`);
   const title = page.locator('.cab-conversa h2');
-  await expect(title).toHaveAttribute('title', long?.customer.name ?? '');
+  await expect(title).toHaveAttribute('aria-label', long?.customer.name ?? '');
+  await expect(title).not.toHaveAttribute('title', /.+/);
   const fits = await page
     .locator('.cab-conversa')
     .evaluate((el) => el.scrollWidth <= el.clientWidth);

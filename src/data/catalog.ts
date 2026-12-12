@@ -18,6 +18,7 @@ export interface Service {
   perClass: boolean;
   staffId: string;
   active: boolean;
+  photoUrl: string;
 }
 
 interface ServiceRow {
@@ -31,10 +32,11 @@ interface ServiceRow {
   perClass: number;
   staffId: string;
   active: number;
+  photoUrl: string;
 }
 
 const SERVICE_COLUMNS = `id, name_en AS en, name_pt AS pt, name_es AS es, minutes, price_cents AS priceCents,
-  capacity, per_class AS perClass, staff_id AS staffId, active`;
+  capacity, per_class AS perClass, staff_id AS staffId, active, photo_url AS photoUrl`;
 
 const toService = (r: ServiceRow): Service => ({
   id: r.id,
@@ -45,6 +47,7 @@ const toService = (r: ServiceRow): Service => ({
   perClass: Boolean(r.perClass),
   staffId: r.staffId,
   active: Boolean(r.active),
+  photoUrl: r.photoUrl ?? '',
 });
 
 export const listTeam = (db: Db, businessId: string): TeamMember[] =>
@@ -74,6 +77,7 @@ export function getService(db: Db, businessId: string, id: string): Service | un
 export interface ServicePatch {
   priceCents: number;
   capacity: number;
+  photoUrl?: string;
 }
 
 export const updateService = (
@@ -86,9 +90,10 @@ export const updateService = (
   if (!before) return false;
   run(
     db,
-    'UPDATE services SET price_cents = ?, capacity = ? WHERE id = ? AND business_id = ?',
+    'UPDATE services SET price_cents = ?, capacity = ?, photo_url = ? WHERE id = ? AND business_id = ?',
     patch.priceCents,
     patch.capacity,
+    patch.photoUrl ?? before.photoUrl,
     id,
     businessId,
   );
@@ -201,8 +206,8 @@ export function insertService(db: Db, businessId: string, input: NewService): st
   const id = newId();
   run(
     db,
-    `INSERT INTO services (id, business_id, name_en, name_pt, name_es, minutes, price_cents, capacity, per_class, staff_id, active, sort)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO services (id, business_id, name_en, name_pt, name_es, minutes, price_cents, capacity, per_class, staff_id, active, sort, photo_url)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     id,
     businessId,
     input.name.en,
@@ -215,6 +220,7 @@ export function insertService(db: Db, businessId: string, input: NewService): st
     input.staffId,
     flag(input.active),
     input.sort,
+    input.photoUrl ?? '',
   );
   return id;
 }

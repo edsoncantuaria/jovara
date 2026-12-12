@@ -255,6 +255,7 @@ function seedCatalog(ctx: Ctx, ownerName: string): Map<string, string> {
       perClass: s.perClass,
       staffId: staff.get(s.staff) as string,
       active: true,
+      photoUrl: '',
       sort: i,
     });
     ctx.serviceIds.set(s.key, id);
