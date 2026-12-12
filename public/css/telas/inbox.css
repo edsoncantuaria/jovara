@@ -1,6 +1,11 @@
 .inbox{display:grid;grid-template-columns:minmax(300px,340px) minmax(0,1fr) minmax(280px,320px);height:calc(100dvh - 64px)}
 .col{min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--linha)}
 .col:last-child{border-right:0;overflow-y:auto}
+.arco-dia{position:relative;flex:none;height:53px;margin:8px 14px 0;border-bottom:1.5px solid var(--txt3)}
+.arco-dia svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--txt3);stroke-width:1.5;stroke-dasharray:4 6}
+.arco-dia path{vector-effect:non-scaling-stroke}
+.arco-dia span{position:absolute;left:calc(50% - 7px);top:0;width:14px;height:14px;border-radius:50%;background:var(--damasco);animation:sobe var(--dur-slow) var(--ease-out) both}
+.arco-dia p{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:13px;font-weight:700;color:var(--txt2)}
 .lista-topo{padding:14px;border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:10px}
 .lista-topo .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .lista-topo .pill{padding:0 8px;font-size:13px;min-height:44px;justify-content:center}

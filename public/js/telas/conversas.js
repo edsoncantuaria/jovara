@@ -83,11 +83,15 @@
     if (lista.find((c) => c.id === id)?.unread) { await A.api.post(`/conversations/${id}/read`); await recarregarLista(); desenharLista(); }
   }
 
+  /* O horizonte de hoje abre a caixa de entrada: o arco com a data do negócio. */
+  const arcoDoDia = () => `<div class="arco-dia"><svg viewBox="0 0 320 52" preserveAspectRatio="none" aria-hidden="true"><path d="M16 52C64 -8 256 -8 304 52"/></svg><span aria-hidden="true"></span><p>${A.dataLonga(boot.today)}</p></div>`;
+
   async function iniciar() {
     boot = await A.boot();
     A.shell('conversas.html', L('Inbox', 'Conversas', 'Bandeja'), { boot });
     main.innerHTML = `<h1 class="so-leitor">${L('Inbox', 'Conversas', 'Bandeja')}</h1><div class="inbox">
       <section class="col" aria-label="${L('Conversation list', 'Lista de conversas', 'Lista de conversaciones')}">
+        ${arcoDoDia()}
         <div class="lista-topo">
           <label class="busca">${U.icone('busca')}<span class="so-leitor">${L('Search conversations', 'Buscar conversas', 'Buscar conversaciones')}</span><input type="search" data-busca placeholder="${L('Name, phone or language', 'Nome, telefone ou idioma', 'Nombre, teléfono o idioma')}"></label>
           <div class="pills" data-pills></div>
