@@ -1,5 +1,5 @@
 [Unit]
-Description=Daily Alba database backup
+Description=Daily Trivon database backup
 
 [Timer]
 OnCalendar=*-*-* 03:15:00

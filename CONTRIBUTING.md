@@ -1,4 +1,4 @@
-# Contributing to Alba
+# Contributing to Trivon
 
 Thanks for considering a contribution. This repository is a working product, so the
 bar is: everything runs from a clean clone, tests pass, and the UI stays consistent.

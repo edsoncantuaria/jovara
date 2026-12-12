@@ -7,7 +7,7 @@
 
   A.situacao = (c) => ({
     waiting: U.selo('alerta', L('Waiting for team', 'Aguardando equipe', 'Esperando al equipo')),
-    alba: U.selo('info', L('With Alba', 'Com a Alba', 'Con Alba')),
+    alba: U.selo('info', L('With Trivon', 'Com o Trivon', 'Con Trivon')),
     mine: U.selo('neutro', L('With me', 'Comigo', 'Conmigo')),
     resolved: U.selo('ok', L('Resolved', 'Resolvida', 'Resuelta')),
   })[c.status];
@@ -29,8 +29,8 @@
   /* Eventos do sistema vêm como JSON no corpo; aqui viram frase na língua da interface. */
   const dataEvento = (iso) => A.dataLonga(iso);
   const EVENTOS = {
-    took_over: () => L('I took over. Alba stays quiet.', 'Assumi a conversa. A Alba fica quieta.', 'Tomé el chat. Alba queda en silencio.'),
-    returned: () => L('Returned to Alba.', 'Devolvida para a Alba.', 'Devuelta a Alba.'),
+    took_over: () => L('I took over. Trivon stays quiet.', 'Assumi a conversa. O Trivon fica quieto.', 'Tomé el chat. Trivon queda en silencio.'),
+    returned: () => L('Returned to Trivon.', 'Devolvida para o Trivon.', 'Devuelta a Trivon.'),
     reopened: () => L('Conversation reopened.', 'Conversa reaberta.', 'Conversación reabierta.'),
     resolved: () => L('Conversation resolved.', 'Conversa resolvida.', 'Conversación resuelta.'),
     booking_moved: (e) => L(`Booking moved to ${dataEvento(e.date)}, ${e.time}.`, `Reserva movida para ${dataEvento(e.date)}, ${e.time}.`, `Reserva movida al ${dataEvento(e.date)}, ${e.time}.`),

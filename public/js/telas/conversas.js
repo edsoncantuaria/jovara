@@ -34,7 +34,7 @@
     const visiveis = lista.filter((c) => passa(c, filtro.status) && bate(c));
     const pill = (st, nome) => `<button type="button" class="pill" aria-pressed="${filtro.status === st}" data-acao="filtrar" data-id="${st}">${nome} <span>${lista.filter((c) => passa(c, st)).length}</span></button>`;
     main.querySelector('[data-pills]').innerHTML = pill('todas', L('All', 'Todas', 'Todas')) + pill('novas', L('Unread', 'Não lidas', 'Sin leer')) + pill('waiting', L('Waiting', 'Aguardando', 'En espera'))
-      + pill('alba', L('With Alba', 'Com a Alba', 'Con Alba')) + pill('mine', L('With me', 'Comigo', 'Conmigo')) + pill('resolvida', L('Resolved', 'Resolvidas', 'Resueltas'));
+      + pill('alba', L('With Trivon', 'Com o Trivon', 'Con Trivon')) + pill('mine', L('With me', 'Comigo', 'Conmigo')) + pill('resolvida', L('Resolved', 'Resolvidas', 'Resueltas'));
     const nomes = { 'no-answer': L('No approved answer', 'Sem resposta aprovada', 'Sin respuesta aprobada'), price: L('Price not on the list', 'Preço fora da lista', 'Precio fuera de la lista'), refund: L('Refund request', 'Pedido de reembolso', 'Pedido de reembolso') };
     main.querySelector('[data-motivo]').innerHTML = filtro.motivo ? `<button type="button" class="pill" data-acao="sem-motivo" aria-label="${U.esc(`${L('Remove filter', 'Remover filtro', 'Quitar filtro')}: ${nomes[filtro.motivo]}`)}">${L('Handoff reason', 'Motivo da passagem', 'Motivo del traspaso')}: ${nomes[filtro.motivo]} ✕</button>` : '';
     main.querySelector('[data-lista]').innerHTML = visiveis.length ? itens(visiveis)

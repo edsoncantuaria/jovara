@@ -180,7 +180,7 @@ export async function startStack(options: {
     OPENROUTER_BASE_URL: stubUrl,
     SMTP_HOST: '127.0.0.1',
     SMTP_PORT: String(smtpPort),
-    SMTP_FROM: 'Alba <no-reply@alba.test>',
+    SMTP_FROM: 'Trivon <no-reply@alba.test>',
     WAHA_URL: stubUrl,
     WAHA_HMAC_KEY,
     MERCADOPAGO_ACCESS_TOKEN: 'stub-token',

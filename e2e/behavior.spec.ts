@@ -50,7 +50,7 @@ test('received and sent messages are visually distinct, and the footer has no or
   expect(s.left).toBeGreaterThan(r.left + 24);
   await expect(page.locator('.balao.customer .base')).toHaveCount(0);
   await expect(received.locator('.autor')).toContainText(/\b(EN|ES|PT)\b/);
-  await expect(sent.locator('.autor')).toContainText('Alba');
+  await expect(sent.locator('.autor')).toContainText('Trivon');
 });
 
 test('the 24h window label says "24h window" and the takeover bar clears the safe area', async ({

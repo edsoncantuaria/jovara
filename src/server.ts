@@ -24,7 +24,7 @@ const app = createApp({
 for (const message of missingSettings(config)) console.warn(`config: ${message}`);
 const server = serve(
   { fetch: app.fetch, hostname: config.host, port: config.port },
-  ({ address, port }) => console.info(`alba listening on http://${address}:${port}`),
+  ({ address, port }) => console.info(`trivon listening on http://${address}:${port}`),
 );
 
 for (const signal of ['SIGTERM', 'SIGINT'] as const)

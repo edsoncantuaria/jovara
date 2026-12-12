@@ -82,7 +82,7 @@ export async function startCheckout(
   if (!isConfigured(deps.config)) return { error: 'not_configured' };
   const preference = await createPreference(deps.config, {
     partId,
-    title: `Alba · ${part.planId} · ${part.seq}`,
+    title: `Trivon · ${part.planId} · ${part.seq}`,
     amountCents: part.amountCents,
     installments: part.installments,
   });

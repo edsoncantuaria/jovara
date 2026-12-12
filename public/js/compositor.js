@@ -33,7 +33,7 @@
 
   A.cabecalho = (detail, voltar) => {
     const c = detail.conversation;
-    const devolver = L('Return to Alba', 'Devolver para a Alba', 'Devolver a Alba');
+    const devolver = L('Return to Trivon', 'Devolver para o Trivon', 'Devolver a Trivon');
     const resolver = L('Resolve', 'Resolver', 'Resolver');
     const ficha = L('Client & bookings', 'Cliente e reservas', 'Cliente y reservas');
     const itens = c.status === 'resolved'
@@ -79,8 +79,8 @@
   A.previaHtml = previa;
 
   const travado = (c, nome) => (c.status === 'alba'
-    ? L(`Alba is answering. Take over to write as ${nome}.`, `A Alba está respondendo. Assuma para escrever como ${nome}.`, `Alba está respondiendo. Toma el chat para escribir como ${nome}.`)
-    : L(`Take over to write as ${nome}. Alba stays quiet until you return the chat.`, `Assuma para escrever como ${nome}. A Alba fica quieta até você devolver.`, `Toma el chat para escribir como ${nome}. Alba calla hasta que lo devuelvas.`));
+    ? L(`Trivon is answering. Take over to write as ${nome}.`, `O Trivon está respondendo. Assuma para escrever como ${nome}.`, `Trivon está respondiendo. Toma el chat para escribir como ${nome}.`)
+    : L(`Take over to write as ${nome}. Trivon stays quiet until you return the chat.`, `Assuma para escrever como ${nome}. O Trivon fica quieto até você devolver.`, `Toma el chat para escribir como ${nome}. Trivon calla hasta que lo devuelvas.`));
 
   A.compositor = (detail, boot) => {
     const c = detail.conversation;

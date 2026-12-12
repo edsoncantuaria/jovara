@@ -1,8 +1,8 @@
 {
-  "name": "alba",
+  "name": "trivon",
   "version": "1.1.0",
   "private": true,
-  "description": "Alba: a WhatsApp assistant for small service businesses, in English, Portuguese and Spanish, with FAQ, simple booking and handoff to a person.",
+  "description": "Trivon: a trilingual (English, Portuguese, Spanish) AI assistant on WhatsApp for tourism, hospitality and businesses that serve foreign customers, with FAQ, simple booking and handoff to a person.",
   "license": "MIT",
   "type": "module",
   "engines": {

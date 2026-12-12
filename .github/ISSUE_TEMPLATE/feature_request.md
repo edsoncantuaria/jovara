@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement to Alba
+about: Suggest an improvement to Trivon
 labels: enhancement
 ---
 

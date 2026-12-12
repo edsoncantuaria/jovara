@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Alba does not work as documented
+about: Something in Trivon does not work as documented
 labels: bug
 ---
 

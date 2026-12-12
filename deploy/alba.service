@@ -1,5 +1,5 @@
 [Unit]
-Description=Alba WhatsApp assistant
+Description=Trivon WhatsApp assistant
 After=network-online.target
 Wants=network-online.target
 

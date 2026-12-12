@@ -36,7 +36,7 @@
       ? `<a class="btn pequeno" href="conversa.html?id=${U.esc(b.conversationId)}">${L('Open WhatsApp conversation', 'Abrir conversa no WhatsApp', 'Abrir conversación de WhatsApp')}<span class="so-leitor"> · ${U.esc(nome)}</span></a>` : '';
     return `<li><div class="hora">${b.start}<small>${comData ? A.dataCurta(b.date) : `${L('until', 'até', 'hasta')} ${fim(b)}`}</small></div>
       <div><b class="nome-longo">${U.esc(nome)}</b><div class="mudo peq">${U.esc(A.serviceName(servico(b)))} · ${U.esc(equipe(b).name)} · ${A.pessoas(b.people)}</div>
-      <div class="linha-f">${U.selo(b.origin === 'alba' ? 'info' : 'neutro', b.origin === 'alba' ? L('Booked via Alba', 'Marcado pela Alba', 'Reservado por Alba') : L('Booked at the counter', 'Marcado no balcão', 'Reservado en el mostrador'))}${conversa}</div></div>${acoes}</li>`;
+      <div class="linha-f">${U.selo(b.origin === 'alba' ? 'info' : 'neutro', b.origin === 'alba' ? L('Booked via Trivon', 'Marcado pelo Trivon', 'Reservado por Trivon') : L('Booked at the counter', 'Marcado no balcão', 'Reservado en el mostrador'))}${conversa}</div></div>${acoes}</li>`;
   };
 
   const horariosLivres = (disp) => boot.services.filter((s) => s.active).map((s) => {
@@ -58,7 +58,7 @@
     }
     const doDia = ativas().filter((b) => b.date === dia);
     const vazio = fechado(dia)
-      ? L('Closed on this day. Alba still answers messages and offers the next days.', 'Fechado neste dia. A Alba segue respondendo e oferece os próximos dias.', 'Cerrado este día. Alba sigue respondiendo y ofrece los próximos días.')
+      ? L('Closed on this day. Trivon still answers messages and offers the next days.', 'Fechado neste dia. O Trivon segue respondendo e oferece os próximos dias.', 'Cerrado este día. Trivon sigue respondiendo y ofrece los próximos días.')
       : L('No bookings on this day yet.', 'Nenhum agendamento neste dia ainda.', 'Aún no hay reservas este día.');
     const disp = await A.api.get(`/availability?date=${dia}`);
     const livres = horariosLivres(disp);

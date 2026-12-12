@@ -159,7 +159,7 @@ export function addNote(
   return 'ok';
 }
 
-/** A equipe confirma um dos horários oferecidos pela Alba: cria a reserva e avisa o cliente no idioma dele. */
+/** A equipe confirma um dos horários oferecidos pelo Trivon: cria a reserva e avisa o cliente no idioma dele. */
 export async function bookFromOffer(
   deps: Deps,
   business: Business,

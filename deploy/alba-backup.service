@@ -1,5 +1,5 @@
 [Unit]
-Description=Back up the Alba database
+Description=Back up the Trivon database
 
 [Service]
 Type=oneshot

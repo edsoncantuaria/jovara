@@ -180,7 +180,7 @@ describe('open questions with the language model', () => {
 });
 
 describe('the team side', () => {
-  it('takes over, replies translated and returns the chat to Alba', async () => {
+  it('takes over, replies translated and returns the chat to Trivon', async () => {
     const { demo, conversation, customerSays } = await wahaSetup();
     await customerSays('I want a refund please');
     const id = (await conversation()).conversation.id;

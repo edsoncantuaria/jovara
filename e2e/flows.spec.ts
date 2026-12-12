@@ -50,7 +50,7 @@ test('sign up, set up, serve a client on WhatsApp, book, and pay the plan in par
   };
   const webhook = bootstrap.connection.webhookUrl.replace(/^https?:\/\/[^/]+/, '');
 
-  await test.step('a client asks for times on WhatsApp and Alba offers them', async () => {
+  await test.step('a client asks for times on WhatsApp and Trivon offers them', async () => {
     await inboundWhatsapp(request, webhook, {
       phone: '5524999990001',
       name: 'Rosa Prado',
@@ -83,7 +83,7 @@ test('sign up, set up, serve a client on WhatsApp, book, and pay the plan in par
     await expect(page.getByText(/Booked:/).first()).toBeVisible();
     await page.goto('/agenda.html');
     await page.getByRole('searchbox', { name: 'Search bookings' }).fill('Rosa');
-    await expect(page.getByText('Booked via Alba')).toBeVisible();
+    await expect(page.getByText('Booked via Trivon')).toBeVisible();
     await expect(
       page.getByRole('link', { name: /Open WhatsApp conversation/ }).first(),
     ).toBeVisible();

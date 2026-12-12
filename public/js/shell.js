@@ -25,7 +25,7 @@
   /* opcoes.conversa: tela de conversa cheia, sem barra inferior. */
   A.shell = (atual, titulo, opcoes = {}) => {
     const { user, business } = opcoes.boot;
-    document.title = `${titulo} · Alba`;
+    document.title = `${titulo} · Trivon`;
     document.body.classList.add(opcoes.conversa ? 'chat' : 'com-barra');
     const lista = areas();
     const aqui = (area) => area.paginas.some(([href]) => href === atual);
@@ -42,7 +42,7 @@
     document.body.insertAdjacentHTML('afterbegin', `
       <a class="so-leitor" href="#conteudo">${A.L('Skip to content', 'Pular para o conteúdo', 'Saltar al contenido')}</a>
       <header class="topo">
-        <a class="marca" href="index.html">${U.marca()}<span>Alba</span></a>
+        <a class="marca" href="index.html">${U.marca()}<span>Trivon</span></a>
         <nav class="nav" aria-label="${A.L('Main', 'Principal', 'Principal')}">${lista.map((a) => link(a, a.nome)).join('')}</nav>
         <div class="topo-fim">
           ${business.demo ? `<span class="demo-tag selo neutro">${A.L('Demo data', 'Dados de demonstração', 'Datos de demostración')}</span>` : ''}

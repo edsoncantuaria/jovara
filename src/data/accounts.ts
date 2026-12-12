@@ -17,6 +17,9 @@ export const findUserByEmail = (db: Db, email: string): UserRow | undefined =>
 export const findUserById = (db: Db, id: string): UserRow | undefined =>
   one<UserRow>(db, `SELECT ${COLUMNS} FROM users WHERE id = ?`, id);
 
+/** A migration inicial ainda declara o nome antigo como padrão da coluna; a conta nova grava o atual. */
+const DEFAULT_ASSISTANT_NAME = 'Trivon';
+
 export interface NewAccount {
   businessName: string;
   userName: string;
@@ -35,9 +38,10 @@ export function insertAccount(
   const userId = newId();
   run(
     db,
-    'INSERT INTO businesses (id, name, webhook_key, is_demo, created_at) VALUES (?, ?, ?, ?, ?)',
+    'INSERT INTO businesses (id, name, assistant_name, webhook_key, is_demo, created_at) VALUES (?, ?, ?, ?, ?, ?)',
     businessId,
     input.businessName,
+    DEFAULT_ASSISTANT_NAME,
     input.webhookKey,
     input.isDemo ? 1 : 0,
     now,
