@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/edsoncantuaria/alba/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-informational"></a>
+  <a href="https://github.com/edsoncantuaria/trivon/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-informational"></a>
   <img alt="Testes: 218 (94 Vitest + 124 Playwright)" src="https://img.shields.io/badge/testes-218-informational">
   <img alt="Licença MIT" src="https://img.shields.io/badge/licen%C3%A7a-MIT-informational">
 </p>
@@ -210,7 +210,7 @@ Um servidor, um arquivo SQLite, um operador. O cadastro é aberto a quem acessar
 ### Docker Compose
 
 ```bash
-git clone https://github.com/edsoncantuaria/alba.git && cd alba
+git clone https://github.com/edsoncantuaria/trivon.git && cd trivon
 cp .env.example .env && chmod 600 .env   # defina APP_URL=https://seu-dominio e os provedores
 docker compose up -d --build
 curl http://127.0.0.1:8788/api/health
@@ -241,7 +241,7 @@ Com o Node.js 22 instalado em `/usr/bin/node`:
 
 ```bash
 sudo useradd --system --home /var/lib/alba --shell /usr/sbin/nologin alba
-sudo git clone https://github.com/edsoncantuaria/alba.git /opt/alba
+sudo git clone https://github.com/edsoncantuaria/trivon.git /opt/alba
 cd /opt/alba && sudo npm ci --omit=dev
 sudo install -D -m 600 .env.example /etc/alba/alba.env
 sudoedit /etc/alba/alba.env   # APP_URL, DATABASE_FILE=/var/lib/alba/alba.sqlite, TRUST_PROXY=1, provedores
