@@ -2,11 +2,12 @@
   --noite:#14162A; --sup:#1D2040; --sup2:#262A52; --linha:#353A68;
   --txt:#F2EEE7; --txt2:#B4B8D6; --txt3:#8A8FB5;
   --damasco:#FFB37C; --no-damasco:#14162A;
-  --ok-txt:#6FD3A6; --ok-bg:#16322F; --ok-borda:#2F6B57;
-  --alerta-txt:#F0C463; --alerta-bg:#33291F; --alerta-borda:#7A6330;
-  --erro-txt:#FF8A80; --erro-bg:#341D2C; --erro-borda:#8A4150;
+  /* Trio semântico, sempre com ícone e rótulo: atendido (ok), aguardando (alerta), falha (erro). */
+  --ok-txt:#FFD2A8; --ok-bg:#332A3A; --ok-borda:#8F7568;
+  --alerta-txt:#7C86C8; --alerta-bg:#181B36; --alerta-borda:#59639F;
+  --erro-txt:#E86A8A; --erro-bg:#2C1A30; --erro-borda:#8E4763;
   --info-txt:#9DB2FF; --info-bg:#222A52; --info-borda:#47599C;
-  --raio:12px; --raio-balao:16px; --toque:48px; --barra:64px;
+  --raio:24px; --raio-balao:24px; --toque:48px; --barra:64px;
   --dur-fast:160ms; --dur-base:260ms; --dur-slow:320ms;
   --ease-out:cubic-bezier(.2,.8,.2,1); --ease-in:cubic-bezier(.4,0,1,1);
 }

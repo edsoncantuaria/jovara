@@ -1,5 +1,5 @@
 .estados{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.estado{border:1px solid var(--linha);border-radius:18px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+.estado{border:1px solid var(--linha);border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
 .estado .rot{font-size:13px;color:var(--txt2);font-weight:700}
 .estado .arte{width:100%;max-width:240px;height:64px}
 .osso{height:14px;border-radius:7px;background:var(--sup2);width:100%}

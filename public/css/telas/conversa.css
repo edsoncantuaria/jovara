@@ -6,7 +6,7 @@
 .balao.alba,.balao.team{align-self:flex-end;margin-left:12%;border-bottom-right-radius:4px}
 .balao.alba{background:var(--info-bg);border-color:var(--info-borda)}
 .balao.team{background:var(--noite);border-color:var(--txt2)}
-.balao.note{align-self:stretch;max-width:100%;margin:0;background:var(--alerta-bg);border-color:var(--alerta-borda)}
+.balao.note{align-self:stretch;max-width:100%;margin:0;background:var(--sup);border:1.5px dashed var(--txt3)}
 .balao .autor{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;font-weight:700;color:var(--txt2);margin-bottom:3px}
 .balao .orig{margin-top:8px;padding-top:8px;border-top:1px dashed var(--txt3);color:var(--txt2);font-size:14.5px}
 .balao .ver{min-height:44px;margin:0 0 -6px;font-size:13px}
@@ -69,7 +69,7 @@
 
 .btn.discreto{border-color:transparent;color:var(--txt2);font-weight:600}
 .remetente{color:var(--txt)}
-.balao .entrega{margin-top:6px;font-size:12.5px;color:var(--alerta-txt)}
+.balao .entrega{margin-top:6px;font-size:12.5px;color:var(--erro-txt)}
 .balao .autor .selo{font-size:11px;padding:0 6px;min-height:0}
 .previa textarea{width:100%;margin:6px 0;padding:8px 10px;border-radius:8px;border:1.5px solid var(--info-borda);background:var(--noite);resize:vertical}
 .escolha-direta{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;cursor:pointer}

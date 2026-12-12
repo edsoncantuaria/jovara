@@ -10,7 +10,8 @@
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:var(--toque);min-width:var(--toque);justify-content:center;padding:0 14px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--txt2);font-weight:600;font-size:14px;cursor:pointer;text-decoration:none;white-space:nowrap}
 .pill[aria-pressed="true"],.pill[aria-selected="true"],.pill[aria-current="true"]{background:var(--sup2);border-color:var(--txt2);color:#fff}
-.selo{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:6px;border:1px solid;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+.selo{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;border:1px solid;font-size:12.5px;font-weight:700;line-height:1.5;white-space:nowrap}
+.selo svg.i{width:13px;height:13px;stroke-width:2}
 .selo.ok{color:var(--ok-txt);background:var(--ok-bg);border-color:var(--ok-borda)}
 .selo.alerta{color:var(--alerta-txt);background:var(--alerta-bg);border-color:var(--alerta-borda)}
 .selo.erro{color:var(--erro-txt);background:var(--erro-bg);border-color:var(--erro-borda)}
@@ -21,6 +22,16 @@
 .aviso.info{color:var(--info-txt);background:var(--info-bg);border-color:var(--info-borda)}
 .aviso.erro{color:var(--erro-txt);background:var(--erro-bg);border-color:var(--erro-borda)}
 .aviso.ok{color:var(--ok-txt);background:var(--ok-bg);border-color:var(--ok-borda)}
+/* O mesmo ícone do selo em avisos, erros de campo e toast, para o estado nunca depender só da cor. */
+:root{
+  --i-ok:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4.5 4.5L19 7'/%3E%3C/svg%3E");
+  --i-alerta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  --i-erro:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 2 20h20zM12 10v4M12 17v.1'/%3E%3C/svg%3E");
+}
+.aviso.ok::before,.aviso.alerta::before,.aviso.erro::before,.erro-campo:not(:empty)::before,.balao .entrega::before,.toast::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--i-erro) center/contain no-repeat;mask:var(--i-erro) center/contain no-repeat}
+.aviso.ok::before,.toast::before{-webkit-mask-image:var(--i-ok);mask-image:var(--i-ok)}
+.aviso.alerta::before{-webkit-mask-image:var(--i-alerta);mask-image:var(--i-alerta)}
+.erro-campo:not(:empty)::before,.balao .entrega::before,.toast::before{display:inline-block;margin-right:6px;vertical-align:-3px}
 .campo{display:flex;flex-direction:column;gap:6px}
 .campo>label,.rotulo{font-weight:600;font-size:14px}
 .campo input,.campo select,.campo textarea,.busca input,.sel{min-height:var(--toque);padding:10px 14px;border-radius:var(--raio);border:1.5px solid var(--linha);background:var(--noite);width:100%}
@@ -38,8 +49,8 @@
 .menu-caixa{position:fixed;z-index:60;min-width:230px;padding:6px;background:var(--sup2);border:1px solid var(--txt3);border-radius:var(--raio);animation:surge var(--dur-fast) var(--ease-out)}
 .menu-caixa :is(button,a){display:flex;align-items:center;gap:10px;width:100%;min-height:var(--toque);padding:0 12px;border:0;background:none;color:var(--txt);text-align:left;text-decoration:none;font-weight:600;font-size:14px;border-radius:8px;cursor:pointer}
 .menu-caixa :is(button,a):hover{background:var(--sup)}
-.menu-caixa .perigo{color:var(--erro-txt)}
-dialog{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border-radius:18px;border:1px solid var(--linha);background:var(--sup);color:var(--txt);animation:surge var(--dur-base) var(--ease-out)}
+.menu-caixa .perigo{color:var(--erro-txt);background:var(--erro-bg)}
+dialog{margin:auto;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px;border-radius:24px;border:1px solid var(--linha);background:var(--sup);color:var(--txt);animation:surge var(--dur-base) var(--ease-out)}
 dialog::backdrop{background:rgba(8,9,20,.74)}
 dialog h2{margin-bottom:10px}
 .dialog-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
@@ -50,4 +61,3 @@ dialog h2{margin-bottom:10px}
 
 .menu-caixa{max-width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto}
 .menu-caixa :is(button,a){line-height:1.35;padding-block:8px}
-.menu-caixa .perigo{color:var(--erro-txt)}

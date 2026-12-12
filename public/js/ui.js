@@ -15,6 +15,8 @@
     grafico: '<path d="M4 20h16M7 17v-5M12 17V6M17 17v-8"/>',
     voltar: '<path d="m14 6-6 6 6 6"/>',
     certo: '<path d="m5 12 4.500 4.500L19 7"/>',
+    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    falha: '<path d="M12 3 2 20h20zM12 10v4M12 17v.1"/>',
   };
   Object.assign(ICONES, {
     robo: '<path d="M5 9h14v10H5zM12 9V5M9 13h.1M15 13h.1M9 16h6"/>',
@@ -28,7 +30,9 @@
   U.icone = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
   U.marca = () => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21a9 9 0 0 1 18 0z" fill="#FFB37C"/><path d="M2 21h28" stroke="#F2EEE7" stroke-width="2" stroke-linecap="round"/><path d="M9 26h14" stroke="#8A8FB5" stroke-width="2" stroke-linecap="round"/></svg>`;
   U.seta = '<span class="seta" aria-hidden="true">→</span>';
-  U.selo = (tipo, texto) => `<span class="selo ${tipo}">${U.esc(texto)}</span>`;
+  /* Os três estados levam ícone além do rótulo. */
+  const ICONE_DO_SELO = { ok: 'certo', alerta: 'relogio', erro: 'falha' };
+  U.selo = (tipo, texto) => `<span class="selo ${tipo}">${ICONE_DO_SELO[tipo] ? U.icone(ICONE_DO_SELO[tipo]) : ''}${U.esc(texto)}</span>`;
   U.info = (texto, rotulo) => `<span class="pop"><button type="button" data-pop="${U.esc(texto)}" aria-expanded="false" aria-label="${U.esc(rotulo || A.L('More information', 'Mais informações', 'Más información'))}">${U.icone('info')}</button></span>`;
   U.menu = (itens, rotulo) => `<button type="button" class="btn icone" data-menu="${U.esc(JSON.stringify(itens))}" aria-haspopup="true" aria-expanded="false" aria-label="${U.esc(rotulo || A.L('More actions', 'Mais ações', 'Más acciones'))}">${U.icone('mais')}</button>`;
 
