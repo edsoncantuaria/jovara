@@ -103,13 +103,13 @@ The public page offers its "ask it yourself" box only when this example account 
 | See receipts with installment history and balance                              | plan screen → receipts                                                              |
 | Compare periods and export reports as CSV                                      | reports; `e2e/behavior.spec.ts`                                                     |
 | Switch the whole interface between English, Portuguese and Spanish             | header language switcher; `public/js/i18n.js`                                       |
-| Recover a password with a single-use emailed link                              | sign-in → I forgot my password; `e2e/flows.spec.ts`                                 |
+| Recover a password with a single-use emailed link                              | sign-in → Forgot password; `e2e/flows.spec.ts`                                      |
 | Confirm the AI never quotes an unapproved price                                | Automation → rehearsal; `test/unit/domain.test.ts`                                  |
 
 ## What it does
 
 - **Inbox**: three columns (list, conversation, client card), filters for unread,
-  waiting-for-team, with-Trivon, with-me and resolved, search by name/phone/language,
+  waiting-for-team, with-Trivon, assigned and resolved, search by name/phone/language,
   internal notes, quick replies, attachments by file name.
 - **Scheduling**: one horizon per staff member per day, free whole hours only, booked
   slots rise onto the horizon line when confirmed, manual booking from the counter.

@@ -21,7 +21,7 @@
     const inicio = fala('cli', PEDIDO) + fala('alba', OFERTA);
     const fim = escolhido
       ? `${fala('cli', escolha(escolhido), chega)}${fala('alba', confirmacao(escolhido), chega)}
-        <p class="depois"><a class="lnk" href="entrar.html?modo=criar">${A.L('Create my account', 'Criar minha conta', 'Crear mi cuenta')}</a><button type="button" class="lnk" data-refazer>${A.L('Start over', 'Recomeçar', 'Empezar de nuevo')}</button></p>`
+        <p class="depois"><a class="lnk" href="entrar.html?modo=criar">${A.L('Create account', 'Criar conta', 'Crear cuenta')}</a><button type="button" class="lnk" data-refazer>${A.L('Start over', 'Recomeçar', 'Empezar de nuevo')}</button></p>`
       : `<div class="escolhas"><p class="peq mudo">${A.L('Your turn: answer as Camila.', 'Sua vez: responda como Camila.', 'Tu turno: responde como Camila.')}</p><div class="linha-f">${['14:00', '16:00'].map((h) => `<button type="button" class="btn" data-hora="${h}" lang="es">A las ${h} ${U.seta}</button>`).join('')}</div></div>`;
     alvo.innerHTML = inicio + fim;
     A.dia.pintar(escolhido, recem);

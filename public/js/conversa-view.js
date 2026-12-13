@@ -8,7 +8,7 @@
   A.situacao = (c) => ({
     waiting: U.selo('alerta', L('Waiting for team', 'Aguardando equipe', 'Esperando al equipo')),
     alba: U.selo('info', L('With Trivon', 'Com o Trivon', 'Con Trivon')),
-    mine: U.selo('neutro', L('With me', 'Comigo', 'Conmigo')),
+    mine: U.selo('neutro', L('Assigned', 'Atribuída', 'Asignada')),
     resolved: U.selo('ok', L('Resolved', 'Resolvida', 'Resuelta')),
   })[c.status];
 
@@ -29,7 +29,7 @@
   /* Eventos do sistema vêm como JSON no corpo; aqui viram frase na língua da interface. */
   const dataEvento = (iso) => A.dataLonga(iso);
   const EVENTOS = {
-    took_over: () => L('I took over. Trivon stays quiet.', 'Assumi a conversa. O Trivon fica quieto.', 'Tomé el chat. Trivon queda en silencio.'),
+    took_over: () => L('Conversation taken over. Trivon stays quiet.', 'Conversa assumida. O Trivon fica quieto.', 'Conversación tomada. Trivon queda en silencio.'),
     returned: () => L('Returned to Trivon.', 'Devolvida para o Trivon.', 'Devuelta a Trivon.'),
     reopened: () => L('Conversation reopened.', 'Conversa reaberta.', 'Conversación reabierta.'),
     resolved: () => L('Conversation resolved.', 'Conversa resolvida.', 'Conversación resuelta.'),

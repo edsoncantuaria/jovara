@@ -30,7 +30,7 @@ test('sign up, set up, serve a client on WhatsApp, book, and pay the plan in par
     await page.getByLabel('City').fill('Paraty');
     for (let step = 0; step < 4; step += 1)
       await page.getByRole('button', { name: /Continue/ }).click();
-    await page.getByRole('button', { name: /Finish and add my first service/ }).click();
+    await page.getByRole('button', { name: /Finish and add first service/ }).click();
     await expect(page).toHaveURL(/servicos\.html/);
   });
 
@@ -139,7 +139,7 @@ test('recover a forgotten password with the emailed single-use link', async ({ p
   await page.request.post('/api/auth/logout');
 
   await page.goto('/entrar.html');
-  await page.getByRole('button', { name: 'I forgot my password' }).click();
+  await page.getByRole('button', { name: 'Forgot password' }).click();
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: /Send me the link/ }).click();
   await expect(page.getByText(/single-use link is on its way/)).toBeVisible();

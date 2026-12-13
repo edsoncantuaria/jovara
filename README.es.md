@@ -104,13 +104,13 @@ La página pública solo ofrece la caja "pregunta tú" cuando existe esa cuenta 
 | Ver recibos con historial de cuotas y saldo                                                    | pantalla Plan → recibos                                                                 |
 | Comparar períodos y exportar informes en CSV                                                   | informes; `e2e/behavior.spec.ts`                                                        |
 | Cambiar toda la interfaz entre inglés, portugués y español                                     | selector del encabezado; `public/js/i18n.js`                                            |
-| Recuperar la contraseña con un enlace de un solo uso por correo                                | entrada → Olvidé mi contraseña; `e2e/flows.spec.ts`                                     |
+| Recuperar la contraseña con un enlace de un solo uso por correo                                | entrada → Recuperar contraseña; `e2e/flows.spec.ts`                                     |
 | Comprobar que la IA nunca cita un precio no aprobado                                           | Automatizar → Probar; `test/unit/domain.test.ts`                                        |
 
 ## Qué hace
 
 - **Bandeja**: tres columnas (lista, conversación, ficha de la cliente), filtros de no
-  leídas, esperando al equipo, con Trivon, conmigo y resueltas, búsqueda por nombre,
+  leídas, esperando al equipo, con Trivon, asignadas y resueltas, búsqueda por nombre,
   teléfono e idioma, notas internas, respuestas rápidas, adjuntos por nombre de archivo.
 - **Agenda**: un horizonte por persona y por día, solo horas enteras libres, el horario
   confirmado sube a la línea, reserva manual desde el mostrador.

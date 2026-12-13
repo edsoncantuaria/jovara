@@ -28,7 +28,7 @@
   function pintar() {
     const t = TELAS[modo];
     const links = modo === 'entrar'
-      ? troca('recuperar', L('I forgot my password', 'Esqueci minha senha', 'Olvidé mi contraseña')) + troca('criar', L('Create account', 'Criar conta', 'Crear cuenta'))
+      ? troca('recuperar', L('Forgot password', 'Recuperar senha', 'Recuperar contraseña')) + troca('criar', L('Create account', 'Criar conta', 'Crear cuenta'))
       : troca('entrar', L('Back to sign in', 'Voltar para entrar', 'Volver a entrar'));
     main.querySelector('[data-form]').innerHTML = `<h2>${t.titulo}</h2>
       ${t.campos.map((c) => CAMPOS[c]()).join('')}

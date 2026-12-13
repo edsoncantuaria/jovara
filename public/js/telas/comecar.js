@@ -20,7 +20,7 @@
     const [titulo, corpo] = PASSOS[passo];
     const ultimo = passo === PASSOS.length - 1;
     main.querySelector('[data-passo]').innerHTML = `<p class="mudo peq">${L('Step', 'Passo', 'Paso')} ${passo + 1} / ${PASSOS.length}</p><h1>${titulo}</h1><div class="pilha" style="margin-top:18px">${corpo()}</div><p class="campo"><span class="erro-campo" role="alert" data-erro></span></p>
-      <div class="passo-acoes">${passo ? `<button type="button" class="btn" data-acao="voltar">${L('Back', 'Voltar', 'Volver')}</button>` : '<span></span>'}<button type="submit" class="btn primario">${ultimo ? L('Finish and add my first service', 'Concluir e cadastrar meu primeiro serviço', 'Terminar y añadir mi primer servicio') : L('Continue', 'Continuar', 'Continuar')} ${U.seta}</button></div>`;
+      <div class="passo-acoes">${passo ? `<button type="button" class="btn" data-acao="voltar">${L('Back', 'Voltar', 'Volver')}</button>` : '<span></span>'}<button type="submit" class="btn primario">${ultimo ? L('Finish and add first service', 'Concluir e cadastrar primeiro serviço', 'Terminar y registrar el primer servicio') : L('Continue', 'Continuar', 'Continuar')} ${U.seta}</button></div>`;
     const sol = main.querySelector('.sol');
     sol.style.transform = `translateX(${(passo / (PASSOS.length - 1)) * 100}%)`;
   }
