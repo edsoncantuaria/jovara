@@ -18,7 +18,7 @@
     ['novas', L('Unread', 'Não lidas', 'Sin leer')],
     ['waiting', L('Waiting', 'Aguardando', 'En espera')],
     ['alba', L('With Trivon', 'Com o Trivon', 'Con Trivon')],
-    ['mine', L('With me', 'Comigo', 'Conmigo')],
+    ['mine', L('Assigned', 'Atribuídas', 'Asignadas')],
     ['resolvida', L('Resolved', 'Resolvidas', 'Resueltas')],
   ];
 

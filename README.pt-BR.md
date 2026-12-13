@@ -103,13 +103,13 @@ A página pública só oferece a caixa "pergunte você" quando essa conta de exe
 | Ver recibos com histórico de parcelas e saldo                                        | tela Plano → recibos                                                               |
 | Comparar períodos e exportar relatórios em CSV                                       | relatórios; `e2e/behavior.spec.ts`                                                 |
 | Trocar toda a interface entre inglês, português e espanhol                           | seletor no topo; `public/js/i18n.js`                                               |
-| Recuperar a senha com link de uso único por e-mail                                   | entrada → Esqueci minha senha; `e2e/flows.spec.ts`                                 |
+| Recuperar a senha com link de uso único por e-mail                                   | entrada → Recuperar senha; `e2e/flows.spec.ts`                                     |
 | Conferir que a IA nunca cita um preço não aprovado                                   | Automação → Testar; `test/unit/domain.test.ts`                                     |
 
 ## O que faz
 
 - **Caixa de entrada**: três colunas (lista, conversa, ficha da cliente), filtros de não
-  lidas, aguardando equipe, com o Trivon, comigo e resolvidas, busca por nome, telefone e
+  lidas, aguardando equipe, com o Trivon, atribuídas e resolvidas, busca por nome, telefone e
   idioma, notas internas, respostas rápidas, anexos por nome de arquivo.
 - **Agenda**: um horizonte por pessoa por dia, só horários inteiros livres, o horário
   confirmado sobe para a linha, reserva manual pelo balcão.
