@@ -6,8 +6,8 @@
   const hhmm = (t) => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
   A.addMinutes = (h, m) => hhmm(min(h) + m);
 
-  /* faixas: [{quem, slots:[{ini, fim, tipo, texto, novo}]}]; horas: {abre, fecha} do negócio. */
-  A.horizonte = (faixas, rotulo, horas) => {
+  /* faixas: [{quem, staffId, fechado, trilhaRotulo, slots:[{ini, fim, tipo, texto, novo}]}]; horas: {abre, fecha} do negócio. */
+  A.horizonte = (faixas, rotulo, horas, opcoes = {}) => {
     const { abre, fecha } = horas;
     const total = (fecha - abre) * 60;
     const pct = (h) => ((min(h) - abre * 60) / total) * 100;
@@ -17,7 +17,16 @@
     if (marcas[marcas.length - 1] !== fecha && fecha - marcas[marcas.length - 1] >= 2) marcas.push(fecha);
     const eixo = marcas.map((h) => `<span style="left:${((h - abre) / (fecha - abre)) * 100}%">${h}:00</span>`).join('');
     const descricao = faixas.flatMap((f) => f.slots.map((s) => `${f.quem || ''} ${s.ini}–${s.fim} ${s.texto || ''}`)).join('; ');
-    return `<div class="hz" role="img" aria-label="${U.esc(`${rotulo}. ${descricao}`)}">${faixas.map((f) => `<div class="hz-faixa">${f.quem ? `<span class="hz-quem">${U.esc(f.quem)}</span>` : ''}${f.slots.map(slot).join('')}${f.vazio && !f.slots.length ? `<span class="hz-vazio">${U.esc(f.vazio)}</span>` : ''}</div>`).join('')}<div class="hz-eixo">${eixo}</div></div>`;
+    const interativo = Boolean(opcoes && opcoes.interativo);
+    const roleAttr = interativo ? `role="region" aria-label="${U.esc(rotulo)}"` : `role="img" aria-label="${U.esc(`${rotulo}. ${descricao}`)}"`;
+    const renderFaixa = (f) => {
+      const trilha = interativo && !f.fechado
+        ? `<button type="button" class="hz-trilha" data-acao="livres" data-id="${U.esc(f.staffId || '')}" aria-label="${U.esc(f.trilhaRotulo || rotulo)}"></button>`
+        : (!f.fechado && interativo === false ? '' : '');
+      const classe = `hz-faixa${f.fechado ? ' hz-fechada' : ' hz-aberta'}`;
+      return `<div class="${classe}">${f.quem ? `<span class="hz-quem">${U.esc(f.quem)}</span>` : ''}${trilha}${f.slots.map(slot).join('')}${f.vazio && !f.slots.length ? `<span class="hz-vazio">${U.esc(f.vazio)}</span>` : ''}</div>`;
+    };
+    return `<div class="hz" ${roleAttr}>${faixas.map(renderFaixa).join('')}<div class="hz-eixo">${eixo}</div></div>`;
   };
 
   const vazio = (boot, data) => {
@@ -30,8 +39,12 @@
   A.faixasDoDia = (boot, reservas, data, novoId) => {
     const servico = (id) => boot.services.find((s) => s.id === id);
     const cliente = (id) => boot.customers.find((c) => c.id === id);
+    const diaFechado = new Date(`${data}T12:00:00Z`).getUTCDay() === boot.business.closedWeekday;
     return boot.team.filter((p) => p.role !== 'staff').map((p) => ({
       quem: p.name,
+      staffId: p.id,
+      fechado: diaFechado,
+      trilhaRotulo: `${A.L('See free times with', 'Ver horários livres com', 'Ver horarios libres con')} ${p.name}`,
       vazio: vazio(boot, data),
       slots: reservas.filter((b) => b.date === data && servico(b.serviceId).staffId === p.id).map((b) => ({
         ini: b.start,

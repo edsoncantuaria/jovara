@@ -106,14 +106,24 @@
     d.showModal();
   });
 
-  U.aviso = (texto) => {
+  U.aviso = (texto, opcoes = {}) => {
     document.querySelector('.toast')?.remove();
     const t = document.createElement('div');
     t.className = 'toast';
     t.setAttribute('role', 'status');
-    t.textContent = texto;
+    const msg = document.createElement('span');
+    msg.textContent = texto;
+    t.append(msg);
+    if (opcoes && opcoes.acao && opcoes.acao.rotulo) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-acao';
+      btn.textContent = opcoes.acao.rotulo;
+      btn.addEventListener('click', () => { t.remove(); if (opcoes.acao.aoClicar) opcoes.acao.aoClicar(); });
+      t.append(btn);
+    }
     document.body.append(t);
-    setTimeout(() => t.remove(), 3600);
+    setTimeout(() => t.remove(), opcoes && opcoes.acao ? 5200 : 3600);
   };
   U.acoes = (mapa) => document.addEventListener('click', (ev) => {
     const alvo = ev.target.closest('[data-acao]');

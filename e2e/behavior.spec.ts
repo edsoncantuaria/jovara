@@ -19,14 +19,19 @@ async function conversations(
 
 test.beforeEach(async ({ page }) => loginAs(page));
 
-test('inbox filters sit in two compact rows', async ({ page }) => {
+test('inbox filters use search + status combobox and removable chips', async ({ page }) => {
   await page.goto('/conversas.html');
-  const pills = page.locator('[data-pills] .pill');
-  await expect(pills).toHaveCount(6);
-  const tops = await pills.evaluateAll((els) => [
-    ...new Set(els.map((el) => Math.round(el.getBoundingClientRect().top))),
-  ]);
-  expect(tops).toHaveLength(2);
+  const combo = page.getByRole('button', { name: 'Filter by status' });
+  await expect(combo).toBeVisible();
+  await expect(page.locator('[data-chips]')).toBeHidden();
+  await combo.click();
+  const options = page.getByRole('listbox', { name: 'Filter by status' }).getByRole('option');
+  await expect(options).toHaveCount(6);
+  await options.filter({ hasText: 'Waiting' }).click();
+  const chip = page.getByRole('button', { name: /Remove filter: Waiting/ });
+  await expect(chip).toBeVisible();
+  await chip.click();
+  await expect(page.locator('[data-chips]')).toBeHidden();
 });
 
 test('received and sent messages are visually distinct, and the footer has no orphan line', async ({
@@ -82,13 +87,17 @@ test('a long client name is truncated safely in the header', async ({ page }) =>
   expect(fits).toBe(true);
 });
 
-test('the schedule highlights today and lets you reach the afternoon times', async ({ page }) => {
+test('the schedule highlights today and opens free times on demand in a modal', async ({ page }) => {
   await page.goto('/agenda.html');
   const today = page.locator('.semana [data-hoje]');
   await expect(today).toHaveAttribute('aria-current', 'date');
   await expect(today).toContainText('10');
   await page.goto('/agenda.html?d=2026-12-13');
-  const painting = page.locator('.livre-serv', { hasText: 'Pottery painting' });
+  await expect(page.locator('.livre-serv')).toHaveCount(0);
+  await page.getByRole('button', { name: /^Free times/ }).click();
+  const dialog = page.getByRole('dialog', { name: 'Free times' });
+  await expect(dialog).toBeVisible();
+  const painting = dialog.locator('.livre-serv', { hasText: 'Pottery painting' });
   await expect(painting.getByRole('button', { name: /^Book 17:00/ })).toHaveCount(0);
   await painting.getByRole('button', { name: /Show all/ }).click();
   await expect(painting.getByRole('button', { name: /^Book 17:00/ })).toBeVisible();

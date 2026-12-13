@@ -6,7 +6,6 @@
 .dia .hz{--faixa:108px}
 .dia .hz-slot{height:34px;border-radius:4px 4px 0 0;font-size:12px;z-index:1}
 .dia .hz-faixa{border-bottom-color:var(--txt2);overflow:hidden}
-.dia .hz-slot.marcado,.dia .hz-slot.livre{background-color:var(--sup2)}
 .arco{display:none}
 .astro{display:none}
 .momento .hora{transition:transform var(--dur-base) var(--ease-out);transform-origin:left}

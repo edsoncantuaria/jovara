@@ -1,30 +1,33 @@
-.hoje{margin-bottom:24px}
-.hoje .hz{margin-top:14px;--faixa:56px}
-.hoje .hz-slot{height:30px}
-.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:24px}
-.semana button{min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--linha);border-radius:var(--raio);background:transparent;cursor:pointer;color:var(--txt2);font-size:13px;min-width:0}
-.semana button b{color:var(--txt);font-size:16px}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.semana button{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--sup);cursor:pointer;color:var(--txt2);font-size:13px;min-width:0}
+.semana button b{color:var(--txt);font-size:15px;font-weight:600}
 .semana button[aria-pressed="true"]{background:var(--sup2);border-color:#C9D1D9;color:var(--txt);box-shadow:inset 0 -2px 0 var(--acento)}
+.semana button[data-hoje]{border-color:var(--txt2);box-shadow:inset 0 -2px 0 var(--damasco)}
+.semana button[data-hoje] b::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--damasco);vertical-align:middle}
+.agenda-barra{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px}
+.agenda-barra .busca{flex:0 1 280px}
+.agenda-unificada{display:flex;flex-direction:column;gap:18px}
+.dia-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.dia-cab p{margin-top:2px}
+.agenda-regua .hz{--faixa:56px}
+.agenda-regua .hz-slot,.agenda-regua .hz-trilha{height:30px}
+.agenda-lista{border-top:1px solid var(--linha);padding-top:4px}
 .ags{list-style:none}
 .ags li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--linha)}
-.ags .hora{font-weight:600;font-size:16px;letter-spacing:-.02em}
-.ags .hora small{display:block;font-weight:500;font-size:13px;color:var(--txt2);letter-spacing:0}
+.ags li:first-child{border-top:0}
+.ags li.ag-novo{background:var(--noite);margin-inline:-12px;padding-inline:12px;border-radius:var(--raio)}
+.ags .hora{font-weight:600;font-size:15px;letter-spacing:-.02em}
+.ags .hora small{display:block;font-weight:500;font-size:12px;color:var(--txt2);letter-spacing:0}
+.ags .linha-f{margin-top:6px;flex-wrap:wrap;gap:8px}
+.vazio-dia{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 0 4px}
 .livres{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.agenda-grade{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:900px){.agenda-grade{grid-template-columns:minmax(0,1fr)}}
+.livre-serv+.livre-serv{padding-top:10px;border-top:1px solid var(--linha)}
+.nome-longo{display:block;overflow-wrap:anywhere}
+.btn.pequeno{min-height:36px;padding:4px 12px;font-size:13px}
 @media (max-width:600px){
   .semana{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .agenda-barra .busca{flex-basis:100%}
   .ags li{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
   .ags li .hora{grid-column:1/-1}
   .ags .hora small{display:inline;margin-left:8px}
 }
-.agenda-barra{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px}
-.agenda-barra .busca{flex:0 1 280px}
-@media (max-width:600px){.agenda-barra .busca{flex-basis:100%}}
-.agenda-dia{display:flex;flex-direction:column;gap:20px;min-width:0}
-.agenda-dia .hoje{margin:0}
-.semana button[data-hoje]{border-color:var(--txt2);box-shadow:inset 0 -3px 0 var(--damasco)}
-.semana button[data-hoje] b::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--damasco);vertical-align:middle}
-.nome-longo{display:block;overflow-wrap:anywhere}
-.ags .linha-f{margin-top:6px;flex-wrap:wrap;gap:8px}
-.btn.pequeno{min-height:36px;padding:4px 12px;font-size:13px}

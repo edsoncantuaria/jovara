@@ -6,9 +6,15 @@
 .arco-dia path{vector-effect:non-scaling-stroke}
 .arco-dia span{display:none}
 .arco-dia p{font-size:12px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.04em}
-.lista-topo{padding:12px 14px;border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:10px}
-.lista-topo .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.lista-topo .pill{padding:0 8px;font-size:12px;min-height:36px;justify-content:center}
+.lista-topo{padding:12px 14px;border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:8px}
+.inbox-filtros{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.filtro-combo{position:relative;display:inline-flex;align-items:center;min-height:36px;max-width:140px;padding:6px 28px 6px 10px;border:1px solid var(--linha);border-radius:6px;background:var(--sup);color:var(--txt);font-weight:500;font-size:13px;cursor:pointer;text-align:left}
+.filtro-combo:hover{background:var(--noite)}
+.filtro-combo[data-ativo="true"]{background:var(--sup2);border-color:#C9D1D9;box-shadow:inset 0 -2px 0 var(--acento)}
+.filtro-combo .seletor-seta{right:10px}
+.chips-ativos{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 8px;border-radius:6px;border:1px solid #C9D1D9;background:var(--sup2);color:var(--txt);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--acento)}
 .lista{flex:1;overflow-y:auto;list-style:none}
 .item{display:block;padding:10px 14px;border-bottom:1px solid var(--linha);color:var(--txt);text-decoration:none;position:relative}
 .item:hover{background:var(--noite)}
