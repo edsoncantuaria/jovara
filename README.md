@@ -309,7 +309,7 @@ list answers. With it, the settings screen shows the estimated cost per 100 mess
 from the price variables in `.env.example`; the estimate is a calculation, not a
 measurement, and model prices change.
 
-**Can I use it for a real business?** Yes: follow [Deploy](#deploy) on your own server
+**Can it be used for a real business?** Yes: follow [Deploy](#deploy) on your own server
 and connect your own providers.
 
 **Why does the assistant hand off so much?** By rule: refunds, complaints, anything not
