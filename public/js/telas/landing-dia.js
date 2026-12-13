@@ -6,6 +6,7 @@
   const palco = document.querySelector('[data-palco]');
   const relogio = document.querySelector('[data-relogio]');
   const horas = [...document.querySelectorAll('.hora[data-h]')];
+  const reguaLinks = [...document.querySelectorAll('[data-regua-h]')];
   const reveals = [...document.querySelectorAll('.reveal')];
   const limitar = (v) => Math.min(1, Math.max(0, v));
   const minutos = (h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3));
@@ -20,13 +21,14 @@
   }
   /* Altura do centro do sol acima do horizonte: sempre por cima dos horários marcados. */
   function trajeto(faixa, astro) {
-    const piso = faixa.clientHeight < 80 ? 29 : 38;
-    const amplitude = faixa.clientHeight - piso - astro.offsetHeight - 2;
+    const piso = faixa.clientHeight < 80 ? 28 : 38;
+    const amplitude = Math.max(8, faixa.clientHeight - piso - astro.offsetHeight - 4);
     return (p) => piso + Math.sin(p * Math.PI) * amplitude;
   }
   function desenharArco() {
     const faixa = palco.querySelector('.hz-faixa');
     const astro = palco.querySelector('.astro');
+    if (!faixa || !astro) return;
     const { clientWidth: w, clientHeight: h } = faixa;
     const r = astro.offsetHeight / 2;
     const altura = trajeto(faixa, astro);
@@ -38,7 +40,7 @@
 
   /* Hora do dia conforme a rolagem: cada capítulo ancora a sua própria hora. */
   function horaAtual() {
-    const fim = document.documentElement.scrollHeight - innerHeight;
+    const fim = Math.max(1, document.documentElement.scrollHeight - innerHeight);
     const marcos = [[0, 9], ...horas.slice(0, -1).map((el) => [Math.min(fim, el.getBoundingClientRect().top + scrollY - innerHeight * 0.34), Number(el.dataset.h)]), [fim, 18]];
     const y = Math.min(fim, scrollY);
     const i = Math.max(1, marcos.findIndex(([m]) => m >= y));
@@ -46,18 +48,30 @@
     return y1 > y0 ? h0 + (h1 - h0) * limitar((y - y0) / (y1 - y0)) : h1;
   }
 
+  function marcarRegua(hora) {
+    const ativo = reguaLinks.filter((el) => Number(el.dataset.reguaH) <= hora + 0.25).pop() || reguaLinks[0];
+    reguaLinks.forEach((el) => {
+      const atual = el === ativo;
+      el.classList.toggle('ativa', atual);
+      if (atual) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
+    });
+  }
+
   function mover() {
     const hora = parado ? 13 : horaAtual();
     const faixa = palco.querySelector('.hz-faixa');
     const astro = palco.querySelector('.astro');
+    if (!faixa || !astro) return;
     const p = (hora - 9) / 9;
     astro.style.transform = `translate(${p * (faixa.clientWidth - astro.offsetWidth)}px, ${-trajeto(faixa, astro)(p)}px)`;
     relogio.textContent = `${String(Math.floor(hora)).padStart(2, '0')}:${String(Math.floor((hora % 1) * 4) * 15).padStart(2, '0')}`;
+    marcarRegua(hora);
     if (parado) return;
     palco.querySelectorAll('.hz-slot:not(.novo)').forEach((el) => {
       const k = limitar((hora * 60 - Number(el.dataset.min) + 90) / 90);
       el.style.opacity = k;
-      el.style.transform = `translateY(${(1 - k) * 100}%)`;
+      el.style.transform = `translateY(${(1 - k) * -32}px)`;
     });
     const atual = horas.filter((el) => Number(el.dataset.h) <= hora + 0.05).pop();
     horas.forEach((el) => el.classList.toggle('agora', el === atual));
@@ -66,21 +80,15 @@
 
   /* Cada peça do capítulo entra na proporção do quanto já apareceu acima do horizonte. */
   function revelar() {
-    const base = innerHeight - palco.parentElement.offsetHeight;
+    const base = innerHeight - palco.parentElement.parentElement.offsetHeight;
     reveals.forEach((bloco) => {
-      const pecas = bloco.classList.contains('demo') ? [...bloco.children] : [bloco];
-      /* O deslocamento horizontal da entrada não pode passar do espaço do bloco na tela. */
       const caixa = bloco.getBoundingClientRect();
-      const alcance = Math.min(64, caixa.left, innerWidth - caixa.right);
-      pecas.forEach((el, i) => {
-        const topo = el.getBoundingClientRect().top - Number(el.dataset.y || 0);
-        const k = limitar((base - topo - i * 14) / (innerHeight * 0.26));
-        const y = (1 - k) * 56;
-        const x = bloco.classList.contains('demo') ? (1 - k) * (el.matches('.alba') ? alcance : -alcance) : 0;
-        el.dataset.y = y;
-        el.style.opacity = 0.12 + k * 0.88;
-        el.style.transform = k < 1 ? `translate(${x}px, ${y}px)` : '';
-      });
+      const topo = caixa.top - Number(bloco.dataset.y || 0);
+      const k = limitar((base - topo) / (innerHeight * 0.28));
+      const y = (1 - k) * 32;
+      bloco.dataset.y = y;
+      bloco.style.opacity = 0.18 + k * 0.82;
+      bloco.style.transform = k < 1 ? `translateY(${y}px)` : '';
     });
   }
 

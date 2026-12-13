@@ -27,7 +27,7 @@
   (async () => {
     boot = await A.boot();
     r = { negocio: boot.business.name, cidade: boot.business.city, linguas: [...boot.business.languages], nome: boot.assistant.name, tom: boot.assistant.tone, provedor: boot.business.provider };
-    main.innerHTML = `<div class="acesso"><header class="acesso-topo"><a class="marca" href="index.html">${U.marca()}<span>Trivon</span></a>${A.linguasHtml()}</header><div class="passos"><div class="trilho" aria-hidden="true"><div class="sol"><svg viewBox="0 0 34 17"><path d="M0 17a17 17 0 0 1 34 0z" fill="#B4B8D6"/></svg></div></div><form data-passo novalidate></form></div></div>`;
+    main.innerHTML = `<div class="acesso"><header class="acesso-topo"><a class="marca" href="index.html">${U.marca()}<span>Trivon</span></a>${A.linguasHtml()}</header><div class="passos"><div class="trilho" aria-hidden="true"><div class="sol"><svg viewBox="0 0 34 17"><path d="M0 17a17 17 0 0 1 34 0z" fill="#FFB37C"/></svg></div></div><form data-passo novalidate></form></div></div>`;
 
     const form = main.querySelector('form');
     form.addEventListener('input', (ev) => {

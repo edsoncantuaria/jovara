@@ -79,7 +79,7 @@
 
   main.innerHTML = `<div class="acesso"><header class="acesso-topo"><a class="marca" href="index.html">${U.marca()}<span>Trivon</span></a>${A.linguasHtml()}</header>
     <div class="entrada-grade"><div class="amanhecer"><h1>${L('See who wrote overnight.', 'Veja quem escreveu enquanto você dormia.', 'Mira quién escribió mientras dormías.')}</h1><p class="mudo">${L('Messages in their language, times on your day.', 'Mensagens no idioma deles, horários no seu dia.', 'Mensajes en su idioma, horarios en tu día.')}</p>
-      <svg viewBox="0 0 480 120" aria-hidden="true"><path d="M180 90a60 60 0 0 1 120 0z" fill="none" stroke="#B4B8D6" stroke-width="1.5"/><path d="M0 90h480" stroke="#8A8FB5" stroke-width="1.5"/><path d="M60 90a22 22 0 0 1 44 0M360 90a30 30 0 0 1 60 0" fill="#262A52" stroke="#B4B8D6" stroke-width="1.5"/><path d="M130 104h220M190 116h100" stroke="#353A68" stroke-width="1.5"/></svg></div>
+      <svg viewBox="0 0 480 120" aria-hidden="true"><path d="M40 90Q240 -8 440 90" fill="none" stroke="#353A68" stroke-width="1.5" stroke-dasharray="4 6"/><path d="M180 90a60 60 0 0 1 120 0z" fill="#FFB37C" fill-opacity=".22" stroke="#FFB37C" stroke-width="1.8"/><path d="M0 90h480" stroke="#B4B8D6" stroke-width="1.5"/><path d="M60 90a22 22 0 0 1 44 0M360 90a30 30 0 0 1 60 0" fill="#262A52" stroke="#7C86C8" stroke-width="1.5"/><path d="M130 104h220M190 116h100" stroke="#353A68" stroke-width="1.5"/></svg></div>
     <form class="pilha linha-form" data-form novalidate></form></div></div>`;
 
   main.querySelector('form').addEventListener('submit', async (ev) => {

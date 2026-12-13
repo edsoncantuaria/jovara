@@ -1,0 +1,48 @@
+{
+  "nome": "Trivon",
+  "slug": "trivon",
+  "descricao": "Assistente trilíngue no WhatsApp (PT/EN/ES) para turismo, hotelaria e negócios que atendem estrangeiros, com dúvidas frequentes, marcação simples e passagem para uma pessoa.",
+  "paleta": {
+    "noite": "#14162A",
+    "superficie": "#1D2040",
+    "superficie_elevada": "#262A52",
+    "linha": "#353A68",
+    "texto": "#F2EEE7",
+    "texto_secundario": "#B4B8D6",
+    "damasco": "#FFB37C",
+    "tinta_no_damasco": "#14162A",
+    "atendido": "#FFD2A8",
+    "aguardando": "#7C86C8",
+    "falha": "#E86A8A"
+  },
+  "fontes": {
+    "display": "Albert Sans",
+    "ui": "Albert Sans",
+    "arquivos": [
+      "public/fonts/albert-sans-latin.woff2",
+      "public/fonts/albert-sans-latin-ext.woff2"
+    ],
+    "tracking_display": "-0.03em"
+  },
+  "forma": {
+    "assinatura": "arco de horizonte monumental com nascer do sol em damasco",
+    "raio_superficie": 24,
+    "raio_balao": 16,
+    "raio_controle": 10
+  },
+  "navegacao": {
+    "landing": "régua de horários (09:00–18:00) integrada ao horizonte com sol acompanhando o scroll",
+    "app": "barra superior índigo noturno sem sidebar, subnavegação contextual e barra inferior em telas estreitas"
+  },
+  "anti_padrao": [
+    "hero 2 colunas com screenshot",
+    "grade de cards iguais",
+    "inbox de 3 colunas",
+    "sidebar padrão",
+    "rio de balões",
+    "fio vertical com nós",
+    "trilhas com carimbo"
+  ],
+  "campo": "índigo noturno #14162A dominante do topo ao rodapé",
+  "layout": "composição centrada no céu noturno com arco sangrando a largura, cartão da recepção arredondado sobre o horizonte e capítulos temporais 10:00–18:00"
+}

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trivon · Trilingual AI WhatsApp assistant for tourism and hospitality</title>
 <meta name="description" content="A trilingual AI assistant on WhatsApp (English, Portuguese, Spanish) for tourism, hospitality and businesses that serve foreign customers: FAQ, simple booking and handoff to a person.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#14162A">
 <meta property="og:title" content="Trivon: the right time on your day">
 <meta property="og:description" content="A trilingual AI assistant on WhatsApp for tourism, hospitality and businesses that serve foreign customers.">
 <meta property="og:image" content="og.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/albert-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/componentes.css">
@@ -20,9 +20,9 @@
 <link rel="stylesheet" href="css/telas/landing.css">
 <link rel="stylesheet" href="css/telas/landing-dia.css">
 </head>
-<body>
+<body class="lp">
 <header class="lp-topo">
-  <a class="marca" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#1F2328"/><path d="M10 11h12M16 11v11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="23" r="2.5" fill="#4338CA"/></svg><span>Trivon</span></a>
+  <a class="marca" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#14162A" stroke="#353A68" stroke-width="1.5"/><path d="M6 21C9 11 23 11 26 21" fill="none" stroke="#B4B8D6" stroke-width="1.5" stroke-dasharray="2.5 2.5" stroke-linecap="round"/><path d="M11 21a5 5 0 0 1 10 0Z" fill="#FFB37C"/><path d="M5 21h22" stroke="#F2EEE7" stroke-width="1.8" stroke-linecap="round"/></svg><span>Trivon</span></a>
   <nav class="lp-nav" aria-label="Site" data-pt-label="Site" data-es-label="Sitio">
     <a href="#como" data-pt="Como funciona" data-es="Cómo funciona">How it works</a>
     <a href="#precos" data-pt="Preços" data-es="Precios">Pricing</a>
@@ -42,70 +42,146 @@
 </header>
 <main id="conteudo">
 <div class="jornada">
-<section class="hero">
-  <div class="hero-texto">
-    <p class="recorte" data-pt="Para turismo, hotelaria e negócios que atendem estrangeiro" data-es="Para turismo, hotelería y negocios que atienden a extranjeros">For tourism, hospitality and businesses that serve foreigners</p>
+<section class="hero" id="inicio">
+  <div class="hero-ceu">
+    <p class="recorte" data-pt="WhatsApp em PT · EN · ES para turismo e hotelaria" data-es="WhatsApp en PT · EN · ES para turismo y hotelería">WhatsApp in EN · PT · ES for tourism and hospitality</p>
     <h1 data-pt="Eles escrevem no idioma deles. O horário certo cai no seu dia." data-es="Escriben en su idioma. La hora correcta cae en tu día.">They write in their language. The right time lands on your day.</h1>
-    <p class="sub" data-pt="Atendente de WhatsApp com IA trilíngue, em inglês, português e espanhol: responde dúvidas frequentes, marca horários simples e passa a conversa para uma pessoa." data-es="Asistente de WhatsApp con IA trilingüe, en inglés, portugués y español: responde dudas frecuentes, agenda horarios sencillos y pasa el chat a una persona.">A trilingual AI assistant on WhatsApp, in English, Portuguese and Spanish: it answers frequent questions, books simple times and passes the chat to a person.</p>
-    <div class="hero-acoes"><a class="btn primario" href="entrar.html?modo=criar"><span data-pt="Criar conta" data-es="Crear cuenta">Create account</span> <span class="seta" aria-hidden="true">→</span></a>
-    <a class="btn" href="#como" data-pt="Ver como funciona" data-es="Ver cómo funciona">See how it works</a></div>
-    <p class="peq mudo" data-pt="Os exemplos desta página usam dados fictícios." data-es="Los ejemplos de esta página usan datos ficticios.">The examples on this page use fictional data.</p>
+    <p class="sub" data-pt="Responde dúvidas frequentes, marca horários simples e passa a conversa para uma pessoa." data-es="Responde dudas frecuentes, agenda horarios sencillos y pasa el chat a una persona.">Answers frequent questions, books simple times and hands the chat to a person.</p>
+    <div class="hero-acoes">
+      <a class="btn primario" href="entrar.html?modo=criar"><span data-pt="Criar conta" data-es="Crear cuenta">Create account</span> <span class="seta" aria-hidden="true">→</span></a>
+      <a class="btn fantasma" href="#como" data-pt="Ver como funciona" data-es="Ver cómo funciona">See how it works</a>
+    </div>
   </div>
-  <div class="hero-produto">
-  <svg class="arco-hero" viewBox="0 0 480 122" aria-hidden="true">
-    <path class="ceu" d="M48 100C96 4 384 4 432 100"/>
-    <path class="nascer" d="M214 100a26 26 0 0 1 52 0z"/>
-    <path class="linha" d="M0 100h480"/>
-    <text x="48" y="119" lang="en">Hello</text><text x="240" y="18" lang="pt-BR">Olá</text><text x="432" y="119" lang="es">Hola</text>
-  </svg>
-  <div class="conversa-hero" data-vivo aria-live="polite" aria-label="Example conversation in Spanish" data-pt-label="Conversa de exemplo em espanhol" data-es-label="Conversación de ejemplo en español">
-  <p class="fala cli" lang="es">¡Hola! ¿Hay clase de torno mañana para dos?<em class="trad" lang="en"><b>EN</b> Hi! Is there a wheel class tomorrow for two?</em></p>
-  <p class="fala alba" lang="es">¡Hola, Camila! Mañana tengo 14:00 y 16:00. R$ 180 por persona.<em class="trad" lang="en"><b>EN</b> Hi Camila! Tomorrow I have 14:00 and 16:00. R$ 180 per person.</em></p>
-</div></div>
+  <div class="horizonte-palco">
+    <svg class="arco-hero" viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="sol-halo" cx="50%" cy="100%" r="55%">
+          <stop offset="0%" stop-color="#FFB37C" stop-opacity="0.32"/>
+          <stop offset="55%" stop-color="#FFB37C" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#14162A" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="arco-fio" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#353A68" stop-opacity="0.25"/>
+          <stop offset="50%" stop-color="#FFB37C" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#353A68" stop-opacity="0.25"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="720" cy="176" rx="460" ry="150" fill="url(#sol-halo)"/>
+      <path class="ceu-ext" d="M 40 176 Q 720 -58 1400 176"/>
+      <path class="ceu" d="M 160 176 Q 720 -18 1280 176"/>
+      <path class="nascer" d="M 656 176 a 64 64 0 0 1 128 0 Z"/>
+      <path class="linha" d="M 0 176 H 1440"/>
+      <circle cx="290" cy="144" r="3.5" fill="#7C86C8"/>
+      <circle cx="720" cy="79" r="4" fill="#FFB37C"/>
+      <circle cx="1150" cy="144" r="3.5" fill="#7C86C8"/>
+      <text x="290" y="130" lang="en">Hello</text>
+      <text x="720" y="64" lang="pt-BR">Olá</text>
+      <text x="1150" y="130" lang="es">Hola</text>
+    </svg>
+    <div class="hero-produto">
+      <div class="recepcao-cab">
+        <span class="recepcao-selo"><i aria-hidden="true"></i><span data-pt="Recepção · Exemplo fictício" data-es="Recepción · Ejemplo ficticio">Reception · Fictional example</span></span>
+        <span class="recepcao-hora">09:00</span>
+      </div>
+      <div class="conversa-hero" data-vivo aria-live="polite" aria-label="Example conversation in Spanish" data-pt-label="Conversa de exemplo em espanhol" data-es-label="Conversación de ejemplo en español">
+        <p class="fala cli" lang="es">¡Hola! ¿Hay clase de torno mañana para dos?<em class="trad" lang="en"><b>EN</b> Hi! Is there a wheel class tomorrow for two?</em></p>
+        <p class="fala alba" lang="es">¡Hola, Camila! Mañana tengo 14:00 y 16:00. R$ 180 por persona.<em class="trad" lang="en"><b>EN</b> Hi Camila! Tomorrow I have 14:00 and 16:00. R$ 180 per person.</em></p>
+      </div>
+    </div>
+  </div>
 </section>
-<section class="momento " id="como">
+
+<nav class="regua-nav" aria-label="Hours of the day" data-pt-label="Horários do dia" data-es-label="Horas del día">
+  <a href="#inicio" data-regua-h="9"><b>09:00</b><span data-pt="Recepção" data-es="Recepción">Reception</span></a>
+  <a href="#como" data-regua-h="10"><b>10:00</b><span data-pt="Tradução" data-es="Traducción">Translation</span></a>
+  <a href="#equipe" data-regua-h="13"><b>13:00</b><span data-pt="Equipe" data-es="Equipo">Handoff</span></a>
+  <a href="#conexao" data-regua-h="15"><b>15:00</b><span data-pt="Conexão" data-es="Conexión">Connection</span></a>
+  <a href="#precos" data-regua-h="18"><b>18:00</b><span data-pt="Planos" data-es="Planes">Plans</span></a>
+</nav>
+
+<section class="momento" id="como">
   <p class="hora" aria-hidden="true" data-h="10">10:00</p>
-  <div class="reveal"><h2 data-pt="Você lê e responde no seu idioma" data-es="Lees y respondes en tu idioma">You read and answer in your own language</h2><p data-pt="A equipe vê a mensagem traduzida, com o original a um toque. Você escreve a resposta e confere a prévia traduzida antes de enviar." data-es="El equipo ve el mensaje traducido, con el original a un toque. Escribes la respuesta y revisas la traducción antes de enviarla.">The team sees the message translated, with the original one tap away. You type your reply and check the translated preview before it goes.</p></div>
-  <div class="reveal demo"><div class="traducao"><p class="fala cli" lang="en" data-trad>We are six friends. Is there a group price?<span>EN</span></p>
-  <button type="button" class="btn" data-original aria-pressed="false"><span data-pt="Ver o que a equipe lê (português)" data-es="Ver lo que lee el equipo (portugués)">See what the team reads (Portuguese)</span></button></div>
-  <p class="peq mudo" data-pt="Tradução automática: confira antes de enviar." data-es="Traducción automática: revísala antes de enviar.">Automatic translation: check it before sending.</p></div>
+  <div class="reveal momento-texto">
+    <h2 data-pt="Você lê e responde no seu idioma" data-es="Lees y respondes en tu idioma">You read and answer in your own language</h2>
+    <p data-pt="Mensagem traduzida com o original a um toque e prévia antes de enviar." data-es="Mensaje traducido con el original a un toque y vista previa antes de enviar.">Translated message with the original one tap away and preview before sending.</p>
+  </div>
+  <div class="reveal demo demo-sup">
+    <div class="traducao">
+      <p class="fala cli" lang="en" data-trad>We are six friends. Is there a group price?<span>EN</span></p>
+      <button type="button" class="btn" data-original aria-pressed="false"><span data-pt="Ver o que a equipe lê (português)" data-es="Ver lo que lee el equipo (portugués)">See what the team reads (Portuguese)</span></button>
+    </div>
+    <p class="peq mudo" data-pt="Tradução automática: confira antes de enviar." data-es="Traducción automática: revísala antes de enviar.">Automatic translation: check it before sending.</p>
+  </div>
 </section>
-<section class="momento inverso">
+
+<section class="momento inverso" id="equipe">
   <p class="hora" aria-hidden="true" data-h="13">13:00</p>
-  <div class="reveal"><h2 data-pt="Não está na lista? Uma pessoa responde" data-es="¿No está en la lista? Responde una persona">Not on the list? A person answers</h2><p data-pt="A Trivon só cita os preços que você salvou. Reembolso e reclamação sempre vão para você." data-es="Trivon solo cita los precios que guardaste. Reembolsos y quejas siempre pasan a ti.">Trivon quotes only the prices you saved. Refunds and complaints always go to you.</p></div>
-  <div class="reveal demo" data-pergunte>
-  <div class="resposta" data-resposta aria-live="polite"><p class="fala cli" lang="es">¿Me devuelven el dinero si no puedo ir?<span>ES</span></p>
-  <p class="fala alba" lang="es">Eso lo decide el equipo. Ya se les avisó y te responden por aquí.</p></div>
-  <p class="peq mudo" data-pt="Pergunte você, em três idiomas:" data-es="Pregunta tú, en tres idiomas:">Ask it yourself, in three languages:</p>
-  <div class="pills">
-    <button type="button" class="pill" data-q="es" lang="es">¿Me devuelven el dinero si no puedo ir?</button>
-    <button type="button" class="pill" data-q="en" lang="en">Where is the studio?</button>
-    <button type="button" class="pill" data-q="pt" lang="pt-BR">Quanto custa uma aula?</button>
-    <button type="button" class="pill" data-q="en" lang="en">Is there a group discount?</button>
+  <div class="reveal momento-texto">
+    <h2 data-pt="Não está na lista? Uma pessoa responde" data-es="¿No está en la lista? Responde una persona">Not on the list? A person answers</h2>
+    <p data-pt="Só cita os preços salvos; reembolso e reclamação vão direto para a equipe." data-es="Solo cita los precios guardados; reembolsos y quejas pasan directo al equipo.">Quotes only saved prices; refunds and complaints go straight to the team.</p>
   </div>
-  <form class="perguntar"><input maxlength="200" autocomplete="off" placeholder="Type your question…" data-pt-ph="Escreva sua pergunta…" data-es-ph="Escribe tu pregunta…" aria-label="Your question in English" data-pt-label="Sua pergunta em português" data-es-label="Tu pregunta en español"><button type="submit" class="btn" data-pt="Perguntar" data-es="Preguntar">Ask</button></form>
+  <div class="reveal demo demo-sup" data-pergunte>
+    <div class="resposta" data-resposta aria-live="polite">
+      <p class="fala cli" lang="es">¿Me devuelven el dinero si no puedo ir?<span>ES</span></p>
+      <p class="fala alba" lang="es">Eso lo decide el equipo. Ya se les avisó y te responden por aquí.</p>
+    </div>
+    <p class="peq mudo" data-pt="Teste o exemplo em três idiomas:" data-es="Prueba el ejemplo en tres idiomas:">Try the example in three languages:</p>
+    <div class="pills">
+      <button type="button" class="pill" data-q="es" lang="es">¿Me devuelven el dinero si no puedo ir?</button>
+      <button type="button" class="pill" data-q="en" lang="en">Where is the studio?</button>
+      <button type="button" class="pill" data-q="pt" lang="pt-BR">Quanto custa uma aula?</button>
+      <button type="button" class="pill" data-q="en" lang="en">Is there a group discount?</button>
+    </div>
+    <form class="perguntar"><input maxlength="200" autocomplete="off" placeholder="Type your question…" data-pt-ph="Escreva sua pergunta…" data-es-ph="Escribe tu pregunta…" aria-label="Your question in English" data-pt-label="Sua pergunta em português" data-es-label="Tu pregunta en español"><button type="submit" class="btn" data-pt="Perguntar" data-es="Preguntar">Ask</button></form>
   </div>
 </section>
-<section class="momento ">
+
+<section class="momento" id="conexao">
   <p class="hora" aria-hidden="true" data-h="15">15:00</p>
-  <div class="reveal"><h2 data-pt="Duas formas de conectar, sem rodeio" data-es="Dos formas de conectar, sin rodeos">Two ways to connect, said plainly</h2><p data-pt="Escolha sabendo o risco." data-es="Elige conociendo el riesgo.">Choose knowing the risk.</p></div>
-  <div class="reveal demo"><dl class="provedores"><dt>WAHA</dt><dd data-pt="Rápido. Conexão não oficial via WhatsApp Web; o número pode ser bloqueado. Indicado para testes." data-es="Rápido. Conexión no oficial vía WhatsApp Web; el número puede ser bloqueado. Indicado para pruebas.">Quick. Unofficial connection through WhatsApp Web; the number can be blocked. Best for trying it out.</dd>
-  <dt>Meta Cloud API</dt><dd data-pt="Oficial. Exige conta business verificada e modelos aprovados depois de 24 horas." data-es="Oficial. Requiere cuenta business verificada y plantillas aprobadas pasadas 24 horas.">Official. Needs a verified business account, and approved templates after 24 hours.</dd></dl>
-  <p class="mudo" data-pt="Não cobra dos seus clientes, não dá orientação jurídica e não promete tradução perfeita." data-es="No cobra a tus clientes, no da asesoría legal ni promete una traducción perfecta.">It does not take payments from your clients, give legal advice or promise a perfect translation.</p>
-  <p class="mudo" data-pt="Faz um trabalho só: atender no WhatsApp quem escreve de fora. Não é bot de menu de bairro nem vendedor multicanal com funil." data-es="Hace un solo trabajo: atender por WhatsApp a quien escribe desde fuera. No es un bot de menú de barrio ni un vendedor multicanal con embudo.">It does one job: looking after the visitor who writes on WhatsApp. It is not a neighbourhood menu bot or a multichannel sales funnel.</p></div>
+  <div class="reveal momento-texto">
+    <h2 data-pt="Duas formas de conectar, sem rodeio" data-es="Dos formas de conectar, sin rodeos">Two ways to connect, said plainly</h2>
+    <p data-pt="Escolha sabendo o risco de cada conexão." data-es="Elige conociendo el riesgo de cada conexión.">Choose knowing the risk of each connection.</p>
+  </div>
+  <div class="reveal demo demo-sup">
+    <dl class="provedores">
+      <div class="provedor-item provedor-risco">
+        <dt>WAHA <span class="tag-risco" data-pt="Não oficial" data-es="No oficial">Unofficial</span></dt>
+        <dd data-pt="Rápido via WhatsApp Web; o número pode ser bloqueado. Indicado para testes." data-es="Rápido vía WhatsApp Web; el número puede ser bloqueado. Indicado para pruebas.">Quick via WhatsApp Web; the number can be blocked. Best for trying it out.</dd>
+      </div>
+      <div class="provedor-item provedor-oficial">
+        <dt>Meta Cloud API <span class="tag-oficial" data-pt="Oficial" data-es="Oficial">Official</span></dt>
+        <dd data-pt="Exige conta business verificada e modelos aprovados depois de 24 horas." data-es="Requiere cuenta business verificada y plantillas aprobadas pasadas 24 horas.">Needs a verified business account, and approved templates after 24 hours.</dd>
+      </div>
+    </dl>
+    <details class="detalhe-escopo">
+      <summary data-pt="Limites do que o assistente faz" data-es="Límites de lo que hace el asistente">Limits of what the assistant does</summary>
+      <p class="mudo" data-pt="Não cobra dos clientes, não dá orientação jurídica e não promete tradução perfeita." data-es="No cobra a los clientes, no da asesoría legal ni promete una traducción perfecta.">It does not take payments from clients, give legal advice or promise a perfect translation.</p>
+      <p class="mudo" data-pt="Faz um trabalho só: atender no WhatsApp quem escreve de fora. Não é bot de menu de bairro nem vendedor multicanal com funil." data-es="Hace un solo trabajo: atender por WhatsApp a quien escribe desde fuera. No es un bot de menú de barrio ni un vendedor multicanal con embudo.">It does one job: looking after the visitor who writes on WhatsApp. It is not a neighbourhood menu bot or a multichannel sales funnel.</p>
+    </details>
+  </div>
 </section>
+
 <section class="momento inverso" id="precos">
   <p class="hora" aria-hidden="true" data-h="18">18:00</p>
-  <div class="reveal"><h2 data-pt="Dois planos anuais, pagos como couber" data-es="Dos planes anuales, a tu ritmo de pago">Two yearly plans, paid your way</h2><p data-pt="À vista, de 2 a 12 parcelas, ou uma parte agora e o resto depois." data-es="Al contado, en 2 a 12 cuotas, o una parte ahora y el resto después.">All at once, in 2 to 12 installments, or part now and the rest later.</p></div>
-  <div class="reveal demo"><dl class="precos">
-    <div><dt data-pt="Estúdio" data-es="Estudio">Studio</dt><dd data-plano="studio" data-preco="89000">R$ 890</dd><dd class="mudo" data-pt="1 assistente, até 2 pessoas, por ano" data-es="1 asistente, hasta 2 personas, al año">1 assistant, up to 2 people, per year</dd></div>
-    <div><dt data-pt="Equipe" data-es="Equipo">Team</dt><dd data-plano="team" data-preco="169000">R$ 1,690</dd><dd class="mudo" data-pt="até 8 pessoas e relatório por pessoa, por ano" data-es="hasta 8 personas e informes por persona, al año">up to 8 people and reports by person, per year</dd></div></dl>
-  <p class="peq mudo"><span data-pt="Uso de IA estimado a cada 100 mensagens:" data-es="Uso de IA estimado cada 100 mensajes:">Estimated AI usage per 100 messages:</span> <b data-custo>US$ 0.0042</b> <span data-pt="(sem tarifas do WhatsApp, servidor e impostos; o preço do modelo muda)." data-es="(sin tarifas de WhatsApp, servidor ni impuestos; el precio del modelo cambia).">(WhatsApp fees, server and taxes not included; model prices change).</span></p>
-  <a class="btn" href="entrar.html?modo=criar" data-pt="Criar conta" data-es="Crear cuenta">Create account</a></div>
+  <div class="reveal momento-texto">
+    <h2 data-pt="Dois planos anuais, pagos como couber" data-es="Dos planes anuales, a tu ritmo de pago">Two yearly plans, paid your way</h2>
+    <p data-pt="À vista, de 2 a 12 parcelas, ou uma parte agora e o resto depois." data-es="Al contado, en 2 a 12 cuotas, o una parte ahora y el resto después.">All at once, in 2 to 12 installments, or part now and the rest later.</p>
+  </div>
+  <div class="reveal demo demo-sup">
+    <dl class="precos">
+      <div><dt data-pt="Estúdio" data-es="Estudio">Studio</dt><dd data-plano="studio" data-preco="89000">R$ 890</dd><dd class="mudo" data-pt="1 assistente, até 2 pessoas, por ano" data-es="1 asistente, hasta 2 personas, al año">1 assistant, up to 2 people, per year</dd></div>
+      <div><dt data-pt="Equipe" data-es="Equipo">Team</dt><dd data-plano="team" data-preco="169000">R$ 1,690</dd><dd class="mudo" data-pt="até 8 pessoas e relatório por pessoa, por ano" data-es="hasta 8 personas e informes por persona, al año">up to 8 people and reports by person, per year</dd></div>
+    </dl>
+    <p class="peq mudo"><span data-pt="Uso de IA estimado a cada 100 mensagens:" data-es="Uso de IA estimado cada 100 mensajes:">Estimated AI usage per 100 messages:</span> <b data-custo>US$ 0.0042</b> <span data-pt="(sem tarifas do WhatsApp, servidor e impostos; o preço do modelo muda)." data-es="(sin tarifas de WhatsApp, servidor ni impuestos; el precio del modelo cambia).">(WhatsApp fees, server and taxes not included; model prices change).</span></p>
+    <a class="btn" href="entrar.html?modo=criar" data-pt="Criar conta" data-es="Crear cuenta">Create account</a>
+  </div>
 </section>
+
 <aside class="dia" data-dia aria-label="Day of the example studio" data-pt-label="Dia do ateliê de exemplo" data-es-label="Día del taller de ejemplo">
-  <p class="dia-rot"><b data-relogio>09:00</b> <span data-pt="sexta, 11 de dezembro · Ateliê Horizonte (exemplo)" data-es="viernes 11 de diciembre · Ateliê Horizonte (ejemplo)">Friday 11 December · Ateliê Horizonte (example)</span></p>
-  <div data-palco></div>
+  <div class="dia-interno">
+    <p class="dia-rot"><b data-relogio>09:00</b> <span data-pt="sexta, 11 de dezembro · Ateliê Horizonte (exemplo)" data-es="viernes 11 de diciembre · Ateliê Horizonte (ejemplo)">Friday 11 December · Ateliê Horizonte (example)</span></p>
+    <div data-palco></div>
+  </div>
 </aside>
 </div>
 </main>
