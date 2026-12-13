@@ -26,12 +26,10 @@
 
   A.painel = (detail, boot) => {
     const { customer } = detail.conversation;
-    const aberta = [...detail.messages].reverse().find((m) => m.offer && !m.bookingId);
     return `<div class="painel">
       <div class="linha-f entre"><h2 class="titulo-i">${L('Client & bookings', 'Cliente e reservas', 'Cliente y reservas')}</h2><button type="button" class="btn fechar-ficha" data-acao="ficha">${L('Close', 'Fechar', 'Cerrar')}</button></div>
       <dl><dt>${L('Name', 'Nome', 'Nombre')}</dt><dd>${U.esc(customer.name)}</dd><dt>${L('Phone', 'Telefone', 'Teléfono')}</dt><dd>+${U.esc(customer.phone)}</dd><dt>${L('Writes in', 'Escreve em', 'Escribe en')}</dt><dd>${A.nomeLingua(customer.lang)}</dd></dl>
       ${reservasDoCliente(boot, detail.bookings)}
-      ${aberta ? `<div class="pilha"><h3>${L('Times offered', 'Horários oferecidos', 'Horarios ofrecidos')}</h3>${A.horizonteOferta(detail, boot, aberta).html}</div>` : ''}
       <div class="linha-f"><button type="button" class="btn" data-acao="novaReserva">+ ${L('New booking', 'Novo agendamento', 'Nueva reserva')}</button><a class="lnk" href="agenda.html">${L('Open schedule', 'Abrir agenda', 'Abrir agenda')}</a></div></div>`;
   };
 })(window.Alba);

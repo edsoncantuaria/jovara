@@ -14,10 +14,9 @@
     const medida = velha && { scrollTop: velha.scrollTop, scrollHeight: velha.scrollHeight, clientHeight: velha.clientHeight };
     const nome = A.ui.esc(detail.conversation.customer.name);
     main.innerHTML = `<h1 class="so-leitor">${L('Conversation with', 'Conversa com', 'Conversación con')} ${nome}</h1><div class="cheia${ficha ? ' ver-ficha' : ''}">
-      <section>${A.cabecalho(detail, true)}<div class="rolagem">${A.fio(detail, boot)}</div>${A.compositor(detail, boot)}</section>
-      ${ficha ? `<button type="button" class="veu" data-acao="ficha" tabindex="-1" aria-label="${L('Close client sheet', 'Fechar ficha do cliente', 'Cerrar ficha del cliente')}"></button>` : ''}
-      <aside${ficha ? ` role="dialog" aria-label="${L('Client & bookings', 'Cliente e reservas', 'Cliente y reservas')}"` : ''}>${A.painel(detail, boot)}</aside></div>`;
-    main.querySelector('.cheia>section').inert = ficha && innerWidth < 1180;
+      <section>${A.cabecalho(detail, true, ficha)}<div class="rolagem">${A.fio(detail, boot)}</div>${A.compositor(detail, boot)}</section>
+      ${ficha ? `<button type="button" class="veu" data-acao="ficha" tabindex="-1" aria-label="${L('Close client sheet', 'Fechar ficha do cliente', 'Cerrar ficha del cliente')}"></button><aside class="ficha-drawer" role="dialog" aria-modal="true" aria-label="${L('Client & bookings', 'Cliente e reservas', 'Cliente y reservas')}">${A.painel(detail, boot)}</aside>` : ''}</div>`;
+    main.querySelector('.cheia>section').inert = ficha;
     A.reposicionar(medida, main.querySelector('.rolagem'), manter);
   }
 

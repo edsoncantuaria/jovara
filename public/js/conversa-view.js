@@ -8,7 +8,7 @@
   A.situacao = (c) => ({
     waiting: U.selo('alerta', L('Waiting for team', 'Aguardando equipe', 'Esperando al equipo')),
     alba: U.selo('info', L('With Trivon', 'Com o Trivon', 'Con Trivon')),
-    mine: U.selo('neutro', L('Assigned', 'Atribuída', 'Asignada')),
+    mine: U.selo('neutro', L('With the team', 'Com a equipe', 'Con el equipo')),
     resolved: U.selo('ok', L('Resolved', 'Resolvida', 'Resuelta')),
   })[c.status];
 

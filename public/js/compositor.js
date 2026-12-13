@@ -31,7 +31,7 @@
     return `<button type="button" class="janela" data-pop="${U.esc(dica)}" aria-expanded="false">${selo}<span class="so-leitor"> · ${L('About the 24h window', 'Sobre a janela de 24h', 'Sobre la ventana de 24 h')}</span>${U.icone('info')}</button>`;
   };
 
-  A.cabecalho = (detail, voltar) => {
+  A.cabecalho = (detail, voltar, fichaAberta = false) => {
     const c = detail.conversation;
     const devolver = L('Return to Trivon', 'Devolver para o Trivon', 'Devolver a Trivon');
     const resolver = L('Resolve', 'Resolver', 'Resolver');
@@ -41,9 +41,7 @@
       : c.status === 'mine'
         ? [{ acao: 'devolver', rotulo: devolver, classe: 'so-estreito' }, { acao: 'resolver', rotulo: `${resolver}…`, classe: 'so-estreito' }]
         : [{ acao: 'resolver', rotulo: L('Resolve conversation…', 'Resolver conversa…', 'Resolver conversación…') }];
-    const atalho = voltar
-      ? `<button type="button" class="btn icone abrir-ficha" data-acao="ficha" aria-haspopup="dialog" aria-label="${ficha}">${U.icone('pessoa')}</button>`
-      : `<a class="btn icone abrir-ficha" href="conversa.html?id=${c.id}&ficha=1" aria-label="${ficha}">${U.icone('pessoa')}</a>`;
+    const atalho = `<button type="button" class="btn icone abrir-ficha" data-acao="ficha" aria-haspopup="dialog" aria-expanded="${Boolean(fichaAberta)}" aria-label="${ficha}">${U.icone('pessoa')}</button>`;
     itens.push({ acao: 'aba', id: 'nota', rotulo: L('Add internal note', 'Escrever nota interna', 'Escribir nota interna'), classe: 'so-estreito' });
     itens.push({ href: 'agenda.html', rotulo: L('Open schedule', 'Abrir agenda', 'Abrir agenda') });
     const botoes = c.status === 'mine'
