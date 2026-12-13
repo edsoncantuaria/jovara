@@ -31,7 +31,8 @@
 .aviso.ok::before,.aviso.alerta::before,.aviso.erro::before,.erro-campo:not(:empty)::before,.balao .entrega::before,.toast::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:var(--i-erro) center/contain no-repeat;mask:var(--i-erro) center/contain no-repeat}
 .aviso.ok::before,.toast::before{-webkit-mask-image:var(--i-ok);mask-image:var(--i-ok)}
 .aviso.alerta::before{-webkit-mask-image:var(--i-alerta);mask-image:var(--i-alerta)}
-.erro-campo:not(:empty)::before,.balao .entrega::before,.toast::before{display:inline-block;margin-right:6px;vertical-align:-3px}
+.erro-campo:not(:empty)::before,.balao .entrega::before{display:inline-block;margin-right:6px;vertical-align:-3px}
+.toast::before{flex:none}
 .campo{display:flex;flex-direction:column;gap:6px}
 .campo>label,.rotulo{font-weight:600;font-size:13px}
 .campo input,.campo textarea,.busca input,.sel{min-height:36px;padding:6px 10px;border-radius:6px;border:1px solid var(--linha);background:var(--sup);width:100%}
@@ -55,7 +56,9 @@ dialog::backdrop{background:rgba(16,24,40,.45)}
 dialog h2{margin-bottom:10px}
 .dialog-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:20px}
 .btn.destrutivo{border-color:#C9D1D9;color:var(--erro-txt);background:var(--sup)}
-.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:70;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:var(--raio);background:var(--sup);border:1px solid var(--linha);border-left:2px solid var(--ok-txt);box-shadow:0 4px 16px rgba(16,24,40,.12);color:var(--txt);font-weight:600;font-size:13px;animation:surge var(--dur-base) var(--ease-out)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:70;display:inline-flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;border-radius:var(--raio);background:var(--sup);border:1px solid var(--linha);border-left:2px solid var(--ok-txt);color:var(--txt);font-weight:600;font-size:13px;animation:surge var(--dur-base) var(--ease-out)}
+.toast-acao{border:0;background:none;padding:2px 6px;border-radius:4px;color:var(--acento);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.toast-acao:hover{background:var(--sup2)}
 @keyframes surge{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:1179px){.toast{bottom:calc(var(--barra) + 16px)}}
 
