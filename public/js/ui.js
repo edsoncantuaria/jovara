@@ -91,8 +91,8 @@
     d.setAttribute('role', 'alertdialog');
     d.setAttribute('aria-labelledby', 'dlg-t');
     d.innerHTML = `<form novalidate><h2 id="dlg-t">${U.esc(titulo)}</h2><div class="pilha">${corpo || ''}</div><p class="campo"><span class="erro-campo" role="alert"></span></p><div class="dialog-acoes">${semCancelar ? '' : `<button type="button" class="btn" data-nao>${A.L('Back', 'Voltar', 'Volver')}</button>`}<button type="submit" class="btn ${perigo ? 'destrutivo' : 'primario'}">${U.esc(ok)}</button></div></form>`;
-    const sair = (valor) => { d.close(); d.remove(); resolve(valor); };
-    d.addEventListener('cancel', (ev) => { ev.preventDefault(); sair(null); });
+    const sair = (valor) => { fecharCaixa(); d.close(); d.remove(); resolve(valor); };
+    d.addEventListener('cancel', (ev) => { ev.preventDefault(); if (caixaAberta) { fecharCaixa(true); return; } sair(null); });
     d.addEventListener('click', (ev) => { if (ev.target.closest('[data-nao]')) sair(null); });
     d.addEventListener('input', () => { d.querySelector('[role=alert]').textContent = ''; });
     d.querySelector('form').addEventListener('submit', (ev) => {
@@ -103,6 +103,7 @@
       sair(dados);
     });
     document.body.append(d);
+    melhorarControles(d);
     d.showModal();
   });
 
@@ -138,19 +139,29 @@
   const rotuloDe = (el) => el.getAttribute('aria-label') || (el.closest('label') ? el.closest('label').childNodes[0].textContent.trim() : '') || el.name || '';
   const disparar = (el) => { el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); };
   let caixaAberta = null;
-  const fecharCaixa = () => { if (caixaAberta) { caixaAberta.caixa.remove(); caixaAberta.botao.setAttribute('aria-expanded', 'false'); caixaAberta = null; } };
+  let seqControle = 0;
+  const fecharCaixa = (devolver) => {
+    if (!caixaAberta) return;
+    const { botao, caixa } = caixaAberta;
+    caixa.remove();
+    botao.setAttribute('aria-expanded', 'false');
+    botao.removeAttribute('aria-controls');
+    caixaAberta = null;
+    if (devolver) botao.focus();
+  };
   function abrirCaixa(botao, caixa) {
     fecharCaixa();
-    document.body.append(caixa);
+    (botao.closest('dialog') || document.body).append(caixa);
     const r = botao.getBoundingClientRect();
     caixa.style.minWidth = `${r.width}px`;
     caixa.style.left = `${Math.max(8, Math.min(r.left, innerWidth - caixa.offsetWidth - 8))}px`;
     caixa.style.top = `${r.bottom + caixa.offsetHeight + 8 > innerHeight ? Math.max(8, r.top - caixa.offsetHeight - 4) : r.bottom + 4}px`;
     botao.setAttribute('aria-expanded', 'true');
+    if (caixa.id) botao.setAttribute('aria-controls', caixa.id);
     caixaAberta = { botao, caixa };
   }
   document.addEventListener('click', (ev) => { if (caixaAberta && !ev.target.closest('.seletor-caixa,.calendario-caixa') && ev.target !== caixaAberta.botao && !caixaAberta.botao.contains(ev.target)) fecharCaixa(); });
-  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && caixaAberta) { fecharCaixa(); } });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && caixaAberta) { ev.preventDefault(); ev.stopPropagation(); fecharCaixa(true); } }, true);
 
   function melhorarSeletor(sel) {
     sel.dataset.controle = '1';
@@ -165,8 +176,10 @@
     const botao = document.createElement('button');
     botao.type = 'button';
     botao.className = 'seletor-botao';
+    botao.setAttribute('role', 'combobox');
     botao.setAttribute('aria-haspopup', 'listbox');
     botao.setAttribute('aria-expanded', 'false');
+    botao.setAttribute('aria-autocomplete', 'none');
     if (rotulo) botao.setAttribute('aria-label', rotulo);
     botao.innerHTML = '<span class="seletor-valor"></span><span class="seletor-seta" aria-hidden="true"></span>';
     wrap.append(botao);
@@ -175,10 +188,11 @@
     sincronizar();
     sel.addEventListener('change', sincronizar);
     let ativo = 0;
-    const escolher = (i) => { if (sel.options[i]) { sel.selectedIndex = i; sincronizar(); disparar(sel); } fecharCaixa(); botao.focus(); };
+    const escolher = (i) => { if (sel.options[i]) { sel.selectedIndex = i; sincronizar(); disparar(sel); } fecharCaixa(true); };
     const abrir = () => {
       ativo = Math.max(0, sel.selectedIndex);
       const caixa = document.createElement('div');
+      caixa.id = `seletor-lista-${++seqControle}`;
       caixa.className = 'seletor-caixa';
       caixa.setAttribute('role', 'listbox');
       if (rotulo) caixa.setAttribute('aria-label', rotulo);
@@ -193,15 +207,15 @@
       const aberta = caixaAberta && caixaAberta.botao === botao;
       if (!aberta && ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(ev.key)) { ev.preventDefault(); abrir(); return; }
       if (!aberta) return;
-      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp' || ev.key === 'Home' || ev.key === 'End') {
         ev.preventDefault();
-        ativo = Math.min(sel.options.length - 1, Math.max(0, ativo + (ev.key === 'ArrowDown' ? 1 : -1)));
+        if (ev.key === 'Home') ativo = 0;
+        else if (ev.key === 'End') ativo = sel.options.length - 1;
+        else ativo = Math.min(sel.options.length - 1, Math.max(0, ativo + (ev.key === 'ArrowDown' ? 1 : -1)));
         caixaAberta.caixa.querySelectorAll('.seletor-opcao').forEach((x, j) => x.classList.toggle('ativa', j === ativo));
         caixaAberta.caixa.querySelector('.ativa')?.scrollIntoView({ block: 'nearest' });
       }
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); escolher(ativo); }
-      if (ev.key === 'Home') { ev.preventDefault(); ativo = 0; }
-      if (ev.key === 'End') { ev.preventDefault(); ativo = sel.options.length - 1; }
     });
   }
 
