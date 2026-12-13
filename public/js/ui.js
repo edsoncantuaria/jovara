@@ -67,7 +67,7 @@
     caixa.className = 'menu-caixa';
     caixa.innerHTML = JSON.parse(b.dataset.menu).map((i) => i.href
       ? `<a href="${U.esc(i.href)}" class="${i.classe || ''}">${U.esc(i.rotulo)}</a>`
-      : `<button type="button" data-acao="${U.esc(i.acao)}" data-id="${U.esc(i.id || '')}" class="${i.perigo ? 'perigo' : ''} ${i.classe || ''}">${U.esc(i.rotulo)}</button>`).join('');
+      : `<button type="button" data-acao="${U.esc(i.acao)}" data-id="${U.esc(i.id || '')}" class="${i.perigo ? 'perigo' : ''} ${i.classe || ''}">${i.bandeira ? `<img class="bandeira" src="${U.esc(i.bandeira)}" alt="" aria-hidden="true">` : ''}${U.esc(i.rotulo)}</button>`).join('');
     abrir(b, caixa);
     caixa.querySelector('a,button').focus();
   }

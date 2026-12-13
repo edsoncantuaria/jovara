@@ -28,8 +28,13 @@
     <a href="#precos" data-pt="Preços" data-es="Precios">Pricing</a>
   </nav>
   <div class="lp-fim">
-    <div class="linguas" role="group" aria-label="Language">
-      <button type="button" data-lp="en" aria-pressed="true">EN</button><button type="button" data-lp="pt" aria-pressed="false">PT</button><button type="button" data-lp="es" aria-pressed="false">ES</button>
+    <div class="linguas">
+      <button type="button" class="linguas-botao" data-lp-botao aria-haspopup="listbox" aria-expanded="false" aria-label="Language: English"><img class="bandeira" data-lp-bandeira src="img/flags/us.svg" alt="" aria-hidden="true"><span data-lp-codigo>EN</span><span class="linguas-seta" aria-hidden="true"></span></button>
+      <div class="linguas-menu" role="listbox" aria-label="Language" data-lp-menu hidden>
+        <button type="button" role="option" data-lp="en" aria-selected="true"><img class="bandeira" src="img/flags/us.svg" alt="" aria-hidden="true"><span>English</span><span class="certo" data-lp-certo aria-hidden="true">✓</span></button>
+        <button type="button" role="option" data-lp="pt" aria-selected="false"><img class="bandeira" src="img/flags/br.svg" alt="" aria-hidden="true"><span>Português</span></button>
+        <button type="button" role="option" data-lp="es" aria-selected="false"><img class="bandeira" src="img/flags/es.svg" alt="" aria-hidden="true"><span>Español</span></button>
+      </div>
     </div>
     <a class="lp-entrar" href="entrar.html" data-pt="Entrar" data-es="Entrar">Sign in</a>
     <a class="btn lp-criar" href="entrar.html?modo=criar" data-pt="Criar conta" data-es="Crear cuenta">Create account</a>

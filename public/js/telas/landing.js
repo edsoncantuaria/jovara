@@ -53,11 +53,34 @@
     campos.forEach((n) => { n.placeholder = n.dataset[`${lingua}Ph`]; });
     custo.textContent = A.usd(CUSTO_POR_100);
     pintarPrecos();
-    document.querySelectorAll('[data-lp]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.lp === lingua));
+    const NOMES = { en: 'English', pt: 'Português', es: 'Español' };
+    const BANDEIRAS = { en: 'us', pt: 'br', es: 'es' };
+    const CODIGOS = { en: 'EN', pt: 'BR', es: 'ES' };
+    const ROTULOS = { en: 'Language', pt: 'Idioma', es: 'Idioma' };
+    document.querySelectorAll('[data-lp]').forEach((b) => {
+      b.setAttribute('aria-selected', String(b.dataset.lp === lingua));
+      b.querySelector('[data-lp-certo]')?.remove();
+      if (b.dataset.lp === lingua) b.insertAdjacentHTML('beforeend', '<span class="certo" data-lp-certo aria-hidden="true">✓</span>');
+    });
+    const botaoLp = document.querySelector('[data-lp-botao]');
+    botaoLp.setAttribute('aria-label', `${ROTULOS[lingua]}: ${NOMES[lingua]}`);
+    botaoLp.querySelector('[data-lp-bandeira]').src = `img/flags/${BANDEIRAS[lingua]}.svg`;
+    botaoLp.querySelector('[data-lp-codigo]').textContent = CODIGOS[lingua];
+    document.querySelector('[data-lp-menu]').setAttribute('aria-label', ROTULOS[lingua]);
     try { localStorage.setItem('alba:lang', lingua); } catch (e) { console.warn('storage', e.name); }
     A.vivo.pintar();
   }
-  document.querySelectorAll('[data-lp]').forEach((b) => b.addEventListener('click', () => aplicar(b.dataset.lp)));
+  const botaoLp = document.querySelector('[data-lp-botao]');
+  const menuLp = document.querySelector('[data-lp-menu]');
+  const fecharLp = () => { menuLp.hidden = true; botaoLp.setAttribute('aria-expanded', 'false'); };
+  botaoLp.addEventListener('click', () => {
+    const abrir = menuLp.hidden;
+    menuLp.hidden = !abrir;
+    botaoLp.setAttribute('aria-expanded', String(abrir));
+  });
+  document.addEventListener('click', (ev) => { if (!ev.target.closest('.linguas')) fecharLp(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') fecharLp(); });
+  document.querySelectorAll('[data-lp]').forEach((b) => b.addEventListener('click', () => { fecharLp(); aplicar(b.dataset.lp); }));
   document.querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', () => {
     pergunta = { texto: b.textContent, lingua: b.dataset.q };
     responder();
