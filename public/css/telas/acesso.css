@@ -5,7 +5,7 @@
 .amanhecer svg{width:100%;height:auto;margin-top:28px}
 .linha-form{border-top:2px solid var(--txt3);padding-top:24px}
 .passos{max-width:640px;width:100%;margin:0 auto;padding:16px 20px 56px}
-.trilho{position:relative;height:44px;margin-bottom:24px;border-bottom:1.5px solid var(--txt3)}
+.trilho{position:relative;height:44px;margin-bottom:24px;border-bottom:1px solid var(--txt3)}
 .trilho .sol{position:absolute;left:0;right:34px;bottom:0;height:17px;transition:transform var(--dur-slow) var(--ease-out)}
 .trilho .sol svg{width:34px;height:17px;display:block}
 .passo-acoes{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}

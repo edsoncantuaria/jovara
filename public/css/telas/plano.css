@@ -3,12 +3,12 @@
 .plano:has(input:checked){background:var(--sup2)}
 .plano .nome{display:flex;gap:12px;align-items:flex-start}
 .plano input{width:22px;height:22px;margin-top:3px;accent-color:var(--info-txt)}
-.plano .preco{font-size:26px;font-weight:800;letter-spacing:-.03em;text-align:right}
+.plano .preco{font-size:18px;font-weight:600;letter-spacing:-.03em;text-align:right}
 .plano .preco small{display:block;font-size:13px;font-weight:500;color:var(--txt2);letter-spacing:0}
 .checkout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
-.parcelas{list-style:none;font-size:14px}
+.parcelas{list-style:none;font-size:13px}
 .parcelas li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--linha)}
-.total-agora{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.total-agora{font-size:20px;font-weight:600;letter-spacing:-.03em}
 .recibo{padding:14px 0;border-top:1px solid var(--linha);display:flex;flex-direction:column;gap:8px}
 @media (max-width:800px){.checkout{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.plano{grid-template-columns:minmax(0,1fr)}.plano .preco{text-align:left;padding-left:34px}}

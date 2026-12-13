@@ -28,7 +28,7 @@
     avancar: '<path d="m10 6 6 6-6 6"/>',
   });
   U.icone = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
-  U.marca = () => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 21a9 9 0 0 1 18 0z" fill="#FFB37C"/><path d="M2 21h28" stroke="#F2EEE7" stroke-width="2" stroke-linecap="round"/><path d="M9 26h14" stroke="#8A8FB5" stroke-width="2" stroke-linecap="round"/></svg>`;
+  U.marca = () => `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#1F2328"/><path d="M10 11h12M16 11v11" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="23" r="2.5" fill="#4338CA"/></svg>`;
   U.seta = '<span class="seta" aria-hidden="true">→</span>';
   /* Os três estados levam ícone além do rótulo. */
   const ICONE_DO_SELO = { ok: 'certo', alerta: 'relogio', erro: 'falha' };

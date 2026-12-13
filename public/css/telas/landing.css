@@ -1,59 +1,59 @@
-.lp-topo{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px clamp(16px,5vw,64px);background:var(--noite)}
-.marca{display:inline-flex;align-items:center;gap:9px;min-height:48px;font-weight:800;font-size:22px;letter-spacing:-.04em;color:var(--txt);text-decoration:none}
-.marca svg{width:30px;height:30px}
+.lp-topo{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:6px clamp(16px,5vw,64px);background:var(--sup);border-bottom:1px solid var(--linha)}
+.marca{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-weight:600;font-size:15px;letter-spacing:-.01em;color:var(--txt);text-decoration:none}
+.marca svg{width:24px;height:24px}
 .linguas{display:flex;border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden}
-.linguas button{min-width:48px;min-height:48px;border:0;background:none;color:var(--txt2);font-weight:700;font-size:13px;cursor:pointer}
-.linguas button[aria-pressed="true"]{background:var(--sup2);color:#fff}
+.linguas button{min-width:44px;min-height:36px;border:0;background:none;color:var(--txt2);font-weight:600;font-size:13px;cursor:pointer}
+.linguas button[aria-pressed="true"]{background:var(--sup2);color:var(--txt)}
 main,.lp-rodape{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;min-height:calc(100svh - 64px - var(--palco));padding-block:24px 32px}
-.hero h1{font-size:clamp(38px,4.5vw,60px);line-height:1.04;margin-bottom:20px}
-.sub{font-size:18px;color:var(--txt2);max-width:46ch;margin-bottom:26px}
-.hero .btn{min-height:56px;padding:0 26px;font-size:17px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 48px}
+.hero h1{font-size:clamp(28px,3.4vw,36px);line-height:1.15;margin-bottom:16px}
+.sub{font-size:15px;line-height:1.55;color:var(--txt2);max-width:46ch;margin-bottom:20px}
+.hero .btn{min-height:40px;padding:0 18px;font-size:14px}
 .hero .peq{margin-top:14px}
 .hero-produto{display:flex;flex-direction:column;gap:18px;min-width:0}
-.recorte{margin-bottom:14px;font-size:14px;font-weight:700;color:var(--damasco)}
+.recorte{margin-bottom:12px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--acento)}
 /* O arco do horizonte sobre a conversa: três cumprimentos, um sol. */
-.arco-hero{width:100%;max-width:480px;height:auto;align-self:center;overflow:visible}
+.arco-hero{display:none}
 .arco-hero .ceu{fill:none;stroke:var(--txt3);stroke-width:1.5;stroke-dasharray:4 6}
 .arco-hero .linha{stroke:var(--txt2);stroke-width:1.5}
 .arco-hero .nascer{fill:var(--damasco);animation:sobe var(--dur-slow) var(--ease-out) both}
-.arco-hero text{fill:var(--txt2);font-size:14px;font-weight:700;text-anchor:middle}
+.arco-hero text{fill:var(--txt2);font-size:13px;font-weight:600;text-anchor:middle}
 .conversa-hero{display:flex;flex-direction:column;gap:10px}
-.fala{max-width:88%;padding:12px 16px;border-radius:var(--raio-balao);border:1px solid var(--linha);position:relative}
-.fala .trad{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--txt3);font-style:normal;font-size:13.5px;line-height:1.4;color:var(--txt2)}
+.fala{max-width:88%;padding:10px 12px;border-radius:var(--raio-balao);border:1px solid var(--linha);position:relative}
+.fala .trad{display:block;margin-top:5px;padding-top:5px;border-top:1px dashed var(--txt3);font-style:normal;font-size:13px;line-height:1.4;color:var(--txt2)}
 .trad b{font-size:11px;margin-right:4px}
 .conversa-hero .fala{padding-block:9px}
-.fala.cli{align-self:flex-start;background:var(--sup2)}
-.fala.alba{align-self:flex-end;background:var(--sup);margin-left:auto}
-.fala span{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;font-weight:800;color:var(--txt2)}
-.fala span::before{content:"";flex:1;min-width:48px;border-top:1.5px solid var(--txt3)}
-.momento{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:88px;border-top:1px solid var(--linha);align-items:start}
-.momento .hora{width:max-content;font-weight:800;font-size:20px;color:var(--txt2);letter-spacing:-.02em}
-.momento h2{font-size:clamp(26px,3vw,38px);margin-bottom:14px}
-.momento h2+p{color:var(--txt2);max-width:42ch;font-size:17px}
+.fala.cli{align-self:flex-start;background:var(--sup)}
+.fala.alba{align-self:flex-end;background:var(--sup2);margin-left:auto}
+.fala span{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--txt2)}
+.fala span::before{content:"";flex:1;min-width:48px;border-top:1px solid var(--txt3)}
+.momento{display:grid;grid-template-columns:88px minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:48px;border-top:1px solid var(--linha);align-items:start}
+.momento .hora{width:max-content;font-weight:600;font-size:16px;color:var(--txt2);letter-spacing:-.02em}
+.momento h2{font-size:20px;margin-bottom:10px}
+.momento h2+p{color:var(--txt2);max-width:42ch;font-size:14px;line-height:1.55}
 .demo{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
 .demo .fala{margin:0}
 .demo .fala.alba{align-self:flex-end}
 .traducao{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%}
-.provedores dt{font-weight:800;font-size:20px;border-bottom:1.5px solid var(--txt3);padding-bottom:4px}
+.provedores dt{font-weight:600;font-size:16px;border-bottom:1px solid var(--txt3);padding-bottom:4px}
 .provedores dd{color:var(--txt2);margin:8px 0 18px}
-.lp-rodape{border-top:1.5px solid var(--txt3);padding-block:28px 40px;color:var(--txt2);font-size:14px}
+.lp-rodape{border-top:1px solid var(--txt3);padding-block:28px 40px;color:var(--txt2);font-size:13px}
 @media (max-width:900px){
   .hero{grid-template-columns:minmax(0,1fr);gap:36px;min-height:0}
   .momento{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:56px}
 }
 .lp-topo{gap:16px}
 .lp-nav{display:flex;gap:4px;margin-right:auto}
-.lp-nav a,.lp-entrar{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:48px;padding:0 10px;color:var(--txt2);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.lp-nav a,.lp-entrar{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:0 10px;color:var(--txt2);font-weight:600;font-size:13px;text-decoration:none;white-space:nowrap}
 .lp-nav a:hover,.lp-entrar:hover{color:var(--txt)}
 .lp-fim{display:flex;align-items:center;gap:8px}
 .hero-acoes{display:flex;flex-wrap:wrap;gap:12px}
-.momento{scroll-margin-top:64px}
+.momento{scroll-margin-top:52px}
 .precos{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.precos div{border-top:1.5px solid var(--txt3);padding-top:10px}
-.precos dt{font-weight:700}
-.precos dd:first-of-type{font-size:32px;font-weight:800;letter-spacing:-.03em}
-.precos dd+dd{font-size:14px}
+.precos div{border-top:1px solid var(--txt3);padding-top:10px}
+.precos dt{font-weight:600}
+.precos dd:first-of-type{font-size:20px;font-weight:600;letter-spacing:-.03em}
+.precos dd+dd{font-size:13px}
 @media (max-width:899px){
   .lp-topo{flex-wrap:wrap;gap:0 8px;padding-block:4px}
   .lp-nav{order:3;width:100%;gap:16px;margin-left:-10px}
@@ -62,3 +62,5 @@ main,.lp-rodape{max-width:1200px;margin:0 auto;padding-inline:clamp(16px,4vw,40p
   .lp-topo{position:static}
 }
 @media (max-width:420px){.lp-fim .linguas button{min-width:44px}.lp-fim{gap:8px}.lp-topo .marca{gap:6px;font-size:19px}.lp-entrar{padding:0}.lp-topo{padding-inline:12px}}
+
+.momento .peq{color:#3F4A59}
