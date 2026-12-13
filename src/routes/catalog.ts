@@ -40,7 +40,9 @@ const serviceInput = z.object({
     .string()
     .trim()
     .max(360_000)
-    .refine((v) => v === '' || /^https:\/\//.test(v) || /^data:image\/(png|jpeg|webp);base64,/.test(v))
+    .refine(
+      (v) => v === '' || /^https:\/\//.test(v) || /^data:image\/(png|jpeg|webp);base64,/.test(v),
+    )
     .default(''),
 });
 const servicePatch = z.object({

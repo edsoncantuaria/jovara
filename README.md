@@ -287,7 +287,6 @@ report tracked in [`docs/decisions.md`](docs/decisions.md).
 | `migrations/`                                            | Numbered SQL, applied by `src/db/migrate.ts`                                        |
 | `scripts/stack.ts`                                       | One local stack: app + doubles, used by e2e and screenshots                         |
 
-
 More context in [`docs/decisions.md`](docs/decisions.md) (n8n as the reference
 repository, why `node:sqlite`, why no frontend framework).
 
