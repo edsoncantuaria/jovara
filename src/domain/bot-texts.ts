@@ -26,37 +26,37 @@ const OPENERS: Record<Tone, Localized> = {
 };
 
 const GREETING_BODY = t(
-  'I am {name}, the assistant of {business}. Reply 1 for questions, 2 for times, 3 to talk to a person.',
-  'Sou {name}, assistente de {business}. Responda 1 para dúvidas, 2 para horários, 3 para falar com uma pessoa.',
-  'Soy {name}, asistente de {business}. Responde 1 para dudas, 2 para horarios, 3 para hablar con una persona.',
+  'This is {name}, the assistant of {business}. Reply 1 for questions, 2 for times, 3 to talk to a person.',
+  'Aqui é {name}, assistente de {business}. Responda 1 para dúvidas, 2 para horários, 3 para falar com uma pessoa.',
+  'Aquí {name}, asistente de {business}. Responde 1 para dudas, 2 para horarios, 3 para hablar con una persona.',
 );
 
 export const BOT_TEXTS: Record<TextKey, Localized> = {
   ask: t('Sure. Write your question.', 'Claro. Escreva a sua dúvida.', 'Claro. Escribe tu duda.'),
   person: t(
-    'I am passing you to a person from the team. They answer right here.',
-    'Vou passar você para uma pessoa da equipe. A resposta chega por aqui.',
-    'Te paso con una persona del equipo. Te responde por aquí.',
+    'A person from the team will answer right here.',
+    'Uma pessoa da equipe vai responder por aqui.',
+    'Una persona del equipo te responderá por aquí.',
   ),
   noPrice: t(
-    'I do not have an approved price for that, so I will not guess one. A person from the team will answer you.',
-    'Não tenho preço aprovado para isso, então não vou chutar um. Uma pessoa da equipe vai responder.',
-    'No tengo un precio aprobado para eso, así que no voy a inventarlo. Te responderá una persona del equipo.',
+    'There is no approved price for that, so no price will be guessed. A person from the team will answer you.',
+    'Não há preço aprovado para isso, então nenhum valor será chutado. Uma pessoa da equipe vai responder.',
+    'No hay un precio aprobado para eso, así que no se inventará ninguno. Te responderá una persona del equipo.',
   ),
   rule: t(
-    'That is decided by the team. I have called them and they answer right here.',
-    'Isso quem decide é a equipe. Já chamei, e a resposta chega por aqui.',
-    'Eso lo decide el equipo. Ya les avisé y te responden por aquí.',
+    'That is decided by the team. They have been notified and answer right here.',
+    'Isso quem decide é a equipe. O aviso já foi feito, e a resposta chega por aqui.',
+    'Eso lo decide el equipo. Ya se les avisó y te responden por aquí.',
   ),
   fallback: t(
-    'I do not know that one yet. I am calling a person from the team.',
-    'Essa eu ainda não sei. Estou chamando uma pessoa da equipe.',
-    'Eso todavía no lo sé. Estoy llamando a una persona del equipo.',
+    'That one has no answer yet. A person from the team is being called.',
+    'Essa ainda não tem resposta. Uma pessoa da equipe está sendo chamada.',
+    'Eso todavía no tiene respuesta. Se está llamando a una persona del equipo.',
   ),
   noTimes: t(
-    'I have no free times in the next two weeks. A person from the team will check and answer you.',
-    'Não tenho horários livres nas próximas duas semanas. Uma pessoa da equipe vai conferir e responder.',
-    'No tengo horarios libres en las próximas dos semanas. Una persona del equipo lo revisará y te responderá.',
+    'There are no free times in the next two weeks. A person from the team will check and answer you.',
+    'Não há horários livres nas próximas duas semanas. Uma pessoa da equipe vai conferir e responder.',
+    'No hay horarios libres en las próximas dos semanas. Una persona del equipo lo revisará y te responderá.',
   ),
   chooseTime: t(
     '{service}, {date}. Free times: {hours}. Which one do you prefer?',
@@ -71,7 +71,7 @@ export const BOT_TEXTS: Record<TextKey, Localized> = {
   closing: t(
     'Booked: {service}, {date}, {time}, for {people}. See you!',
     'Agendado: {service}, {date}, {time}, para {people}. Até lá!',
-    'Reservado: {service}, {date}, {time}, para {people}. ¡Nos vemos!',
+    'Reservado: {service}, {date}, {time}, para {people}. ¡Hasta pronto!',
   ),
 };
 

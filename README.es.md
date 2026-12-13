@@ -311,7 +311,7 @@ aprobada. Con ella, la pantalla de ajustes muestra el costo estimado por 100 men
 partir de las variables de precio de `.env.example`; la estimación es un cálculo, no una
 medición, y el precio de los modelos cambia.
 
-**¿Puedo usarlo para un negocio real?** Sí: sigue el [Deploy](#deploy) en tu servidor y
+**¿Se puede usar para un negocio real?** Sí: sigue el [Deploy](#deploy) en tu servidor y
 conecta tus proveedores.
 
 **¿Por qué la asistente traspasa tantas conversaciones?** Por regla: reembolsos,

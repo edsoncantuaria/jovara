@@ -141,7 +141,7 @@ test('recover a forgotten password with the emailed single-use link', async ({ p
   await page.goto('/entrar.html');
   await page.getByRole('button', { name: 'Forgot password' }).click();
   await page.getByLabel('Email').fill(email);
-  await page.getByRole('button', { name: /Send me the link/ }).click();
+  await page.getByRole('button', { name: /Send the link/ }).click();
   await expect(page.getByText(/single-use link is on its way/)).toBeVisible();
 
   const mail = await lastMailTo(request, email);

@@ -14,7 +14,7 @@
   const TELAS = {
     entrar: { titulo: L('Sign in', 'Entrar', 'Entrar'), campos: ['email', 'senha'], ok: L('Sign in', 'Entrar', 'Entrar') },
     criar: { titulo: L('Create your account', 'Criar sua conta', 'Crea tu cuenta'), campos: ['negocio', 'nome', 'email', 'senha'], ok: L('Create account', 'Criar conta', 'Crear cuenta') },
-    recuperar: { titulo: L('Recover password', 'Recuperar senha', 'Recuperar contraseña'), campos: ['email'], ok: L('Send me the link', 'Quero receber o link', 'Quiero recibir el enlace') },
+    recuperar: { titulo: L('Recover password', 'Recuperar senha', 'Recuperar contraseña'), campos: ['email'], ok: L('Send the link', 'Enviar o link', 'Enviar el enlace') },
     redefinir: { titulo: L('Choose a new password', 'Escolher uma nova senha', 'Elegir una nueva contraseña'), campos: ['senha'], ok: L('Save new password', 'Salvar nova senha', 'Guardar nueva contraseña') },
   };
   const CAMPOS = {
