@@ -95,3 +95,5 @@ dialog h2{margin-bottom:10px}
 .foto-acoes [hidden] { display: none !important; }
 
 .menu-caixa .bandeira{width:20px;height:15px;flex:none;object-fit:cover;border:1px solid rgba(16,24,40,.18);border-radius:3px}
+.seletor-botao{white-space:nowrap}
+.seletor-botao:focus-visible{border-color:var(--acento);box-shadow:0 0 0 3px rgba(67,56,202,.15);outline:none}

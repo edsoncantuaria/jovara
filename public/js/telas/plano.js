@@ -39,9 +39,14 @@
 
   const custoIa = (rel) => {
     const { assumption: a, current: r } = rel;
-    return `<section class="cartao pilha" style="margin-top:20px"><h2>${L('AI usage cost', 'Custo de uso da IA', 'Coste de uso de la IA')}</h2>
+    const nota = L(
+      `Estimate, not measured: about ${A.usd(a.usdPer100)} per 100 client messages, assuming ${a.openPer100} open questions and ${a.translationsPer100} translations per 100 messages at US$ ${a.usdPerMillion[0]} / ${a.usdPerMillion[1]} per million tokens in / out. Prices change. WhatsApp fees, server and taxes are not included.`,
+      `Estimativa, não medida: cerca de ${A.usd(a.usdPer100)} a cada 100 mensagens de clientes, supondo ${a.openPer100} perguntas abertas e ${a.translationsPer100} traduções a cada 100 mensagens a US$ ${a.usdPerMillion[0]} / ${a.usdPerMillion[1]} por milhão de tokens de entrada / saída. O preço muda. Não inclui tarifas do WhatsApp, servidor nem impostos.`,
+      `Estimación, no medida: unos ${A.usd(a.usdPer100)} por cada 100 mensajes, suponiendo ${a.openPer100} preguntas abiertas y ${a.translationsPer100} traducciones por cada 100 mensajes a US$ ${a.usdPerMillion[0]} / ${a.usdPerMillion[1]} por millón de tokens de entrada / salida. El precio cambia. No incluye tarifas de WhatsApp, servidor ni impuestos.`,
+    );
+    return `<section class="cartao pilha" style="margin-top:20px"><h2 class="titulo-i">${L('AI usage cost', 'Custo de uso da IA', 'Coste de uso de la IA')}${U.info(nota)}</h2>
       <p><b class="total-agora">${A.usd(r.aiCostUsd)}</b><br><span class="mudo peq">${L('measured, last 30 days', 'medido, últimos 30 dias', 'medido, últimos 30 días')} · ${r.aiCalls} ${L('model calls', 'chamadas ao modelo', 'llamadas al modelo')}</span></p>
-      <p class="peq mudo">${L(`Estimate, not measured: about ${A.usd(a.usdPer100)} per 100 client messages, assuming ${a.openPer100} open questions and ${a.translationsPer100} translations per 100 messages at US$ ${a.usdPerMillion[0]} / ${a.usdPerMillion[1]} per million tokens in / out. Prices change. WhatsApp fees, server and taxes are not included.`, `Estimativa, não medida: cerca de ${A.usd(a.usdPer100)} a cada 100 mensagens de clientes, supondo ${a.openPer100} perguntas abertas e ${a.translationsPer100} traduções a cada 100 mensagens a US$ ${a.usdPerMillion[0]} / ${a.usdPerMillion[1]} por milhão de tokens de entrada / saída. O preço muda. Não inclui tarifas do WhatsApp, servidor nem impostos.`, `Estimación, no medida: unos ${A.usd(a.usdPer100)} por cada 100 mensajes, suponiendo ${a.openPer100} preguntas abiertas y ${a.translationsPer100} traducciones por cada 100 mensajes a US$ ${a.usdPerMillion[0]} / ${a.usdPerMillion[1]} por millón de tokens de entrada / salida. El precio cambia. No incluye tarifas de WhatsApp, servidor ni impuestos.`)}</p></section>`;
+      <p><b>≈ ${A.usd(a.usdPer100)}</b> ${L('per 100 messages', 'a cada 100 mensagens', 'por cada 100 mensajes')}<br><span class="mudo peq">${L('estimate, see the ⓘ for the assumption', 'estimativa, veja o ⓘ para a premissa', 'estimación, mira el ⓘ para la suposición')}</span></p></section>`;
   };
 
   /* Vai para o checkout do Mercado Pago; sem credenciais no servidor, diz isso em vez de fingir. */

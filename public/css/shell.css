@@ -18,7 +18,7 @@
 .linguas-menu button[aria-selected="true"]{font-weight:600}
 .linguas-menu .certo{margin-left:auto}
 .conta{min-height:36px;min-width:36px;border-radius:6px;border:1px solid var(--linha);background:var(--sup2);font-weight:600;cursor:pointer}
-.demo-tag{font-size:12px}
+.demo-tag{font-size:11px;padding:1px 7px;border:1px solid var(--linha);background:transparent;color:var(--txt2)}
 .pagina{max-width:1240px;margin:0 auto;padding:20px 24px 48px}
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
 .cab p{color:var(--txt2);margin-top:4px;font-size:13px}

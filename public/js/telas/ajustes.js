@@ -39,7 +39,7 @@
       <label class="escolha"><input type="radio" name="provedor" value="meta"${b.provider === 'meta' ? ' checked' : ''}><span><b>Meta Cloud API</b><br><span class="peq mudo">${L('Official. Verified business account required.', 'Oficial. Exige conta business verificada.', 'Oficial. Requiere cuenta business verificada.')}</span></span></label>
       <div data-conexao class="pilha">${conexao()}</div>
       <div class="linha-f"><button class="btn primario" type="submit">${L('Save changes', 'Salvar ajustes', 'Guardar cambios')}</button></div>
-    </form><div class="pilha">${equipe()}${b.demo ? `<section class="cartao pilha"><h2>${L('Demo data', 'Dados de demonstração', 'Datos de demostración')}</h2><p class="mudo peq">${L('This account holds fictional data for a ceramics studio. Nothing here is a real client.', 'Esta conta tem dados fictícios de um ateliê de cerâmica. Nada aqui é cliente real.', 'Esta cuenta tiene datos ficticios de un taller de cerámica. Nada aquí es un cliente real.')}</p></section>` : ''}</div></div></div>`;
+    </form><div class="pilha">${equipe()}</div></div></div>`;
     main.querySelector('form').addEventListener('change', (ev) => {
       if (ev.target.name === 'provedor') { boot.business.provider = ev.target.value; main.querySelector('[data-conexao]').innerHTML = conexao(); }
     });

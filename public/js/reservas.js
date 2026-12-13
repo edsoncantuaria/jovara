@@ -45,7 +45,9 @@
     }, (dlg) => {
       dlg.querySelector('[name=date]').addEventListener('change', async (ev) => {
         disp = await disponibilidade(ev.target.value, booking.id);
-        dlg.querySelector('[name=start]').innerHTML = horasHtml(horasDe(disp, s.id));
+        const start = dlg.querySelector('[name=start]');
+        start.innerHTML = horasHtml(horasDe(disp, s.id));
+        if (start._sincronizar) start._sincronizar();
       });
     });
     if (!form) return null;
@@ -112,6 +114,7 @@
         if (ev.target.name === 'service' || ev.target.name === 'date') {
           disp = await disponibilidade(el('date').value);
           el('start').innerHTML = horasHtml(horasDe(disp, el('service').value));
+          if (el('start')._sincronizar) el('start')._sincronizar();
           el('people').max = servico(boot, el('service').value).capacity;
         }
       });

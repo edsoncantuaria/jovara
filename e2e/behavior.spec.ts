@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { loginAs } from './support';
+import { loginAs, registerAccount } from './support';
 
 interface ConversationSummary {
   id: string;
@@ -87,7 +87,9 @@ test('a long client name is truncated safely in the header', async ({ page }) =>
   expect(fits).toBe(true);
 });
 
-test('the schedule highlights today and opens free times on demand in a modal', async ({ page }) => {
+test('the schedule highlights today and opens free times on demand in a modal', async ({
+  page,
+}) => {
   await page.goto('/agenda.html');
   const today = page.locator('.semana [data-hoje]');
   await expect(today).toHaveAttribute('aria-current', 'date');
@@ -165,4 +167,88 @@ test('confirmations use the product modal, never the browser dialogs', async ({ 
   await page.keyboard.press('Escape');
   await expect(page.getByRole('alertdialog')).toHaveCount(0);
   expect(native).toEqual([]);
+});
+
+test('client & bookings opens on demand as a drawer without duplicate offered times', async ({
+  page,
+}) => {
+  await page.goto('/conversas.html');
+  await page.getByRole('button', { name: 'Filter by status' }).click();
+  await expect(
+    page.getByRole('listbox', { name: 'Filter by status' }).getByRole('option', {
+      name: /With the team/,
+    }),
+  ).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  await page.locator('[data-lista] .item').first().click();
+  await expect(page.locator('.ficha-drawer')).toHaveCount(0);
+  const trigger = page.getByRole('button', { name: 'Client & bookings' });
+  await expect(trigger).toBeVisible();
+  await trigger.click();
+  const drawer = page.getByRole('dialog', { name: 'Client & bookings' });
+  await expect(drawer).toBeVisible();
+  await expect(drawer.getByText('Times offered')).toHaveCount(0);
+  await page.keyboard.press('Escape');
+  await expect(drawer).toHaveCount(0);
+});
+
+test('custom comboboxes replace native selects in pages and modals', async ({ page }) => {
+  await page.goto('/relatorios.html');
+  await expect(page.locator('select:visible')).toHaveCount(0);
+  const period = page.getByRole('combobox', { name: 'Period' });
+  await expect(period).toBeVisible();
+  await period.click();
+  await page
+    .getByRole('listbox', { name: 'Period' })
+    .getByRole('option', { name: 'Last 30 days' })
+    .click();
+  await expect(period).toContainText('Last 30 days');
+
+  await page.goto('/agenda.html');
+  await page.getByRole('button', { name: /New booking/ }).click();
+  const dialog = page.getByRole('alertdialog');
+  await expect(dialog.locator('select:visible')).toHaveCount(0);
+  const serviceCombo = dialog.getByRole('combobox', { name: 'Service' });
+  await expect(serviceCombo).toBeVisible();
+  await serviceCombo.click();
+  const serviceList = dialog.getByRole('listbox', { name: 'Service' });
+  await expect(serviceList).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(serviceList).toHaveCount(0);
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+});
+
+test('demo badge is discreet, settings drops permanent demo card, plan uses info popover, and report KPIs navigate', async ({
+  page,
+}) => {
+  await page.goto('/ajustes.html');
+  const badge = page.locator('.topo .demo-tag');
+  await expect(badge).toHaveText('Demo');
+  await expect(page.getByRole('heading', { name: 'Demo data' })).toHaveCount(0);
+
+  await page.goto('/plano.html');
+  const aiSection = page.locator('section', { hasText: 'AI usage cost' });
+  await expect(aiSection).toBeVisible();
+  await expect(aiSection.getByText('WhatsApp fees, server and taxes')).toHaveCount(0);
+  await aiSection.getByRole('button', { name: 'More information' }).click();
+  await expect(page.getByRole('note')).toContainText('WhatsApp fees, server and taxes');
+
+  await page.goto('/relatorios.html');
+  await page.locator('.numeros a', { hasText: 'handed to the team' }).click();
+  await expect(page).toHaveURL(/conversas\.html\?status=waiting/);
+  await expect(page.getByRole('button', { name: /Remove filter: Waiting/ })).toBeVisible();
+});
+
+test('non-demo accounts hide the demo badge and screen states menu item', async ({ page }) => {
+  await page.request.post('/api/auth/logout');
+  await registerAccount(page, 'clean-nondemo');
+  await page.goto('/conversas.html');
+  await expect(page.locator('.topo .demo-tag')).toHaveCount(0);
+  await page.locator('.topo .conta').click();
+  await expect(
+    page.locator('.menu-caixa').getByRole('link', { name: 'Screen states' }),
+  ).toHaveCount(0);
 });

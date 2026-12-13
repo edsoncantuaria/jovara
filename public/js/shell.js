@@ -53,7 +53,7 @@
     const link = (area, conteudo) => `<a href="${area.paginas[0][0]}"${aqui(area) ? ' aria-current="page"' : ''}>${conteudo}</a>`;
     const conta = [
       { href: 'comecar.html', rotulo: A.L('Redo setup', 'Refazer configuração', 'Repetir configuración') },
-      { href: 'estados.html', rotulo: A.L('Screen states', 'Estados de tela', 'Estados de pantalla') },
+      ...(business.demo ? [{ href: 'estados.html', rotulo: A.L('Screen states', 'Estados de tela', 'Estados de pantalla') }] : []),
       ...['en', 'pt', 'es'].map((l) => ({ acao: 'lingua', id: l, classe: 'so-estreito', bandeira: `img/flags/${BANDEIRAS[l]}.svg`, rotulo: `${NOMES[l]}${l === A.lang ? ' ✓' : ''}` })),
       { acao: 'sair', rotulo: A.L('Sign out', 'Sair', 'Salir') },
     ];
@@ -66,7 +66,7 @@
         <a class="marca" href="index.html">${U.marca()}<span>Trivon</span></a>
         <nav class="nav" aria-label="${A.L('Main', 'Principal', 'Principal')}">${lista.map((a) => link(a, a.nome)).join('')}</nav>
         <div class="topo-fim">
-          ${business.demo ? `<span class="demo-tag selo neutro">${A.L('Demo data', 'Dados de demonstração', 'Datos de demostración')}</span>` : ''}
+          ${business.demo ? `<span class="demo-tag selo neutro" aria-label="${A.L('Demonstration data', 'Dados de demonstração', 'Datos de demostración')}">Demo</span>` : ''}
           ${A.linguasHtml()}
           <button type="button" class="conta" data-menu="${U.esc(JSON.stringify(conta))}" aria-expanded="false" aria-label="${U.esc(`${A.L('Account', 'Conta', 'Cuenta')}: ${user.name}`)}">${U.esc(user.name.slice(0, 1).toUpperCase())}</button>
         </div>

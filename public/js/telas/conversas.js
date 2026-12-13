@@ -4,12 +4,16 @@
   const L = A.L;
   const main = document.getElementById('conteudo');
   const MOTIVOS = ['price', 'refund', 'no-answer'];
-  const motivoUrl = new URLSearchParams(location.search).get('motivo');
-  const filtro = { busca: '', status: 'todas', motivo: MOTIVOS.includes(motivoUrl) ? motivoUrl : '' };
+  const STATUS_VALIDOS = ['todas', 'novas', 'waiting', 'alba', 'mine', 'resolvida'];
+  const paramsUrl = new URLSearchParams(location.search);
+  const motivoUrl = paramsUrl.get('motivo');
+  const statusUrl = paramsUrl.get('status');
+  const filtro = { busca: '', status: STATUS_VALIDOS.includes(statusUrl) ? statusUrl : 'todas', motivo: MOTIVOS.includes(motivoUrl) ? motivoUrl : '' };
   let boot;
   let lista = [];
   let detail = null;
-  let atualId = new URLSearchParams(location.search).get('id');
+  let atualId = paramsUrl.get('id');
+  let ficha = false;
   let comboAberto = null;
   const norma = (t) => t.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
@@ -18,7 +22,7 @@
     ['novas', L('Unread', 'Não lidas', 'Sin leer')],
     ['waiting', L('Waiting', 'Aguardando', 'En espera')],
     ['alba', L('With Trivon', 'Com o Trivon', 'Con Trivon')],
-    ['mine', L('Assigned', 'Atribuídas', 'Asignadas')],
+    ['mine', L('With the team', 'Com a equipe', 'Con el equipo')],
     ['resolvida', L('Resolved', 'Resolvidas', 'Resueltas')],
   ];
 
@@ -109,16 +113,18 @@
 
   function desenharDetalhe(manter) {
     const meio = main.querySelector('[data-meio]');
-    const lado = main.querySelector('[data-lado]');
+    const caixaFicha = main.querySelector('[data-ficha]');
     if (!detail) {
       meio.innerHTML = `<p class="vazio">${L('Pick a conversation to read it.', 'Escolha uma conversa para ler.', 'Elige una conversación para leerla.')}</p>`;
-      lado.innerHTML = '';
+      caixaFicha.innerHTML = '';
       return;
     }
     const velha = main.querySelector('.rolagem');
     const medida = velha && { scrollTop: velha.scrollTop, scrollHeight: velha.scrollHeight, clientHeight: velha.clientHeight };
-    meio.innerHTML = `${A.cabecalho(detail)}<div class="rolagem">${A.fio(detail, boot)}</div>${A.compositor(detail, boot)}`;
-    lado.innerHTML = A.painel(detail, boot);
+    meio.innerHTML = `${A.cabecalho(detail, false, ficha)}<div class="rolagem">${A.fio(detail, boot)}</div>${A.compositor(detail, boot)}`;
+    caixaFicha.innerHTML = ficha
+      ? `<button type="button" class="veu" data-acao="ficha" tabindex="-1" aria-label="${L('Close client sheet', 'Fechar ficha do cliente', 'Cerrar ficha del cliente')}"></button><aside class="ficha-drawer" role="dialog" aria-modal="true" aria-label="${L('Client & bookings', 'Cliente e reservas', 'Cliente y reservas')}">${A.painel(detail, boot)}</aside>`
+      : '';
     A.reposicionar(medida, main.querySelector('.rolagem'), manter);
   }
 
@@ -143,10 +149,19 @@
 
   async function abrir(id) {
     atualId = id;
+    ficha = false;
     A.limparRascunho();
     detail = null;
     await ctl.refresh();
     if (lista.find((c) => c.id === id)?.unread) { await A.api.post(`/conversations/${id}/read`); await recarregarLista(); desenharLista(); }
+  }
+
+  function alternarFicha() {
+    if (!detail) return;
+    ficha = !ficha;
+    desenharDetalhe(true);
+    const foco = main.querySelector(ficha ? '.fechar-ficha' : '.abrir-ficha');
+    if (foco) foco.focus();
   }
 
   /* O horizonte de hoje abre a caixa de entrada: a data do negócio. */
@@ -167,8 +182,7 @@
         </div>
         <ul class="lista" data-lista></ul>
       </section>
-      <section class="col" data-meio aria-label="${L('Conversation', 'Conversa', 'Conversación')}"></section>
-      <aside class="col" data-lado></aside></div>`;
+      <section class="col" data-meio aria-label="${L('Conversation', 'Conversa', 'Conversación')}"></section></div><div data-ficha></div>`;
     main.querySelector('[data-busca]').addEventListener('input', (ev) => { filtro.busca = ev.target.value; desenharLista(); });
     const combo = main.querySelector('[data-combo-status]');
     combo.addEventListener('click', (ev) => {
@@ -191,7 +205,10 @@
     document.addEventListener('click', (ev) => {
       if (comboAberto && !ev.target.closest('.seletor-caixa') && !ev.target.closest('[data-combo-status]')) fecharCombo();
     });
-    document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && comboAberto) fecharCombo(true); });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && comboAberto) { fecharCombo(true); return; }
+      if (ev.key === 'Escape' && ficha && !ev.defaultPrevented && !document.querySelector('dialog')) alternarFicha();
+    });
     main.addEventListener('click', (ev) => {
       const item = ev.target.closest('[data-conv]');
       if (!item || innerWidth < 768) return;
@@ -199,6 +216,7 @@
       abrir(item.dataset.conv);
     });
     U.acoes({
+      ficha: alternarFicha,
       'limpar-status': () => { filtro.status = 'todas'; desenharLista(); },
       'sem-motivo': () => { filtro.motivo = ''; desenharLista(); },
       limpar: () => { filtro.busca = ''; filtro.status = 'todas'; filtro.motivo = ''; main.querySelector('[data-busca]').value = ''; desenharLista(); },
