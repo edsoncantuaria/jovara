@@ -10,7 +10,9 @@
 .linguas{position:relative}
 .linguas-botao{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:5px 10px;border:1px solid var(--linha);border-radius:10px;background:var(--sup);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer}
 .linguas .bandeira,.menu-caixa .bandeira{width:20px;height:15px;flex:none;object-fit:cover;border:1px solid rgba(242,238,231,.2);border-radius:3px}
-.linguas-seta{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+/* Chevron de estado das linguas: morph equivalente a mao (ver componentes.css). */
+.linguas-seta{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform 320ms cubic-bezier(.34,1.56,.64,1)}
+.linguas-botao[aria-expanded="true"] .linguas-seta{transform:translateY(2px) rotate(225deg)}
 .linguas-menu{position:absolute;z-index:60;top:calc(100% + 4px);right:0;min-width:168px;display:grid;padding:4px;background:var(--sup);border:1px solid var(--linha);border-radius:12px;box-shadow:0 14px 36px rgba(5,7,18,.58)}
 .linguas-menu[hidden]{display:none}
 .linguas-menu button{display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--txt);font-size:13px;text-align:left;cursor:pointer}

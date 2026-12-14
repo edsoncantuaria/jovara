@@ -76,7 +76,10 @@ dialog h2{margin-bottom:10px}
 .controle-oculto{display:none!important}
 .seletor{position:relative;display:block;width:100%}
 .seletor-botao{width:100%;min-height:40px;padding:6px 32px 6px 12px;position:relative;border:1px solid var(--linha);border-radius:10px;background:var(--noite);color:var(--txt);font:inherit;text-align:left;cursor:pointer;font-variant-numeric:tabular-nums}
-.seletor-seta{position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg)}
+/* Chevron de estado (fechado/aberto): morph equivalente a mao, sem bundler no cliente.
+   Mesma forma/cor/tamanho do sistema; mola via overshoot; reduced-motion global em base.css. */
+.seletor-seta{position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);transition:transform 320ms cubic-bezier(.34,1.56,.64,1)}
+[aria-expanded="true"]>.seletor-seta{transform:translateY(-30%) rotate(225deg)}
 .seletor-caixa,.calendario-caixa{position:fixed;z-index:80;max-height:min(320px,calc(100dvh - 24px));overflow:auto;padding:4px;border:1px solid var(--linha);border-radius:12px;background:var(--sup);color:var(--txt);box-shadow:0 14px 36px rgba(5,7,18,.6)}
 .seletor-opcao{display:flex;justify-content:space-between;gap:16px;align-items:center;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
 .seletor-opcao.ativa{background:var(--sup2)}
