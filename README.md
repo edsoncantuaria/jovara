@@ -349,3 +349,13 @@ Mercado Pago when payments are enabled.
 
 Built by Edson Cantuaria · [edsondev.com.br](https://edsondev.com.br). The Ateliê
 Horizonte and its clients are fictional.
+
+## Ecosystem
+
+Complete on its own. Declared integration, where a real flow exists: a
+traveller conversation becomes a lead/deal in the conversation hub (Ostiva)
+and a booking here (`lead.criado`, `reserva.criada`); charge events leave as
+signed webhooks through the webhook bus (Nuncia). WhatsApp is the primary
+channel. Today the product is connectable through its HTTP API and channel
+webhooks; the sibling connector is not implemented yet and no screen depends
+on it.
