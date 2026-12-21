@@ -1,28 +1,32 @@
-/* Casca Jovara: cabeçalho branco, relógios de fuso e faixa de itinerário com paradas numeradas. */
+/* Casca Jovara: cabeçalho branco, controle de fusos e faixa de itinerário com paradas. */
 .topo{position:sticky;top:0;z-index:31;display:flex;align-items:center;gap:18px;height:var(--cab);padding:0 20px;background:var(--papel);border-bottom:1px solid var(--traco)}
 .marca{display:inline-flex;align-items:center;gap:9px;min-height:var(--toque);font-family:var(--fonte-titulo);font-weight:600;font-size:19px;letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
 .marca svg{width:28px;height:28px;flex:none}
-.relogios{display:flex;gap:18px;margin:0 0 0 auto;padding:0;list-style:none}
-.relogios li{display:flex;flex-direction:column;line-height:1.15}
-.relogios span{font-family:var(--fonte-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
-.relogios time{font-family:var(--fonte-mono);font-size:13px;font-weight:500;color:var(--tinta);font-variant-numeric:tabular-nums}
+.fusos{position:relative;margin:0 0 0 auto}
+.fusos-botao{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:3px 10px;border:1px solid var(--traco);border-radius:var(--raio);background:var(--papel);color:var(--tinta);cursor:pointer}
+.fusos-botao:hover{border-color:var(--traco-forte)}
+.fusos-vivo,.fusos-caixa li{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.fusos-vivo span,.fusos-caixa li span{font-family:var(--fonte-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
+.fusos time{font-family:var(--fonte-mono);font-size:13px;font-weight:500;color:var(--tinta);font-variant-numeric:tabular-nums}
+.fusos-caixa{position:absolute;z-index:60;top:calc(100% + 4px);right:0;min-width:200px;padding:6px;background:var(--papel);border:1px solid var(--traco-forte);border-radius:var(--raio-sup);box-shadow:var(--elev)}
+.fusos-caixa ul{display:grid;margin:0;padding:0;list-style:none}
+.fusos-caixa li{flex-direction:row;align-items:center;justify-content:space-between;gap:20px;min-height:40px;padding:6px 10px;border-radius:var(--raio)}
+.fusos-caixa li+li{border-top:1px solid var(--traco)}
 .topo-fim{display:flex;align-items:center;gap:8px}
 .nav{position:sticky;top:var(--cab);z-index:30;display:flex;gap:0;height:var(--paradas);padding:0 20px;background:var(--papel);border-bottom:1px solid var(--traco)}
 .nav a{position:relative;display:flex;align-items:center;gap:8px;padding:0 18px 0 0;margin-right:18px;color:var(--tinta-2);text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
-.nav a i{font-style:normal;font-family:var(--fonte-mono);font-size:11px;font-weight:500;color:var(--tinta-3)}
 .nav a:hover{color:var(--tinta)}
 .nav a[aria-current="page"]{color:var(--acao)}
-.nav a[aria-current="page"] i{color:var(--acao)}
 .nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:18px;bottom:0;height:3px;background:var(--acao)}
-.conta-n{font-family:var(--fonte-mono);font-size:11px;font-weight:500;min-width:20px;padding:1px 6px;border:1px solid var(--traco-forte);border-radius:10px;text-align:center;color:var(--tinta-2);background:var(--papel)}
-.nav a[aria-current="page"] .conta-n{border-color:var(--acao);color:var(--acao)}
+/* Ponto de status: sem número, só quando há pendência acionável. */
+.ponto{width:8px;height:8px;flex:none;border-radius:50%;background:var(--acao)}
 .linguas{position:relative}
 .linguas-botao{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 10px;border:1px solid var(--traco);border-radius:var(--raio);background:var(--papel);color:var(--tinta);font-weight:600;font-size:13px;cursor:pointer}
 .linguas-botao:hover{border-color:var(--traco-forte)}
 .linguas .bandeira,.menu-caixa .bandeira{width:20px;height:15px;flex:none;object-fit:cover;border:1px solid var(--traco-forte);border-radius:2px}
 /* Chevron de estado das linguas: morph equivalente a mao (ver componentes.css). */
 .linguas-seta{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform 320ms cubic-bezier(.34,1.56,.64,1)}
-.linguas-botao[aria-expanded="true"] .linguas-seta{transform:translateY(2px) rotate(225deg)}
+.linguas-botao[aria-expanded="true"] .linguas-seta,.fusos-botao[aria-expanded="true"] .linguas-seta{transform:translateY(2px) rotate(225deg)}
 .linguas-menu{position:absolute;z-index:60;top:calc(100% + 4px);right:0;min-width:168px;display:grid;padding:4px;background:var(--papel);border:1px solid var(--traco-forte);border-radius:var(--raio-sup);box-shadow:var(--elev)}
 .linguas-menu[hidden]{display:none}
 .linguas-menu button{display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 10px;border:0;border-radius:var(--raio);background:none;color:var(--tinta);font-size:13px;text-align:left;cursor:pointer}
@@ -47,15 +51,14 @@
 .subnav a[aria-current="page"]{color:var(--acao);box-shadow:inset 0 -2px 0 var(--acao)}
 @media (max-width:1179px){
   .nav{display:none}
-  .relogios{gap:12px}
   .barra{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:40;left:0;right:0;bottom:0;height:calc(var(--barra) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--papel);border-top:1px solid var(--traco)}
   .barra :is(a,button){position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--tinta-2);font-size:11.5px;font-weight:600;text-decoration:none;cursor:pointer}
   .barra [aria-current="page"]{color:var(--acao);box-shadow:inset 0 3px 0 var(--acao)}
-  .barra .conta-n{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;padding:0 4px;font-size:10px}
+  .barra .ponto{position:absolute;top:9px;left:calc(50% + 8px);box-shadow:0 0 0 2px var(--papel)}
   body.com-barra{padding-bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom))}
   .pagina{padding-bottom:12px}
 }
-@media (max-width:767px){.topo .linguas{display:none}.relogios li:nth-child(n+2){display:none}}
+@media (max-width:767px){.topo .linguas{display:none}}
 @media (min-width:768px){.menu-caixa .so-estreito{display:none}}
 @media (max-width:600px){
   .topo{padding:0 12px;gap:10px}
@@ -63,6 +66,8 @@
   .cartao{padding:14px}
   .marca span{font-size:17px}
   .demo-tag{display:none}
+  .fusos-botao{gap:6px;padding:3px 8px}
+  .fusos-vivo span{display:none}
   .subnav{padding:0 6px;gap:0}
   .subnav a{flex:1;justify-content:center;padding:0 6px}
 }

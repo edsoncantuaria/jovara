@@ -61,9 +61,8 @@
     caixa.setAttribute('role', 'listbox');
     caixa.setAttribute('aria-label', L('Filter by status', 'Filtrar por status', 'Filtrar por estado'));
     caixa.innerHTML = opcoes.map(([st, nome], i) => {
-      const n = lista.filter((c) => passa(c, st)).length;
       const sel = st === filtro.status;
-      return `<button type="button" role="option" data-st="${st}" data-i="${i}" aria-selected="${sel}" class="seletor-opcao${i === ativo ? ' ativa' : ''}"><span>${U.esc(nome)}</span><span class="peq mudo">${n}${sel ? ' ✓' : ''}</span></button>`;
+      return `<button type="button" role="option" data-st="${st}" data-i="${i}" aria-selected="${sel}" class="seletor-opcao${i === ativo ? ' ativa' : ''}"><span>${U.esc(nome)}</span>${sel ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
     }).join('');
     document.body.append(caixa);
     const r = botao.getBoundingClientRect();
@@ -86,11 +85,10 @@
     const visiveis = lista.filter((c) => passa(c, filtro.status) && bate(c));
     const opcoes = opcoesStatus();
     const atual = opcoes.find(([st]) => st === filtro.status) || opcoes[0];
-    const qtdAtual = lista.filter((c) => passa(c, atual[0])).length;
     const combo = main.querySelector('[data-combo-status]');
     if (combo) {
       combo.dataset.ativo = String(filtro.status !== 'todas');
-      combo.querySelector('[data-combo-texto]').textContent = `${atual[1]} (${qtdAtual})`;
+      combo.querySelector('[data-combo-texto]').textContent = atual[1];
     }
     const nomesMotivo = {
       'no-answer': L('No approved answer', 'Sem resposta aprovada', 'Sin respuesta aprobada'),
@@ -99,7 +97,7 @@
     };
     const chips = [];
     if (filtro.status !== 'todas') {
-      chips.push(`<button type="button" class="chip" data-acao="limpar-status" aria-label="${U.esc(`${L('Remove filter', 'Remover filtro', 'Quitar filtro')}: ${atual[1]}`)}">${U.esc(atual[1])} <span>${qtdAtual}</span> <span aria-hidden="true">✕</span></button>`);
+      chips.push(`<button type="button" class="chip" data-acao="limpar-status" aria-label="${U.esc(`${L('Remove filter', 'Remover filtro', 'Quitar filtro')}: ${atual[1]}`)}">${U.esc(atual[1])} <span aria-hidden="true">✕</span></button>`);
     }
     if (filtro.motivo) {
       chips.push(`<button type="button" class="chip" data-acao="sem-motivo" aria-label="${U.esc(`${L('Remove filter', 'Remover filtro', 'Quitar filtro')}: ${nomesMotivo[filtro.motivo]}`)}">${L('Handoff reason', 'Motivo da passagem', 'Motivo del traspaso')}: ${U.esc(nomesMotivo[filtro.motivo])} <span aria-hidden="true">✕</span></button>`);

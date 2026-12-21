@@ -95,7 +95,7 @@
 
     const bookingDe = (bid) => ctl.detail().bookings.find((x) => x.id === bid);
     U.acoes({
-      original: (b) => { const s = A.originaisAbertos; if (s.has(b.dataset.id)) s.delete(b.dataset.id); else s.add(b.dataset.id); ctl.refresh(true, null, false); },
+      original: (b) => A.alternarOriginal(b, ctl.detail().messages.find((m) => m.id === b.dataset.id)),
       aba: (b) => { R.aba = b.dataset.id; R.texto = ''; R.previa = ''; R.previaDe = ''; ctl.refresh(true, null, false); },
       assumir: transicao('take-over'),
       devolver: transicao('return'),

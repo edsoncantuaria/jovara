@@ -268,3 +268,132 @@ test('non-demo accounts hide the demo badge and screen states menu item', async 
     page.locator('.menu-caixa').getByRole('link', { name: 'Screen states' }),
   ).toHaveCount(0);
 });
+
+test('menu has no stop numbers or counters; a dot shows only for an actionable pending item', async ({
+  page,
+}) => {
+  await page.goto('/conversas.html');
+  const menu = page.locator('.nav:visible, .barra:visible');
+  await expect(menu.getByRole('link')).toHaveCount(5);
+  for (const text of await menu.getByRole('link').allInnerTexts()) expect(text).not.toMatch(/\d/);
+  await expect(page.locator('.conta-n')).toHaveCount(0);
+  await expect(menu.locator('.ponto')).toHaveCount(2);
+  await expect(menu.getByRole('link', { name: /Inbox/ }).locator('.ponto')).toHaveCount(1);
+  await expect(menu.getByRole('link', { name: /Automation/ }).locator('.ponto')).toHaveCount(1);
+  await expect(menu.getByRole('link', { name: /Schedule/ }).locator('.ponto')).toHaveCount(0);
+
+  /* Sem pendência (contagens zeradas na resposta de bootstrap): nenhum ponto. */
+  await page.route('**/api/bootstrap', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.json()) as { counts: Record<string, number> };
+    for (const key of Object.keys(body.counts)) body.counts[key] = 0;
+    await route.fulfill({ response, json: body });
+  });
+  await page.goto('/agenda.html');
+  await expect(menu.getByRole('link')).toHaveCount(5);
+  await expect(menu.locator('.ponto')).toHaveCount(0);
+});
+
+test('status filter shows no counts in label, options or chip; list groups keep theirs', async ({
+  page,
+}) => {
+  await page.goto('/conversas.html');
+  const combo = page.getByRole('button', { name: 'Filter by status' });
+  await expect(combo).toHaveText('All');
+  await expect(page.locator('.grupo span').first()).toHaveText(/^\d+$/);
+  await combo.click();
+  for (const text of await page.getByRole('option').allInnerTexts()) expect(text).not.toMatch(/\d/);
+  await page.getByRole('option', { name: /Waiting/ }).click();
+  await expect(combo).toHaveText('Waiting');
+  await expect(page.getByRole('button', { name: /Remove filter: Waiting/ })).not.toContainText(
+    /\d/,
+  );
+});
+
+test('time zones collapse into one control: live São Paulo clock opens a popover with three zones', async ({
+  page,
+}) => {
+  await page.goto('/agenda.html');
+  const trigger = page.getByRole('button', { name: /World clocks/ });
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger.locator('time[data-fuso="America/Sao_Paulo"]')).toHaveText(/^\d{2}:\d{2}$/);
+  const popover = page.getByRole('dialog', { name: 'World clocks' });
+  await expect(popover).toBeHidden();
+  await trigger.click();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(popover.locator('time')).toHaveCount(3);
+  await expect(popover).toContainText('Madrid');
+  await expect(popover).toContainText('New York');
+  await page.keyboard.press('Escape');
+  await expect(popover).toBeHidden();
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.locator('main').click({ position: { x: 4, y: 4 } });
+  await expect(popover).toBeHidden();
+});
+
+test('checkbox and radio are drawn by the system (appearance none, mark on check)', async ({
+  page,
+}) => {
+  await page.goto('/ajustes.html');
+  const box = page.locator('input[type="checkbox"]').first();
+  const radio = page.locator('input[type="radio"]').first();
+  await expect(box).toBeVisible();
+  await expect(radio).toBeVisible();
+  const look = (el: typeof box) =>
+    el.evaluate((n) => ({
+      appearance: getComputedStyle(n).appearance,
+      mark: getComputedStyle(n, '::after').opacity + '/' + getComputedStyle(n, '::after').transform,
+      checked: (n as HTMLInputElement).checked,
+    }));
+  expect((await look(box)).appearance).toBe('none');
+  expect((await look(radio)).appearance).toBe('none');
+  await box.setChecked(!(await box.isChecked()), { force: true });
+  const after = await look(box);
+  const wanted = after.checked ? '1/' : '0/';
+  await expect
+    .poll(async () => (await look(box)).mark.startsWith(wanted), { message: 'mark follows state' })
+    .toBe(true);
+});
+
+test('original/translation toggle swaps in place: keeps focus, animates, instant under reduced motion', async ({
+  page,
+}) => {
+  /* Conversa que já está com a equipe: não muda aguardando (menu) nem as conversas com Jovara das outras telas. */
+  const id = (await conversations(page)).find((c) => c.status === 'mine')?.id;
+  expect(id).toBeTruthy();
+  const sent = await page.request.post(`/api/conversations/${id}/messages`, {
+    data: { text: 'Hasta pronto.', lang: 'es', authored: { lang: 'en', text: 'See you soon.' } },
+  });
+  expect(sent.ok()).toBeTruthy();
+  await page.goto(`/conversa.html?id=${id}`);
+  const toggle = page.locator('[data-acao="original"]').first();
+  await expect(toggle).toHaveText(/^See original/);
+  await toggle.focus();
+  await toggle.click();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toHaveText(/Hide original/);
+  const original = toggle.locator(
+    'xpath=ancestor::div[contains(@class,"balao")]//p[@class="orig troca-entra"]',
+  );
+  await expect(original).toHaveCount(1);
+  const motion = await original.evaluate((n) => {
+    const s = getComputedStyle(n);
+    return `${s.animationName}/${s.animationDuration}`;
+  });
+  expect(motion).toBe('troca-entra/0.18s');
+  await toggle.click();
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.orig')).toHaveCount(0);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await toggle.click();
+  const instant = page.locator('.orig').first();
+  await expect(instant).toHaveCount(1);
+  expect(await instant.evaluate((n) => getComputedStyle(n).animationName)).toBe('none');
+  await toggle.click();
+  await expect(page.locator('.orig')).toHaveCount(0);
+});

@@ -9,7 +9,7 @@
 .lacuna{padding:14px 0;border-top:1px solid var(--traco);display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .escolha{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1px solid var(--traco);border-radius:var(--raio);cursor:pointer;min-height:var(--toque)}
 .escolha:has(input:checked){border-color:var(--tinta-2);background:var(--papel-2)}
-.escolha input{width:20px;height:20px;margin-top:2px;accent-color:var(--info-txt)}
+.escolha input{width:20px;height:20px;margin-top:2px}
 .checks{display:flex;flex-wrap:wrap;gap:10px}
 .menu-linha{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--traco)}
 .menu-num{width:44px;height:44px;border-radius:6px;border:1px solid var(--traco);background:var(--papel-2);display:grid;place-items:center;font-weight:600;font-size:16px}

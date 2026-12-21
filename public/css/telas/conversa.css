@@ -10,6 +10,12 @@
 .balao .autor{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--tinta-2);margin-bottom:3px}
 .balao .orig{margin-top:8px;padding-top:8px;border-top:1px dashed var(--tinta-3);color:var(--tinta-2);font-size:13px}
 .balao .ver{min-height:44px;margin:0 0 -6px;font-size:13px}
+/* Troca original/tradução: fade + deslocamento curto, só transform/opacity. Reduced-motion zera a animação em base.css. */
+.balao .troca-entra{animation:troca-entra 180ms var(--ease-out) both}
+.balao .troca-sai{animation:troca-sai 180ms var(--ease-out) both}
+.balao .ver-rotulo{display:inline-block}
+@keyframes troca-entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes troca-sai{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-6px)}}
 .sys{align-self:center;font-size:13px;color:var(--tinta-2);text-align:center}
 .oferta{align-self:flex-end;width:min(520px,100%);padding:12px;background:var(--papel);border:1px solid var(--traco);border-radius:var(--raio-balao);flex:none}
 .oferta .linha-f{margin-top:12px}

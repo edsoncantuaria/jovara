@@ -109,3 +109,28 @@ dialog h2{margin-bottom:10px}
 .menu-caixa .bandeira{width:20px;height:15px;flex:none;object-fit:cover;border:1px solid var(--traco-forte);border-radius:2px}
 .seletor-botao{white-space:nowrap}
 .seletor-botao:focus-visible{border-color:var(--acao);box-shadow:0 0 0 3px rgba(142,31,79,.16);outline:none}
+
+/* Checkbox e radio proprios: appearance:none, marca desenhada em CSS (mascara do mesmo check do selo), foco, hover, desabilitado e erro. */
+input[type="checkbox"],input[type="radio"]{-webkit-appearance:none;appearance:none;position:relative;flex:none;display:inline-block;width:20px;height:20px;margin:0;border:1.5px solid var(--traco-forte);background:var(--papel);cursor:pointer;transition:background-color var(--dur-fast),border-color var(--dur-fast),box-shadow var(--dur-fast)}
+input[type="checkbox"]{border-radius:5px}
+input[type="radio"],input[type="radio"]:focus-visible{border-radius:50%}
+input[type="checkbox"]:hover:not(:disabled),input[type="radio"]:hover:not(:disabled){border-color:var(--acao)}
+input[type="checkbox"]:checked,input[type="radio"]:checked{border-color:var(--acao)}
+input[type="checkbox"]:checked{background:var(--acao)}
+input[type="checkbox"]::after{content:"";position:absolute;inset:2px;background:var(--sobre-acao);-webkit-mask:var(--i-ok) center/contain no-repeat;mask:var(--i-ok) center/contain no-repeat;transform:scale(.4);opacity:0;transition:transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast)}
+input[type="checkbox"]:checked::after{transform:none;opacity:1}
+input[type="radio"]::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acao);transform:scale(0);transition:transform var(--dur-fast) var(--ease-out)}
+input[type="radio"]:checked::after{transform:none}
+input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible{outline:none;border-color:var(--acao);box-shadow:0 0 0 3px rgba(142,31,79,.16)}
+input[type="checkbox"]:disabled,input[type="radio"]:disabled{opacity:.5;cursor:not-allowed;background:var(--papel-2)}
+input[type="checkbox"][aria-invalid="true"],input[type="radio"][aria-invalid="true"]{box-shadow:0 0 0 3px var(--erro-bg)}
+@media (forced-colors:active){input[type="checkbox"]:checked::after{background:CanvasText}input[type="radio"]:checked::after{background:CanvasText}}
+
+/* Rolagem, busca e numero sem a cara do navegador. */
+*{scrollbar-width:thin;scrollbar-color:var(--traco-forte) transparent}
+input[type="search"]{-webkit-appearance:none;appearance:none}
+input[type="search"]::-webkit-search-cancel-button,input[type="search"]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-inner-spin-button,input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.campo input:disabled,.campo textarea:disabled,.seletor-botao:disabled{opacity:.55;cursor:not-allowed;background:var(--papel-2)}
+.seletor-botao:hover:not(:disabled){border-color:var(--acao)}

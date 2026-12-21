@@ -66,6 +66,36 @@
     return `${U.esc(boot.assistant.name)}${m.source ? ` · ${FONTES[m.source]}` : ''}`;
   };
 
+  const rotuloOriginal = (m, aberto) => (aberto ? L('Hide original', 'Ocultar original', 'Ocultar original') : `${L('See original', 'Ver original', 'Ver original')} (${m.lang.toUpperCase()})`);
+  const animar = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reanimar = (el, classe) => { el.classList.remove('troca-entra', 'troca-sai'); void el.offsetWidth; el.classList.add(classe); };
+
+  /* Alterna original/tradução no próprio balão: o texto novo entra com fade e deslocamento curto (CSS,
+     transform/opacity), sem redesenhar a conversa, então o foco e a posição de leitura ficam onde estão.
+     Com prefers-reduced-motion a troca é instantânea. */
+  A.alternarOriginal = (botao, m) => {
+    const aberto = !A.originaisAbertos.has(m.id);
+    if (aberto) A.originaisAbertos.add(m.id); else A.originaisAbertos.delete(m.id);
+    botao.setAttribute('aria-expanded', String(aberto));
+    const rotulo = botao.querySelector('.ver-rotulo');
+    rotulo.textContent = rotuloOriginal(m, aberto);
+    const orig = botao.closest('.balao').querySelector('.orig');
+    if (!aberto) {
+      if (!orig) return;
+      if (!animar()) { orig.remove(); return; }
+      reanimar(orig, 'troca-sai');
+      orig.addEventListener('animationend', () => orig.remove(), { once: true });
+    } else if (!orig) {
+      const p = document.createElement('p');
+      p.className = 'orig';
+      p.lang = m.lang;
+      p.textContent = m.original;
+      botao.before(p);
+      if (animar()) reanimar(p, 'troca-entra');
+    }
+    if (animar()) reanimar(rotulo, 'troca-entra');
+  };
+
   function balao(m, c, boot) {
     if (m.author === 'system') return `<p class="sys">${U.esc(textoEvento(m.text))} · ${m.time}</p>`;
     const chave = m.id;
@@ -75,7 +105,7 @@
       <div class="autor">${autor(m, c, boot)} · ${m.time}</div>
       <p>${U.esc(m.text)}</p>
       ${m.original && aberto ? `<p class="orig" lang="${m.lang}">${U.esc(m.original)}</p>` : ''}
-      ${m.original ? `<button type="button" class="lnk ver" data-acao="original" data-id="${chave}" aria-expanded="${aberto}">${aberto ? L('Hide original', 'Ocultar original', 'Ocultar original') : `${L('See original', 'Ver original', 'Ver original')} (${m.lang.toUpperCase()})`}</button>` : ''}
+      ${m.original ? `<button type="button" class="lnk ver" data-acao="original" data-id="${chave}" aria-expanded="${aberto}"><span class="ver-rotulo">${rotuloOriginal(m, aberto)}</span></button>` : ''}
       ${entrega}
     </div>`;
   }

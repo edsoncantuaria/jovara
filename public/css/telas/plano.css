@@ -2,7 +2,7 @@
 .plano{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:18px 14px;border-bottom:1px solid var(--traco);cursor:pointer;min-height:var(--toque)}
 .plano:has(input:checked){background:var(--papel-2)}
 .plano .nome{display:flex;gap:12px;align-items:flex-start}
-.plano input{width:22px;height:22px;margin-top:3px;accent-color:var(--info-txt)}
+.plano input{width:22px;height:22px;margin-top:3px}
 .plano .preco{font-size:18px;font-weight:600;letter-spacing:-.03em;text-align:right}
 .plano .preco small{display:block;font-size:13px;font-weight:500;color:var(--tinta-2);letter-spacing:0}
 .checkout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
