@@ -1,11 +1,14 @@
 import { z } from 'zod';
 import { createPreference, isConfigured, type MpPayment } from '../billing/mercadopago';
 import {
+  cancelUnpaidParts,
+  findInvoice,
   findPart,
   findPartForWebhook,
   insertInvoice,
   listInvoices,
   markPartPaid,
+  paidInvoiceSummary,
   paymentKnown,
   reopenPart,
   setPartCheckout,
@@ -33,6 +36,9 @@ export type BillingError =
   | 'checkout_unavailable'
   | 'part_not_found'
   | 'already_paid'
+  | 'part_cancelled'
+  | 'invoice_not_found'
+  | 'nothing_to_cancel'
   | 'rate_limited';
 
 const PAY_RULE = { limit: 20, windowMs: 10 * MINUTE };
@@ -79,10 +85,11 @@ export async function startCheckout(
   const part = findPart(deps.db, business.id, partId);
   if (!part) return { error: 'part_not_found' };
   if (part.status === 'paid') return { error: 'already_paid' };
+  if (part.status === 'cancelled') return { error: 'part_cancelled' };
   if (!isConfigured(deps.config)) return { error: 'not_configured' };
   const preference = await createPreference(deps.config, {
     partId,
-    title: `Trivon · ${part.planId} · ${part.seq}`,
+    title: `Jovara · ${part.planId} · ${part.seq}`,
     amountCents: part.amountCents,
     installments: part.installments,
   });
@@ -106,6 +113,10 @@ export function applyPayment(deps: Deps, payment: MpPayment): PaymentOutcome {
       console.error(`mercadopago: payment ${payment.id} charged an already paid part; refund it`);
     return 'duplicate';
   }
+  if (part.status === 'cancelled') {
+    console.error(`mercadopago: payment ${payment.id} charged a cancelled part; refund it`);
+    return 'ignored';
+  }
   inTransaction(deps.db, () => {
     markPartPaid(deps.db, part.partId, payment.id, deps.clock.now());
     const settled = unpaidPartsOf(deps.db, part.invoiceId) === 0;
@@ -128,4 +139,28 @@ function revertPayment(
     updateBusiness(deps.db, part.businessId, { plan_status: 'balance_due' });
   });
   return 'reverted';
+}
+
+/**
+ * Cancela as parcelas ainda não pagas da fatura. O que já foi pago e o recibo ficam; o plano
+ * volta a `none` se nada foi pago no negócio, vira `active` se alguma fatura foi quitada por
+ * inteiro e fica em `balance_due` nos demais casos.
+ */
+export function cancelInvoice(
+  deps: Deps,
+  business: Business,
+  invoiceId: string,
+): { invoice: Invoice } | { error: BillingError } {
+  const invoice = findInvoice(deps.db, business.id, invoiceId);
+  if (!invoice) return { error: 'invoice_not_found' };
+  if (!invoice.parts.some((p) => p.status === 'open' || p.status === 'pending'))
+    return { error: 'nothing_to_cancel' };
+  inTransaction(deps.db, () => {
+    cancelUnpaidParts(deps.db, invoiceId);
+    const { paid, settled } = paidInvoiceSummary(deps.db, business.id);
+    if (paid === 0) updateBusiness(deps.db, business.id, { plan_id: null, plan_status: 'none' });
+    else
+      updateBusiness(deps.db, business.id, { plan_status: settled > 0 ? 'active' : 'balance_due' });
+  });
+  return { invoice: findInvoice(deps.db, business.id, invoiceId) as Invoice };
 }

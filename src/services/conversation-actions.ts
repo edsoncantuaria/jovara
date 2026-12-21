@@ -20,7 +20,8 @@ export type ActionError =
 export type SystemEvent =
   | { event: 'took_over' | 'returned' | 'reopened' | 'resolved' }
   | { event: 'booking_moved'; date: string; time: string }
-  | { event: 'booking_cancelled'; date: string; refundDue: boolean };
+  | { event: 'booking_cancelled'; date: string; refundDue: boolean }
+  | { event: 'booking_completed' | 'booking_no_show'; date: string };
 
 export const sendInput = z.object({
   text: z.string().trim().min(1).max(1000),

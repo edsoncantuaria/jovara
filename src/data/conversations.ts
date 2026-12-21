@@ -43,6 +43,16 @@ export const listConversationRows = (db: Db, businessId: string): ConversationLi
     businessId,
   );
 
+/** Todas as conversas reais do negócio, sem o limite da lista da tela (exportação). */
+export const listConversationsForExport = (db: Db, businessId: string): ConversationListRow[] =>
+  all<ConversationListRow>(
+    db,
+    `SELECT ${COLUMNS}, u.name AS customerName, u.phone AS customerPhone, u.lang AS customerLang
+     FROM conversations c JOIN customers u ON u.id = c.customer_id
+     WHERE c.business_id = ? AND c.is_test = 0 ORDER BY c.created_at, c.id`,
+    businessId,
+  );
+
 /** A conversa ainda aberta do cliente, se houver; senão cria uma nova. */
 export function conversationFor(
   db: Db,

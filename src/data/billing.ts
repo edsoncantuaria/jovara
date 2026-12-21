@@ -6,7 +6,7 @@ export interface InvoicePart {
   id: string;
   seq: number;
   amountCents: number;
-  status: 'open' | 'pending' | 'paid';
+  status: 'open' | 'pending' | 'paid' | 'cancelled';
   paidAt: number | null;
 }
 
@@ -123,7 +123,7 @@ export const findPartForWebhook = (
 export const setPartCheckout = (db: Db, partId: string, checkoutUrl: string): void =>
   run(
     db,
-    "UPDATE invoice_parts SET status = 'pending', checkout_url = ? WHERE id = ? AND status != 'paid'",
+    "UPDATE invoice_parts SET status = 'pending', checkout_url = ? WHERE id = ? AND status NOT IN ('paid', 'cancelled')",
     checkoutUrl,
     partId,
   );
@@ -154,7 +154,7 @@ export const paymentKnown = (db: Db, providerPaymentId: string): boolean =>
 export const unpaidPartsOf = (db: Db, invoiceId: string): number =>
   one<{ n: number }>(
     db,
-    "SELECT COUNT(*) AS n FROM invoice_parts WHERE invoice_id = ? AND status != 'paid'",
+    "SELECT COUNT(*) AS n FROM invoice_parts WHERE invoice_id = ? AND status NOT IN ('paid', 'cancelled')",
     invoiceId,
   )?.n ?? 0;
 
@@ -165,3 +165,39 @@ export const reopenPart = (db: Db, partId: string): void =>
     "UPDATE invoice_parts SET status = 'open', provider_payment_id = NULL, paid_at = NULL, checkout_url = NULL WHERE id = ?",
     partId,
   );
+
+export const findInvoice = (db: Db, businessId: string, invoiceId: string): Invoice | undefined =>
+  listInvoices(db, businessId).find((i) => i.id === invoiceId);
+
+/** Cancela o que ainda não foi pago; a parcela paga e o recibo ficam como estão. */
+export const cancelUnpaidParts = (db: Db, invoiceId: string): number => {
+  const open = one<{ n: number }>(
+    db,
+    "SELECT COUNT(*) AS n FROM invoice_parts WHERE invoice_id = ? AND status IN ('open', 'pending')",
+    invoiceId,
+  )?.n;
+  run(
+    db,
+    "UPDATE invoice_parts SET status = 'cancelled', checkout_url = NULL WHERE invoice_id = ? AND status IN ('open', 'pending')",
+    invoiceId,
+  );
+  return open ?? 0;
+};
+
+/** Faturas do negócio com ao menos uma parcela paga, e quantas delas estão quitadas por inteiro. */
+export const paidInvoiceSummary = (
+  db: Db,
+  businessId: string,
+): { paid: number; settled: number } => {
+  const rows = all<{ paid: number; total: number }>(
+    db,
+    `SELECT SUM(p.status = 'paid') AS paid, COUNT(*) AS total
+     FROM invoices i JOIN invoice_parts p ON p.invoice_id = i.id
+     WHERE i.business_id = ? GROUP BY i.id`,
+    businessId,
+  );
+  return {
+    paid: rows.filter((r) => r.paid > 0).length,
+    settled: rows.filter((r) => r.paid > 0 && r.paid === r.total).length,
+  };
+};

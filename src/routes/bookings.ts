@@ -1,16 +1,17 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { getBooking, listBookings, type Booking } from '../data/bookings';
+import { getBooking, listBookings, type Booking, type BookingOutcome } from '../data/bookings';
 import { getService, listServices } from '../data/catalog';
 import { latestConversationOf } from '../data/conversations';
 import { upsertCustomer } from '../data/customers';
 import { isLang } from '../domain/languages';
 import type { Deps } from '../deps';
 import { addDays, isValidDate, isValidTime } from '../lib/time';
-import { recordSystemEvent } from '../services/conversation-actions';
+import { recordSystemEvent, type SystemEvent } from '../services/conversation-actions';
 import {
   cancelBookingFor,
   cancelInput,
+  closeBooking,
   createBooking,
   dayIsClosed,
   freeTimes,
@@ -23,6 +24,8 @@ import { fail, readBody, type AppEnv, type Ctx } from './http';
 
 const MAX_RANGE_DAYS = 366;
 const STATUS: Record<BookingError, 404 | 409 | 422> = {
+  already_closed: 409,
+  too_early: 409,
   service_not_found: 404,
   customer_not_found: 404,
   booking_not_found: 404,
@@ -60,7 +63,7 @@ export function bookingRoutes(deps: Deps): Hono<AppEnv> {
 
   const respond = (c: Ctx, result: Booking | { error: BookingError }) =>
     'error' in result ? fail(c, STATUS[result.error], result.error) : c.json({ booking: result });
-  const logEvent = (c: Ctx, booking: Booking, event: Parameters<typeof recordSystemEvent>[3]) => {
+  const logEvent = (c: Ctx, booking: Booking, event: SystemEvent) => {
     const conversation =
       booking.conversationId ??
       latestConversationOf(deps.db, c.get('business').id, booking.customerId);
@@ -152,6 +155,15 @@ export function bookingRoutes(deps: Deps): Hono<AppEnv> {
       });
     return respond(c, result);
   });
+
+  const closeRoute = (path: string, outcome: BookingOutcome, event: SystemEvent['event']) =>
+    app.post(`/bookings/:id/${path}`, (c) => {
+      const result = closeBooking(deps, c.get('business'), c.req.param('id'), outcome);
+      if (!('error' in result)) logEvent(c, result, { event, date: result.date } as SystemEvent);
+      return respond(c, result);
+    });
+  closeRoute('complete', 'completed', 'booking_completed');
+  closeRoute('no-show', 'no_show', 'booking_no_show');
 
   app.post('/bookings/:id/refunded', (c) =>
     respond(c, markBookingRefunded(deps, c.get('business'), c.req.param('id'))),

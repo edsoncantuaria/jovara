@@ -207,3 +207,78 @@ describe('payment webhook', () => {
     expect(await receipts(stranger)).toHaveLength(0);
   });
 });
+
+describe('cancelling an open invoice', () => {
+  async function installments(parts: number) {
+    const mp = stubMercadoPago();
+    const h = harness(env);
+    const owner = await registerClient(h);
+    await owner.post('/api/billing/purchase', {
+      planId: 'studio',
+      mode: 'installments',
+      installments: parts,
+    });
+    const receipt = (await receipts(owner))[0] as Receipt;
+    return { mp, h, owner, receipt };
+  }
+  const planOf = async (owner: Client) =>
+    (await owner.get<{ business: { planStatus: string; plan: string | null } }>('/api/bootstrap'))
+      .body.business;
+
+  it('cancels everything when nothing was paid and the plan stays at none', async () => {
+    const { owner, receipt } = await installments(3);
+    const result = await owner.post(`/api/billing/invoices/${receipt.id}/cancel`);
+    expect(result.status).toBe(200);
+    expect((await receipts(owner))[0]?.parts.map((p) => p.status)).toEqual([
+      'cancelled',
+      'cancelled',
+      'cancelled',
+    ]);
+    expect(await planOf(owner)).toMatchObject({ planStatus: 'none', plan: null });
+    expect((await owner.post(`/api/billing/invoices/${receipt.id}/cancel`)).status).toBe(409);
+  });
+
+  it('keeps the paid part and its receipt, refuses checkout on the cancelled ones', async () => {
+    const { mp, h, owner, receipt } = await installments(3);
+    const [first, second] = receipt.parts;
+    mp.payments.set('700', {
+      status: 'approved',
+      external_reference: first?.id ?? '',
+      transaction_amount: 296.67,
+    });
+    await webhook(h, '700');
+    await owner.post(`/api/billing/invoices/${receipt.id}/cancel`);
+    expect((await receipts(owner))[0]?.parts.map((p) => p.status)).toEqual([
+      'paid',
+      'cancelled',
+      'cancelled',
+    ]);
+    expect(await planOf(owner)).toMatchObject({ planStatus: 'balance_due', plan: 'studio' });
+    expect((await owner.post(`/api/billing/parts/${second?.id}/pay`)).body).toMatchObject({
+      error: 'part_cancelled',
+    });
+  });
+
+  it('does not reopen a cancelled part when a late payment arrives', async () => {
+    const { mp, h, owner, receipt } = await installments(2);
+    const second = receipt.parts[1];
+    await owner.post(`/api/billing/invoices/${receipt.id}/cancel`);
+    mp.payments.set('701', {
+      status: 'approved',
+      external_reference: second?.id ?? '',
+      transaction_amount: 445,
+    });
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(await (await webhook(h, '701')).json()).toMatchObject({ result: 'ignored' });
+    expect(error).toHaveBeenCalledWith(expect.stringContaining('refund it'));
+    error.mockRestore();
+    expect((await receipts(owner))[0]?.parts[1]?.status).toBe('cancelled');
+    expect(await planOf(owner)).toMatchObject({ planStatus: 'none' });
+  });
+
+  it("never cancels another account's invoice", async () => {
+    const { h, receipt } = await installments(2);
+    const stranger = await registerClient(h, 'stranger@example.com');
+    expect((await stranger.post(`/api/billing/invoices/${receipt.id}/cancel`)).status).toBe(404);
+  });
+});

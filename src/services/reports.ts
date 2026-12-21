@@ -18,6 +18,9 @@ export interface PeriodReport {
   handedOff: number;
   openWithAlba: number;
   bookings: number;
+  /** Reservas do período já atendidas e faltas registradas pela equipe. */
+  completed: number;
+  noShows: number;
   bookingsViaAlba: number;
   valueViaAlbaCents: number;
   bookedAfter: number;
@@ -109,9 +112,10 @@ export function buildReport(
     priceCents: number;
     perClass: number;
     date: string;
+    outcome: string | null;
   }>(
     db,
-    `SELECT b.origin, b.people, s.price_cents AS priceCents, s.per_class AS perClass, b.date FROM bookings b
+    `SELECT b.origin, b.people, s.price_cents AS priceCents, s.per_class AS perClass, b.date, b.outcome FROM bookings b
      JOIN services s ON s.id = b.service_id WHERE b.business_id = ? AND b.status = 'confirmed' AND b.date >= ?`,
     business.id,
     from,
@@ -130,6 +134,8 @@ export function buildReport(
     handedOff: handedOff.length,
     openWithAlba: facts.length - resolvedByAlba.length - handedOff.length,
     bookings: inPeriod.length,
+    completed: inPeriod.filter((b) => b.outcome === 'completed').length,
+    noShows: inPeriod.filter((b) => b.outcome === 'no_show').length,
     bookingsViaAlba: viaAlba.length,
     valueViaAlbaCents: viaAlba.reduce(
       (sum, b) => sum + b.priceCents * (b.perClass ? 1 : b.people),

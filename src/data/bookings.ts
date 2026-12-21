@@ -2,6 +2,8 @@ import { all, one, run, type Db, type Param } from '../db/connection';
 import type { BookedSlot } from '../domain/schedule';
 import { newId } from '../lib/crypto';
 
+export type BookingOutcome = 'completed' | 'no_show';
+
 export interface Booking {
   id: string;
   customerId: string;
@@ -13,11 +15,13 @@ export interface Booking {
   origin: 'alba' | 'counter';
   status: 'confirmed' | 'cancelled';
   refund: 'none' | 'due' | 'done';
+  /** Desfecho registrado pela equipe depois do horário; nulo enquanto não houver. */
+  outcome: BookingOutcome | null;
   createdAt: number;
 }
 
 const COLUMNS = `id, customer_id AS customerId, service_id AS serviceId, conversation_id AS conversationId, date, start,
-  people, origin, status, refund, created_at AS createdAt`;
+  people, origin, status, refund, outcome, created_at AS createdAt`;
 
 export const getBooking = (db: Db, businessId: string, id: string): Booking | undefined =>
   one<Booking>(
@@ -71,7 +75,7 @@ export const activeSlotsFor = (
     date,
   );
 
-export type NewBooking = Omit<Booking, 'id' | 'status' | 'refund'>;
+export type NewBooking = Omit<Booking, 'id' | 'status' | 'refund' | 'outcome'>;
 
 export function insertBooking(db: Db, businessId: string, input: NewBooking): string {
   const id = newId();
@@ -103,6 +107,9 @@ export const cancelBooking = (db: Db, id: string, refundDue: boolean): void =>
     refundDue ? 'due' : 'none',
     id,
   );
+
+export const setOutcome = (db: Db, id: string, outcome: BookingOutcome): void =>
+  run(db, 'UPDATE bookings SET outcome = ? WHERE id = ?', outcome, id);
 
 export const markRefunded = (db: Db, id: string): void =>
   run(db, "UPDATE bookings SET refund = 'done' WHERE id = ?", id);

@@ -9,7 +9,8 @@ import { LANGS } from '../domain/languages';
 import type { Deps } from '../deps';
 import { localParts } from '../lib/time';
 import { providerFor } from '../providers';
-import { listConversationRows } from '../data/conversations';
+import { listConversationRows, listOpenGaps } from '../data/conversations';
+import { listBookings } from '../data/bookings';
 import { fail, readBody, type AppEnv } from './http';
 
 const businessInput = z
@@ -46,6 +47,9 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
     const waitingCount = listConversationRows(deps.db, business.id).filter(
       (row) => row.status === 'waiting' || row.unread > 0,
     ).length;
+    const bookingsToday = listBookings(deps.db, business.id, { from: date, to: date }).filter(
+      (b) => b.status === 'confirmed',
+    ).length;
     return c.json({
       user: { name: user.name, email: user.email },
       business: {
@@ -81,6 +85,11 @@ export function accountRoutes(deps: Deps): Hono<AppEnv> {
       today: date,
       now: time,
       attention: waitingCount,
+      counts: {
+        attention: waitingCount,
+        bookingsToday,
+        gaps: listOpenGaps(deps.db, business.id).length,
+      },
       features: {
         translation: deps.ai.available,
         payments: paymentsConfigured(deps.config),

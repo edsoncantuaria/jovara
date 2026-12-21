@@ -34,6 +34,8 @@ const STATUS_BY_ERROR: Record<ActionError, 404 | 409 | 422> = {
   slot_unavailable: 409,
   invalid_people: 422,
   already_cancelled: 409,
+  already_closed: 409,
+  too_early: 409,
 };
 
 const translateInput = z.object({

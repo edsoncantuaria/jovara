@@ -6,7 +6,9 @@ import {
   insertBooking,
   markRefunded,
   moveBooking,
+  setOutcome,
   type Booking,
+  type BookingOutcome,
 } from '../data/bookings';
 import type { Business } from '../data/businesses';
 import { getService, listServices, type Service } from '../data/catalog';
@@ -14,7 +16,7 @@ import { getCustomer } from '../data/customers';
 import { inTransaction } from '../db/connection';
 import { freeStarts, isClosedDay } from '../domain/schedule';
 import type { Deps } from '../deps';
-import { addDays, isValidDate, isValidTime, localParts } from '../lib/time';
+import { addDays, isValidDate, isValidTime, localParts, toMinutes } from '../lib/time';
 
 export type BookingError =
   | 'service_not_found'
@@ -22,7 +24,9 @@ export type BookingError =
   | 'booking_not_found'
   | 'slot_unavailable'
   | 'invalid_people'
-  | 'already_cancelled';
+  | 'already_cancelled'
+  | 'already_closed'
+  | 'too_early';
 
 export const bookingInput = z.object({
   customerId: z.string().min(1),
@@ -116,6 +120,7 @@ export function rescheduleBooking(
   const service = booking && getService(deps.db, business.id, booking.serviceId);
   if (!booking || !service) return { error: 'booking_not_found' };
   if (booking.status === 'cancelled') return { error: 'already_cancelled' };
+  if (booking.outcome) return { error: 'already_closed' };
   return inTransaction(deps.db, () => {
     if (!freeTimes(deps, business, service, date, id).includes(start))
       return { error: 'slot_unavailable' as const };
@@ -133,7 +138,27 @@ export function cancelBookingFor(
   const booking = getBooking(deps.db, business.id, id);
   if (!booking) return { error: 'booking_not_found' };
   if (booking.status === 'cancelled') return { error: 'already_cancelled' };
+  if (booking.outcome) return { error: 'already_closed' };
   cancelBooking(deps.db, id, refundDue);
+  return getBooking(deps.db, business.id, id) as Booking;
+}
+
+/** Registra se o atendimento aconteceu ou o cliente faltou; só vale depois do horário marcado. */
+export function closeBooking(
+  deps: Deps,
+  business: Business,
+  id: string,
+  outcome: BookingOutcome,
+): Booking | { error: BookingError } {
+  const booking = getBooking(deps.db, business.id, id);
+  if (!booking) return { error: 'booking_not_found' };
+  if (booking.status === 'cancelled') return { error: 'already_cancelled' };
+  if (booking.outcome) return { error: 'already_closed' };
+  const { date, time } = localParts(deps.clock.now(), business.timezone);
+  const started =
+    booking.date < date || (booking.date === date && toMinutes(booking.start) <= toMinutes(time));
+  if (!started) return { error: 'too_early' };
+  setOutcome(deps.db, id, outcome);
   return getBooking(deps.db, business.id, id) as Booking;
 }
 

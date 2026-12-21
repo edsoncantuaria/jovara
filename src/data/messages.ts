@@ -164,3 +164,14 @@ export function applyReceipt(
     .run({ now, businessId, externalId });
   return result.changes > 0;
 }
+
+/** Todas as mensagens do negócio, para exportação; as conversas de teste ficam de fora. */
+export const listBusinessMessages = (db: Db, businessId: string): Message[] =>
+  all<MessageRow>(
+    db,
+    `SELECT ${COLUMNS} FROM messages
+     WHERE business_id = ? AND conversation_id IN (SELECT id FROM conversations WHERE business_id = ? AND is_test = 0)
+     ORDER BY conversation_id, created_at, id`,
+    businessId,
+    businessId,
+  ).map(toMessage);

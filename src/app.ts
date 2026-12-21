@@ -11,6 +11,7 @@ import { bookingRoutes } from './routes/bookings';
 import { catalogRoutes } from './routes/catalog';
 import { conversationRoutes } from './routes/conversations';
 import { requireSession, sameOriginOnly, SESSION_COOKIE } from './routes/http';
+import { exportRoutes } from './routes/export';
 import { demoRoutes, reportRoutes } from './routes/insights';
 import { webhookRoutes } from './routes/webhooks';
 import { sessionUser } from './services/auth';
@@ -66,6 +67,7 @@ export function createApp(deps: Deps, publicDir = './public'): Hono {
   app.route('/api', catalogRoutes(deps));
   app.route('/api', bookingRoutes(deps));
   app.route('/api', reportRoutes(deps));
+  app.route('/api', exportRoutes(deps));
   app.route('/api/conversations', conversationRoutes(deps));
   app.route('/api/billing', billingRoutes(deps));
   app.notFound((c) =>
