@@ -1,9 +1,9 @@
 .semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:20px}
-.semana button{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--linha);border-radius:var(--raio);background:var(--sup);cursor:pointer;color:var(--txt2);font-size:13px;min-width:0}
-.semana button b{color:var(--txt);font-size:15px;font-weight:600}
-.semana button[aria-pressed="true"]{background:var(--sup2);border-color:var(--damasco);color:var(--txt);box-shadow:inset 0 -2px 0 var(--damasco)}
-.semana button[data-hoje]{border-color:var(--txt2);box-shadow:inset 0 -2px 0 var(--damasco)}
-.semana button[data-hoje] b::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--damasco);vertical-align:middle}
+.semana button{min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--traco);border-radius:var(--raio);background:var(--papel);cursor:pointer;color:var(--tinta-2);font-size:13px;min-width:0}
+.semana button b{color:var(--tinta);font-size:15px;font-weight:600}
+.semana button[aria-pressed="true"]{background:var(--papel-2);border-color:var(--acao);color:var(--tinta);box-shadow:inset 0 -2px 0 var(--acao)}
+.semana button[data-hoje]{border-color:var(--tinta-2);box-shadow:inset 0 -2px 0 var(--acao)}
+.semana button[data-hoje] b::after{content:"";display:inline-block;width:6px;height:6px;margin-left:6px;border-radius:50%;background:var(--acao);vertical-align:middle}
 .agenda-barra{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-bottom:12px}
 .agenda-barra .busca{flex:0 1 280px}
 .agenda-unificada{display:flex;flex-direction:column;gap:18px}
@@ -11,17 +11,17 @@
 .dia-cab p{margin-top:2px}
 .agenda-regua .hz{--faixa:56px}
 .agenda-regua .hz-slot,.agenda-regua .hz-trilha{height:30px}
-.agenda-lista{border-top:1px solid var(--linha);padding-top:4px}
+.agenda-lista{border-top:1px solid var(--traco);padding-top:4px}
 .ags{list-style:none}
-.ags li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--linha)}
+.ags li{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--traco)}
 .ags li:first-child{border-top:0}
-.ags li.ag-novo{background:var(--noite);margin-inline:-12px;padding-inline:12px;border-radius:var(--raio)}
+.ags li.ag-novo{background:var(--campo);margin-inline:-12px;padding-inline:12px;border-radius:var(--raio)}
 .ags .hora{font-weight:600;font-size:15px;letter-spacing:-.02em}
-.ags .hora small{display:block;font-weight:500;font-size:12px;color:var(--txt2);letter-spacing:0}
+.ags .hora small{display:block;font-weight:500;font-size:12px;color:var(--tinta-2);letter-spacing:0}
 .ags .linha-f{margin-top:6px;flex-wrap:wrap;gap:8px}
 .vazio-dia{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:16px 0 4px}
 .livres{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.livre-serv+.livre-serv{padding-top:10px;border-top:1px solid var(--linha)}
+.livre-serv+.livre-serv{padding-top:10px;border-top:1px solid var(--traco)}
 .nome-longo{display:block;overflow-wrap:anywhere}
 .btn.pequeno{min-height:36px;padding:4px 12px;font-size:13px}
 @media (max-width:600px){

@@ -1,5 +1,5 @@
 .cheia{display:grid;grid-template-columns:minmax(0,1fr);max-width:1040px;margin:0 auto;height:calc(100dvh - 52px)}
-.cheia>section{display:flex;flex-direction:column;min-height:0;border-inline:1px solid var(--linha)}
+.cheia>section{display:flex;flex-direction:column;min-height:0;border-inline:1px solid var(--traco)}
 .cheia .rolagem{flex:1;overflow-y:auto;min-height:0;-webkit-mask-image:linear-gradient(transparent,#000 20px);mask-image:linear-gradient(transparent,#000 20px)}
 @media (max-width:1179px){
   .cheia>section{border:0}

@@ -1,58 +1,68 @@
-.topo{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;height:56px;padding:0 18px;background:var(--noite);border-bottom:1px solid var(--linha);box-shadow:0 1px 0 rgba(255,179,124,.08)}
-.marca{display:inline-flex;align-items:center;gap:9px;min-height:var(--toque);font-weight:700;font-size:16px;letter-spacing:-.02em;color:var(--txt);text-decoration:none}
-.marca svg{width:26px;height:26px;flex:none}
-.nav{display:flex;gap:4px;margin-left:10px}
-.nav a{position:relative;display:flex;align-items:center;min-height:var(--toque);padding:0 11px;color:var(--txt2);text-decoration:none;font-weight:600;font-size:13.5px;white-space:nowrap;border-radius:8px;transition:color var(--dur-fast),background-color var(--dur-fast)}
-.nav a:hover{color:var(--txt);background:rgba(38,42,82,.55)}
-.nav a[aria-current="page"]{color:var(--damasco)}
-.nav a[aria-current="page"]::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:var(--damasco)}
-.topo-fim{margin-left:auto;display:flex;align-items:center;gap:8px}
+/* Casca Jovara: cabeçalho branco, relógios de fuso e faixa de itinerário com paradas numeradas. */
+.topo{position:sticky;top:0;z-index:31;display:flex;align-items:center;gap:18px;height:var(--cab);padding:0 20px;background:var(--papel);border-bottom:1px solid var(--traco)}
+.marca{display:inline-flex;align-items:center;gap:9px;min-height:var(--toque);font-family:var(--fonte-titulo);font-weight:600;font-size:19px;letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.marca svg{width:28px;height:28px;flex:none}
+.relogios{display:flex;gap:18px;margin:0 0 0 auto;padding:0;list-style:none}
+.relogios li{display:flex;flex-direction:column;line-height:1.15}
+.relogios span{font-family:var(--fonte-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-3)}
+.relogios time{font-family:var(--fonte-mono);font-size:13px;font-weight:500;color:var(--tinta);font-variant-numeric:tabular-nums}
+.topo-fim{display:flex;align-items:center;gap:8px}
+.nav{position:sticky;top:var(--cab);z-index:30;display:flex;gap:0;height:var(--paradas);padding:0 20px;background:var(--papel);border-bottom:1px solid var(--traco)}
+.nav a{position:relative;display:flex;align-items:center;gap:8px;padding:0 18px 0 0;margin-right:18px;color:var(--tinta-2);text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+.nav a i{font-style:normal;font-family:var(--fonte-mono);font-size:11px;font-weight:500;color:var(--tinta-3)}
+.nav a:hover{color:var(--tinta)}
+.nav a[aria-current="page"]{color:var(--acao)}
+.nav a[aria-current="page"] i{color:var(--acao)}
+.nav a[aria-current="page"]::after{content:"";position:absolute;left:0;right:18px;bottom:0;height:3px;background:var(--acao)}
+.conta-n{font-family:var(--fonte-mono);font-size:11px;font-weight:500;min-width:20px;padding:1px 6px;border:1px solid var(--traco-forte);border-radius:10px;text-align:center;color:var(--tinta-2);background:var(--papel)}
+.nav a[aria-current="page"] .conta-n{border-color:var(--acao);color:var(--acao)}
 .linguas{position:relative}
-.linguas-botao{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:5px 10px;border:1px solid var(--linha);border-radius:10px;background:var(--sup);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer}
-.linguas .bandeira,.menu-caixa .bandeira{width:20px;height:15px;flex:none;object-fit:cover;border:1px solid rgba(242,238,231,.2);border-radius:3px}
+.linguas-botao{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 10px;border:1px solid var(--traco);border-radius:var(--raio);background:var(--papel);color:var(--tinta);font-weight:600;font-size:13px;cursor:pointer}
+.linguas-botao:hover{border-color:var(--traco-forte)}
+.linguas .bandeira,.menu-caixa .bandeira{width:20px;height:15px;flex:none;object-fit:cover;border:1px solid var(--traco-forte);border-radius:2px}
 /* Chevron de estado das linguas: morph equivalente a mao (ver componentes.css). */
 .linguas-seta{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform 320ms cubic-bezier(.34,1.56,.64,1)}
 .linguas-botao[aria-expanded="true"] .linguas-seta{transform:translateY(2px) rotate(225deg)}
-.linguas-menu{position:absolute;z-index:60;top:calc(100% + 4px);right:0;min-width:168px;display:grid;padding:4px;background:var(--sup);border:1px solid var(--linha);border-radius:12px;box-shadow:0 14px 36px rgba(5,7,18,.58)}
+.linguas-menu{position:absolute;z-index:60;top:calc(100% + 4px);right:0;min-width:168px;display:grid;padding:4px;background:var(--papel);border:1px solid var(--traco-forte);border-radius:var(--raio-sup);box-shadow:var(--elev)}
 .linguas-menu[hidden]{display:none}
-.linguas-menu button{display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 10px;border:0;border-radius:8px;background:none;color:var(--txt);font-size:13px;text-align:left;cursor:pointer}
-.linguas-menu button:hover{background:var(--sup2)}
-.linguas-menu button[aria-selected="true"]{font-weight:700;color:var(--damasco)}
-.linguas-menu .certo{margin-left:auto;color:var(--damasco)}
-.conta{min-height:40px;min-width:40px;border-radius:10px;border:1px solid var(--linha);background:var(--sup2);color:var(--atendido);font-weight:700;cursor:pointer}
-.conta:hover{border-color:var(--damasco)}
-.demo-tag{font-size:11px;padding:2px 8px;border:1px solid var(--linha);background:var(--sup);color:var(--txt2)}
+.linguas-menu button{display:flex;align-items:center;gap:9px;min-height:40px;padding:6px 10px;border:0;border-radius:var(--raio);background:none;color:var(--tinta);font-size:13px;text-align:left;cursor:pointer}
+.linguas-menu button:hover{background:var(--papel-2)}
+.linguas-menu button[aria-selected="true"]{font-weight:600;color:var(--acao)}
+.linguas-menu .certo{margin-left:auto;color:var(--acao)}
+.conta{min-height:36px;min-width:36px;border-radius:var(--raio);border:1px solid var(--traco);background:var(--acao-suave);color:var(--acao);font-weight:600;cursor:pointer}
+.conta:hover{border-color:var(--acao)}
+.demo-tag{font-size:11px;padding:2px 8px;border:1px solid var(--traco);background:var(--papel);color:var(--tinta-2)}
 .pagina{max-width:1240px;margin:0 auto;padding:22px 24px 48px}
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.cab p{color:var(--txt2);margin-top:4px;font-size:13.5px}
+.cab p{color:var(--tinta-2);margin-top:4px;font-size:13.5px}
 .titulo-i{display:flex;align-items:center;gap:4px}
-.cartao{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:18px}
+.cartao{background:var(--papel);border:1px solid var(--traco);border-radius:var(--raio-sup);padding:18px}
 .pilha{display:flex;flex-direction:column;gap:14px}
 .linha-f{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .entre{justify-content:space-between}
 .barra,.fade-barra{display:none}
+.subnav{display:flex;gap:4px;padding:0 20px;background:var(--papel-2);border-bottom:1px solid var(--traco);overflow-x:auto}
+.subnav a{display:flex;align-items:center;min-height:var(--toque);padding:0 12px;color:var(--tinta-2);text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+.subnav a:hover{color:var(--tinta)}
+.subnav a[aria-current="page"]{color:var(--acao);box-shadow:inset 0 -2px 0 var(--acao)}
 @media (max-width:1179px){
   .nav{display:none}
-  .barra{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:40;left:0;right:0;bottom:0;height:calc(var(--barra) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--noite);border-top:1px solid var(--linha)}
-  .barra :is(a,button){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--txt2);font-size:12px;font-weight:600;text-decoration:none;cursor:pointer;min-width:0}
-  .barra [aria-current="page"]{color:var(--damasco);box-shadow:inset 0 2px 0 var(--damasco)}
-  .fade-barra{display:block;position:fixed;z-index:29;left:0;right:0;bottom:calc(var(--barra) + env(safe-area-inset-bottom));height:24px;pointer-events:none;background:linear-gradient(transparent,var(--noite))}
-  body.com-barra{padding-bottom:calc(var(--barra) + 24px + env(safe-area-inset-bottom))}
+  .relogios{gap:12px}
+  .barra{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:40;left:0;right:0;bottom:0;height:calc(var(--barra) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:var(--papel);border-top:1px solid var(--traco)}
+  .barra :is(a,button){position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--tinta-2);font-size:11.5px;font-weight:600;text-decoration:none;cursor:pointer}
+  .barra [aria-current="page"]{color:var(--acao);box-shadow:inset 0 3px 0 var(--acao)}
+  .barra .conta-n{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;padding:0 4px;font-size:10px}
+  body.com-barra{padding-bottom:calc(var(--barra) + 12px + env(safe-area-inset-bottom))}
   .pagina{padding-bottom:12px}
 }
+@media (max-width:767px){.topo .linguas{display:none}.relogios li:nth-child(n+2){display:none}}
+@media (min-width:768px){.menu-caixa .so-estreito{display:none}}
 @media (max-width:600px){
-  .topo{padding:0 12px;gap:8px}
+  .topo{padding:0 12px;gap:10px}
   .pagina{padding:20px 14px 8px}
   .cartao{padding:14px}
-  .marca span{font-size:15px}
+  .marca span{font-size:17px}
   .demo-tag{display:none}
+  .subnav{padding:0 6px;gap:0}
+  .subnav a{flex:1;justify-content:center;padding:0 6px}
 }
-
-.subnav{display:flex;gap:4px;padding:0 20px;background:var(--noite);border-bottom:1px solid var(--linha);overflow-x:auto}
-.subnav a{display:flex;align-items:center;min-height:var(--toque);padding:0 12px;color:var(--txt2);text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
-.subnav a:hover{color:var(--txt)}
-.subnav a[aria-current="page"]{color:var(--damasco);box-shadow:inset 0 -2px 0 var(--damasco)}
-@media (min-width:768px){.menu-caixa .so-estreito{display:none}}
-@media (max-width:767px){.topo .linguas{display:none}}
-@media (max-width:600px){.subnav{padding:0 6px;gap:0}.subnav a{flex:1;justify-content:center;padding:0 6px}}
-@media (max-width:1179px){.barra a{font-size:11.5px}}

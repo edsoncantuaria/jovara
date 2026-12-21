@@ -1,18 +1,21 @@
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--noite);color-scheme:dark;-webkit-text-size-adjust:100%}
-body{font:400 14px/1.5 "Albert Sans",-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);background:var(--noite);font-variant-numeric:tabular-nums;min-height:100vh}
-h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.18;text-wrap:balance;color:var(--txt)}
-h1{font-size:20px}
-h2{font-size:16px}
-h3{font-size:14px;letter-spacing:-.01em;font-weight:600}
-a{color:var(--damasco);text-underline-offset:3px}
-::selection{background:var(--damasco);color:var(--no-damasco)}
-:focus-visible{outline:2px solid var(--damasco);outline-offset:2px;border-radius:6px}
+html{background:var(--campo);color-scheme:light;-webkit-text-size-adjust:100%}
+body{font:400 14px/1.5 var(--fonte-ui);color:var(--tinta);background:var(--campo);font-variant-numeric:tabular-nums;min-height:100vh}
+h1,h2,h3{font-family:var(--fonte-titulo);font-weight:600;letter-spacing:-.01em;line-height:1.2;text-wrap:balance;color:var(--tinta)}
+h1{font-size:26px;font-weight:500}
+h2{font-size:18px}
+h3{font-family:var(--fonte-ui);font-size:14px;letter-spacing:0;font-weight:600}
+em.it{font-style:italic;font-weight:500;color:var(--acao)}
+a{color:var(--ardosia);text-underline-offset:3px}
+::selection{background:var(--acao);color:var(--sobre-acao)}
+:focus-visible{outline:2px solid var(--acao);outline-offset:2px;border-radius:6px}
 button,input,select,textarea{font:inherit;color:inherit}
-svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mudo{color:var(--txt2)}
-.peq{font-size:12.5px;color:var(--txt2)}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.mudo{color:var(--tinta-2)}
+.peq{font-size:12.5px;color:var(--tinta-2)}
 .forte{font-weight:600}
+/* Rótulo de itinerário: DM Mono em caixa alta, para horários, códigos e paradas. */
+.rot{font:500 11.5px/1.2 var(--fonte-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-2)}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .elipse{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 [hidden]{display:none!important}
