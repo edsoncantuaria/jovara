@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an improvement to Trivon
+about: Suggest an improvement to Jovara
 labels: enhancement
 ---
 

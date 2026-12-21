@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in Trivon does not work as documented
+about: Something in Jovara does not work as documented
 labels: bug
 ---
 

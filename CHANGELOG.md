@@ -1,10 +1,22 @@
 # Changelog
 
-All notable changes to Trivon are documented here. The format follows
+All notable changes to Jovara (formerly Trivon, before that Alba) are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed (Jovara)
+
+- The product is now called **Jovara**. New identity: itinerary notebook (white paper on a neutral field, raspberry `#8E1F4F`, Spectral + Figtree + DM Mono), ticket-stub Compass mark, header with three live clocks and a numbered itinerary strip with real counts, and a new animated landing page. Interface icons come from `lucide-static` (ISC).
+- Session cookie renamed to `jovara_session` (signed-in users sign in once more). Internal identifiers kept on purpose are listed in `JOVARA-NOTAS.md`.
+
+### Added (Jovara)
+
+- Bookings can be marked completed or no-show after their time (new migration); reschedule and cancel are blocked afterwards, the conversation logs the event and reports count both.
+- Open plan invoices can be cancelled: paid parts and receipts stay, cancelled parts refuse checkout and late payments are recorded for refund instead of reopening them.
+- Account backup from the interface: full JSON and CSV of bookings and conversations, isolated per account, with spreadsheet formulas neutralised.
+- `seed:demo` refuses to run with `NODE_ENV=production`.
 
 ### Changed
 

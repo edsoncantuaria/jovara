@@ -5,14 +5,14 @@
 Found a security problem? Please report it privately instead of opening a public issue:
 
 - Email: **edsoncantuaria@outlook.com**
-- Subject: `[trivon security] <short summary>`
+- Subject: `[jovara security] <short summary>`
 
 You will get an answer within 5 business days. Please do not disclose the details publicly
 until a fix is released.
 
 ## Scope
 
-Trivon is a self-hosted WhatsApp assistant. The following are in scope:
+Jovara is a self-hosted WhatsApp assistant. The following are in scope:
 
 - The HTTP server (`src/server.ts`, `src/routes/`): authentication, sessions, business
   data isolation, webhooks (WhatsApp WAHA/Meta, Mercado Pago), rate limiting.
@@ -27,7 +27,7 @@ Trivon is a self-hosted WhatsApp assistant. The following are in scope:
 
 ## Threat model in one paragraph
 
-Trivon assumes a single operator per database file. Session cookies are `HttpOnly` and
+Jovara assumes a single operator per database file. Session cookies are `HttpOnly` and
 `SameSite=Lax`, `Secure` when `APP_URL` is `https`. Writes require a JSON `Content-Type`
 and a same-origin `Origin`. Every provider webhook verifies the provider's signature in
 constant time and refuses requests without it: WAHA `X-Webhook-Hmac` (SHA-512), Meta

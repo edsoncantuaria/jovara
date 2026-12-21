@@ -1,48 +1,47 @@
 {
-  "nome": "Trivon",
-  "slug": "trivon",
+  "nome": "Jovara",
+  "slug": "jovara",
   "descricao": "Assistente trilíngue no WhatsApp (PT/EN/ES) para turismo, hotelaria e negócios que atendem estrangeiros, com dúvidas frequentes, marcação simples e passagem para uma pessoa.",
   "paleta": {
-    "noite": "#14162A",
-    "superficie": "#1D2040",
-    "superficie_elevada": "#262A52",
-    "linha": "#353A68",
-    "texto": "#F2EEE7",
-    "texto_secundario": "#B4B8D6",
-    "damasco": "#FFB37C",
-    "tinta_no_damasco": "#14162A",
-    "atendido": "#FFD2A8",
-    "aguardando": "#7C86C8",
-    "falha": "#E86A8A"
+    "campo": "#F6F4F5",
+    "papel": "#FFFFFF",
+    "tinta": "#21161D",
+    "framboesa": "#8E1F4F",
+    "ardosia": "#33566B",
+    "traco": "#E4D9DF"
   },
   "fontes": {
-    "display": "Albert Sans",
-    "ui": "Albert Sans",
-    "arquivos": [
-      "public/fonts/albert-sans-latin.woff2",
-      "public/fonts/albert-sans-latin-ext.woff2"
-    ],
-    "tracking_display": "-0.03em"
+    "display": "Spectral",
+    "ui": "Figtree",
+    "mono": "DM Mono",
+    "arquivos": "public/fonts (fontsource, latin + latin-ext, OFL)"
   },
   "forma": {
-    "assinatura": "arco de horizonte monumental com nascer do sol em damasco",
-    "raio_superficie": 24,
-    "raio_balao": 16,
-    "raio_controle": 10
+    "assinatura": "canhoto de bilhete framboesa com Compass (lucide-static) e perfuração",
+    "raio_superficie": 8,
+    "raio_controle": 6,
+    "raio_balao": 12
   },
   "navegacao": {
-    "landing": "régua de horários (09:00–18:00) integrada ao horizonte com sol acompanhando o scroll",
-    "app": "barra superior índigo noturno sem sidebar, subnavegação contextual e barra inferior em telas estreitas"
+    "landing": "partida assimétrica (texto à esquerda, bilhete de itinerário à direita), paradas numeradas, tarifa e perguntas",
+    "app": "cabeçalho branco com três relógios de fuso (São Paulo, Madrid, New York) e faixa de itinerário com paradas 01–05 e contagens reais; barra inferior com cinco destinos no celular"
+  },
+  "movimento": "bilhete que se desdobra linha a linha, canhoto que desliza e carimbo CONFIRMADO que assenta com rotação; só transform e opacity; prefers-reduced-motion estático",
+  "fingerprint_6d": {
+    "layout": "duas colunas assimétricas com prova em bilhete de itinerário; casca com faixa de paradas em vez de sidebar",
+    "tipografia": "Spectral + Figtree + DM Mono; itálico serifado numa palavra da manchete",
+    "cor_campo": "papel branco sobre campo neutro #F6F4F5, framboesa #8E1F4F só como ação e marca",
+    "forma": "raio máximo 8 px, canhoto de bilhete com entalhes semicirculares, sem sombra decorativa",
+    "navegacao": "faixa de itinerário numerada com contagem ao lado de cada parada",
+    "movimento": "bilhete se desdobra, perfuração desliza, carimbo assenta"
   },
   "anti_padrao": [
-    "hero 2 colunas com screenshot",
+    "hero centralizado com gradiente e glow",
     "grade de cards iguais",
-    "inbox de 3 colunas",
     "sidebar padrão",
-    "rio de balões",
-    "fio vertical com nós",
-    "trilhas com carimbo"
+    "paleta noturna índigo/pêssego da identidade anterior",
+    "sombra e gradiente decorativos"
   ],
-  "campo": "índigo noturno #14162A dominante do topo ao rodapé",
-  "layout": "composição centrada no céu noturno com arco sangrando a largura, cartão da recepção arredondado sobre o horizonte e capítulos temporais 10:00–18:00"
+  "campo": "papel branco sobre campo neutro #F6F4F5",
+  "layout": "partida assimétrica com bilhete de itinerário, paradas numeradas 01–04, tarifa e perguntas"
 }

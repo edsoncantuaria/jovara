@@ -1,10 +1,10 @@
 <a id="readme-top"></a>
 
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="Logo de Trivon: un sol apoyado en la línea del horizonte" width="160">
+  <img src="docs/assets/logo.svg" alt="Logo de Jovara: un talón de billete con una brújula" width="160">
 </p>
 
-<h1 align="center">Trivon</h1>
+<h1 align="center">Jovara</h1>
 
 <p align="center">
   <strong>El asistente de WhatsApp con IA trilingüe (inglés, portugués, español) que responde en el idioma del visitante y deja la reserva en tu día.</strong><br>
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/edsoncantuaria/trivon/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-informational"></a>
+  <a href="https://github.com/edsoncantuaria/jovara/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-informational"></a>
   <img alt="Pruebas: 218 (94 Vitest + 124 Playwright)" src="https://img.shields.io/badge/pruebas-218-informational">
   <img alt="Licencia MIT" src="https://img.shields.io/badge/licencia-MIT-informational">
 </p>
@@ -36,15 +36,15 @@
 > El estudio "Ateliê Horizonte" de las capturas es un ejemplo ficticio, cargado solo a pedido.
 
 <p align="center">
-  <img src="docs/assets/preview.gif" alt="Landing de Trivon: al desplazarte, la franja del horizonte funciona como el reloj del día de ejemplo, moviendo el sol de 9:00 a 18:00" width="760">
+  <img src="docs/assets/preview.gif" alt="Landing de Jovara: el itinerario de ejemplo se despliega línea a línea, el talón se desliza y el sello CONFIRMADO se asienta" width="760">
 </p>
 
 ## Qué es
 
-Trivon es un asistente de WhatsApp para turismo, hotelería y otros negocios que atienden a
+Jovara es un asistente de WhatsApp para turismo, hotelería y otros negocios que atienden a
 extranjeros y pierden reservas por idioma y por
 horario: la cliente escribe en español a medianoche, el dueño responde horas después en
-el idioma equivocado, y el horario ya se fue. Trivon lee el mensaje, responde desde una
+el idioma equivocado, y el horario ya se fue. Jovara lee el mensaje, responde desde una
 lista aprobada en el idioma de la cliente, ofrece los horarios libres de la agenda real,
 reserva el que ella elija y pasa la conversación a una persona siempre que la pregunta
 no esté en la lista aprobada — reembolsos, quejas, cualquier cosa con dinero o
@@ -52,7 +52,7 @@ sentimiento.
 
 El equipo lee cada mensaje traducido, con el original a un toque, responde en su propio
 idioma, revisa la vista previa traducida antes de enviar (o edita la traducción
-directamente) y toma el chat con un botón. Mientras una persona está al mando, Trivon
+directamente) y toma el chat con un botón. Mientras una persona está al mando, Jovara
 guarda silencio y vuelve cuando la conversación se le devuelve.
 
 Es una aplicación Node.js completa: cuentas propias con recuperación de contraseña,
@@ -69,7 +69,7 @@ o en partes, con recibos.
 - No es un puente no oficial de WhatsApp: los proveedores son WAHA (autoalojado) y la
   Meta Cloud API, ambos con webhooks verificados por firma.
 - No es un procesador de pagos: Mercado Pago cobra y confirma. Los reembolsos de
-  reservas de clientes son recordatorios para el equipo; el dinero se devuelve por fuera de Trivon.
+  reservas de clientes son recordatorios para el equipo; el dinero se devuelve por fuera de Jovara.
 
 ## Inicio rápido
 
@@ -110,19 +110,21 @@ La página pública solo ofrece la caja "pregunta tú" cuando existe esa cuenta 
 ## Qué hace
 
 - **Bandeja**: tres columnas (lista, conversación, ficha de la cliente), filtros de no
-  leídas, esperando al equipo, con Trivon, asignadas y resueltas, búsqueda por nombre,
+  leídas, esperando al equipo, con Jovara, asignadas y resueltas, búsqueda por nombre,
   teléfono e idioma, notas internas, respuestas rápidas, adjuntos por nombre de archivo.
-- **Agenda**: un horizonte por persona y por día, solo horas enteras libres, el horario
-  confirmado sube a la línea, reserva manual desde el mostrador.
+- **Agenda**: una vista del día por persona, solo horas enteras libres, reserva manual desde el mostrador y, pasada la hora, marcar como atendida o ausencia (reprogramar y cancelar quedan bloqueados después).
 - **Automatización**: respuestas aprobadas con palabras clave por idioma, servicios con
   duración, precio aprobado, capacidad y responsable, un flujo de menú que la cliente
   recorre por número y una pantalla de ensayo que ejecuta el motor real.
-- **Informes**: reservas hechas por Trivon, valor reservado a precio de lista, tasa de
+- **Informes**: reservas hechas por Jovara, valor reservado a precio de lista, tasa de
   resolución, motivos del traspaso que abren la bandeja filtrada, mensajes por idioma
-  con comparación de períodos y exportación CSV.
+  con comparación de períodos y exportación CSV. Copia de la cuenta: JSON completo (negocio,
+  servicios, respuestas, clientes, conversaciones con mensajes, reservas, recibos; sin secretos) y
+  CSV de reservas y conversaciones, con fórmulas de hoja de cálculo neutralizadas.
 - **Pagos**: dos planes anuales (Studio, Team), al contado / 2–12 cuotas / mitad ahora /
   parte ahora, Mercado Pago Checkout Pro por cuota, recibos con saldo, plan activo solo
-  cuando está pagado por completo.
+  cuando está pagado por completo. Una factura abierta puede cancelarse: las partes pagadas y sus
+  recibos se mantienen, las abiertas dejan de aceptar checkout.
 - **Cuentas**: registro, entrada, recuperación de contraseña por enlace de un solo uso
   por correo, cookies de sesión, límite de tasa en las rutas sensibles, acceso limitado
   al dueño.
@@ -168,7 +170,7 @@ Copia `.env.example` a `.env`. Un valor vacío significa por defecto o apagado.
 
 | Variable                                                                                                                                            | Qué es                                                                                                                                                                  |
 | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                                                                                                                                           | Dirección pública, p. ej. `https://trivon.tudominio.com`. Se usa en los enlaces de correo, webhooks y retornos de pago. Con `https`, la cookie de sesión sale `Secure`. |
+| `APP_URL`                                                                                                                                           | Dirección pública, p. ej. `https://jovara.tudominio.com`. Se usa en los enlaces de correo, webhooks y retornos de pago. Con `https`, la cookie de sesión sale `Secure`. |
 | `HOST`, `PORT`                                                                                                                                      | Dónde escucha el servidor (por defecto `127.0.0.1:8788`).                                                                                                               |
 | `DATABASE_FILE`                                                                                                                                     | Archivo SQLite (por defecto `data/alba.sqlite`).                                                                                                                        |
 | `COOKIE_SECURE`                                                                                                                                     | `1`/`0` para cambiar la elección automática.                                                                                                                            |
@@ -191,12 +193,12 @@ Copia `.env.example` a `.env`. Un valor vacío significa por defecto o apagado.
   `whatsapp_business_messaging`. `META_APP_SECRET`: _Configuración de la app → Básica_.
   `META_VERIFY_TOKEN`: invéntalo (`openssl rand -hex 32`). En _WhatsApp → Configuración_,
   usa `APP_URL/api/webhooks/meta` como URL de devolución con ese token y suscribe
-  `messages`. Pega el **ID del número de teléfono** en Trivon → Ajustes. Crea una plantilla
+  `messages`. Pega el **ID del número de teléfono** en Jovara → Ajustes. Crea una plantilla
   sin variables llamada `resume_conversation` en `en`, `es` y `pt_BR` para respuestas tras 24 h.
 - **WAHA** (no oficial; el número puede ser bloqueado): ejecuta
   [WAHA](https://waha.devlike.pro), usa su clave de API en `WAHA_API_KEY`, genera
   `WAHA_HMAC_KEY` con `openssl rand -hex 32` y configura el webhook de la sesión con la URL
-  que muestra Trivon → Ajustes, eventos `message` y `message.ack`, y el mismo valor como clave
+  que muestra Jovara → Ajustes, eventos `message` y `message.ack`, y el mismo valor como clave
   HMAC. Una sesión de WAHA atiende un negocio.
 - **Mercado Pago**: en [Tus integraciones](https://www.mercadopago.com.br/developers/panel/app)
   copia el _Access token_ de producción. En _Webhooks_, registra
@@ -212,7 +214,7 @@ Un servidor, un archivo SQLite, un operador. El registro está abierto a quien e
 ### Docker Compose
 
 ```bash
-git clone https://github.com/edsoncantuaria/trivon.git && cd trivon
+git clone https://github.com/edsoncantuaria/jovara.git && cd jovara
 cp .env.example .env && chmod 600 .env   # define APP_URL=https://tu-dominio y los proveedores
 docker compose up -d --build
 curl http://127.0.0.1:8788/api/health
@@ -243,7 +245,7 @@ Con Node.js 22 instalado en `/usr/bin/node`:
 
 ```bash
 sudo useradd --system --home /var/lib/alba --shell /usr/sbin/nologin alba
-sudo git clone https://github.com/edsoncantuaria/trivon.git /opt/alba
+sudo git clone https://github.com/edsoncantuaria/jovara.git /opt/alba
 cd /opt/alba && sudo npm ci --omit=dev
 sudo install -D -m 600 .env.example /etc/alba/alba.env
 sudoedit /etc/alba/alba.env   # APP_URL, DATABASE_FILE=/var/lib/alba/alba.sqlite, TRUST_PROXY=1, proveedores

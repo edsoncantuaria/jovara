@@ -1,54 +1,40 @@
-# Diferenciação Visual — Trivon
+# Jovara: identidade e diferenciação
 
-## Conceito
-**A recepção à noite**: o campo índigo noturno (`#14162A`) ocupa a tela inteira, estruturado por um arco de horizonte monumental com nascer do sol em damasco (`#FFB37C`), enquanto o dia do negócio vira uma régua de horários (`09:00–18:00`) que conduz os capítulos conforme o sol percorre o arco no scroll.
+**Caderno de itinerário.** Papel branco (`#FFFFFF`) sobre campo neutro (`#F6F4F5`), tinta quase preta (`#21161D`) e uma única cor de ação, a framboesa profunda `#8E1F4F`. A prova do produto é um bilhete de itinerário: três mensagens chegam em espanhol, inglês e português com o horário do fuso de cada cliente, a resposta aprovada é citada, os horários livres aparecem e o canhoto destacável recebe o carimbo CONFIRMADO.
 
-## Referências
-1. **imBee WhatsApp for Hotels** — <https://www.imbee.io/solutions-by-vertical/hospitality>
-   - **Princípio aproveitado**: o ciclo do hóspede organizado em tempos do dia/estadia dentro de uma conversa multilíngue, onde resposta lenta significa reserva perdida.
-   - **Não copiado**: visual corporativo claro, selos promocionais, excesso de canais e copy comercial.
-2. **Omnifox WhatsApp para hotéis** — <https://omnifox.io/en/whatsapp-hoteles>
-   - **Princípio aproveitado**: responder no idioma do hóspede a qualquer hora e fechar a marcação dentro do próprio chat, encaminhando exceções sem travar a recepção.
-   - **Não copiado**: tabelas de preço, inbox omnichannel, identidade visual e depoimentos.
-3. **Visito (comparativo de WhatsApp para hotéis)** — <https://www.visitoai.com/blog/top-6-whatsapp-messaging-tools-for-hotels-to-boost-direct-bookings>
-   - **Princípio aproveitado**: a pergunta inicial no WhatsApp termina em horário confirmado na mesma conversa, com tradução nos dois sentidos para a equipe.
-   - **Não copiado**: tabela comparativa de preços, ranking e claims de conversão.
+## Fingerprint (6 dimensões)
 
-## Tokens de Identidade
-| Papel | Token CSS | Valor |
-| --- | --- | --- |
-| Campo noturno | `--noite` | `#14162A` |
-| Superfície base | `--sup` | `#1D2040` |
-| Superfície elevada | `--sup2` | `#262A52` |
-| Linha / borda | `--linha` | `#353A68` |
-| Texto principal | `--txt` | `#F2EEE7` |
-| Texto secundário | `--txt2` | `#B4B8D6` |
-| Acento / Sol / CTA | `--damasco` | `#FFB37C` (tinta `#14162A`) |
-| Atendido | `--atendido` | `#FFD2A8` |
-| Aguardando | `--aguardando` | `#7C86C8` |
-| Falha | `--falha` | `#E86A8A` |
-| Tipografia | `@font-face` local | `Albert Sans` (400–800, latin + latin-ext, display `-0.03em`) |
-| Forma | `--raio-sup` | `24px` em superfícies da landing + arco de horizonte |
+| Dimensão            | Jovara                                                                                              |
+| ------------------- | --------------------------------------------------------------------------------------------------- |
+| Layout / composição | Partida assimétrica (texto à esquerda, bilhete à direita); casca com faixa de paradas, sem sidebar  |
+| Tipografia          | Spectral (títulos, itálico numa palavra) + Figtree (interface) + DM Mono (rótulos, horas, códigos)  |
+| Cor / campo         | Papel branco sobre campo neutro; framboesa só como ação e marca; ardósia só para link e informação  |
+| Forma               | Raio 6 px em controle, 8 px em cartão, balão 12 px; canhoto de bilhete com entalhes semicirculares  |
+| Navegação           | Faixa de itinerário numerada (01 Conversas · 02 Agenda · 03 Automação · 04 Relatórios · 05 Ajustes) |
+| Movimento           | Bilhete que se desdobra, perfuração que desliza, carimbo que assenta com leve rotação               |
 
-## Movimento e Acessibilidade
-- **Sol no arco (`.astro`)**: percorre o arco do horizonte no rodapé fixo (`[data-dia]`) via `transform: translate(...)`, 100% reversível ao subir a página.
-- **Blocos de horário na régua (`.hz-slot`)**: caem suavemente na régua (`transform` + `opacity`, reversível) conforme o relógio cruza o horário; quando o visitante responde como Camila (`14:00` ou `16:00`), o novo bloco damasco surge imediatamente na régua.
-- **Marcação ativa na régua (`.regua-nav` e `.momento .hora`)**: acompanha a posição de rolagem e permite salto direto para `09:00`, `10:00`, `13:00`, `15:00` e `18:00`.
-- **Movimento reduzido (`prefers-reduced-motion: reduce`)**: todas as animações e transições são desligadas e o estado final permanece visível com o sol fixo ao meio-dia (`13:00`).
+## Tokens
 
-## Autoavaliação — Régua C1–C14
+| Papel        | Token       | Valor     |
+| ------------ | ----------- | --------- |
+| Campo        | `--campo`   | `#F6F4F5` |
+| Papel        | `--papel`   | `#FFFFFF` |
+| Tinta        | `--tinta`   | `#21161D` |
+| Ação / marca | `--acao`    | `#8E1F4F` |
+| Link / info  | `--ardosia` | `#33566B` |
+| Traço        | `--traco`   | `#E4D9DF` |
 
-| Grupo | Critério | Peso | Nota (0–10) | Justificativa |
-| --- | --- | --- | --- | --- |
-| Design (40%) | C1 Identidade e diferenciação | 10% | 9,5 | Campo índigo noturno pleno, arco monumental sangrando a largura, sol damasco e régua 09–18 sem qualquer semelhança com landings claras ou vizinhos de lote. |
-| Design (40%) | C2 Hierarquia e tipografia | 10% | 9,2 | Albert Sans local (400–800) com display pesado `-0,035em`, contraste nítido entre manchete, hora do capítulo e texto de apoio. |
-| Design (40%) | C3 Cor e contraste | 10% | 9,3 | Paleta exata restaurada (`#14162A` / `#FFB37C` / `#F2EEE7`), contraste AA/AAA validado via axe-core em todas as telas públicas e logadas. |
-| Design (40%) | C4 Coerência landing → app | 10% | 9,0 | Barra superior índigo noturno sem sidebar, selo de arco na marca, acento damasco em ações/estados ativos e superfícies noturnas calmas no painel e 404. |
-| Usabilidade (30%) | C5 Clareza de navegação e régua | 10% | 9,1 | Régua `09:00–18:00` clicável e sincronizada com o scroll; no mobile 390 vira faixa horizontal rolável com alvos >= 44px. |
-| Usabilidade (30%) | C6 Interatividade real preservada | 10% | 9,3 | Conversa viva no topo, alternância tradução/original, perguntas em 3 idiomas via `/api/demo/ask` e troca completa EN/PT/ES intactas. |
-| Usabilidade (30%) | C7 Acessibilidade e responsividade | 10% | 9,2 | Zero overflow em 1440 e 390, foco visível em damasco, `prefers-reduced-motion` respeitado e zero violações críticas/sérias no axe-core. |
-| Criatividade (20%) | C8 Metáfora estrutural | 10% | 9,4 | A recepção à noite não é decoração: o horizonte e a régua de horários estruturam a leitura e o agendamento interativo. |
-| Criatividade (20%) | C9 Movimento com propósito | 10% | 9,0 | Sol no arco e queda dos horários na régua usam apenas `transform`/`opacity` reversíveis, reforçando a promessa do produto. |
-| Conteúdo (10%) | C10–C14 Clareza, honestidade e escopo | 10% | 9,1 | Um único CTA primário verbo+objeto no hero, exemplo rotulado como fictício, risco do WAHA dito sem rodeios, planos reais preservados e zero primeira pessoa na copy de UI. |
+Estados sempre com cor, ícone e rótulo. Texto sobre framboesa é branco (contraste AA).
 
-**Nota final ponderada**: **9,21 / 10** (meta `>= 8,8/10` atingida).
+## Movimento
+
+- Só `transform` e `opacity`: linhas do bilhete (420 ms, escalonadas), canhoto (520 ms), carimbo (360 ms), seções ao rolar (340 ms).
+- `prefers-reduced-motion: reduce`: nada anima e tudo permanece visível e legível; testado em `e2e/behavior.spec.ts`.
+
+## Ícones
+
+Interface com paths do pacote `lucide-static` (ISC, `public/img/icons/LICENSE.txt`). A marca é o ícone Compass em branco dentro de um canhoto framboesa, o mesmo desenho em favicon, landing, login, sistema, README e `og.png`.
+
+## Referências estudadas (sem cópia de código ou interface)
+
+Refero (Raus: rótulos meta em maiúsculas e coluna assimétrica), React Bits (FoldText e AnimatedList: linhas que desdobram e assentam), Scrolltide (Fluxora: uma palavra serifada em itálico na manchete), Landingfolio (categoria travel/booking: prova do produto no centro), Navbar Gallery (Baukit: índice com contagens ao lado dos destinos) e CTA Gallery (ensaio em modal). Produtos da categoria: HiJiffy, Bookboost, Asksuite, Kelvia e Mews.

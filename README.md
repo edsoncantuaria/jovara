@@ -1,10 +1,10 @@
 <a id="readme-top"></a>
 
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="Trivon logo: a sun resting on a horizon line" width="160">
+  <img src="docs/assets/logo.svg" alt="Jovara logo: a ticket stub with a compass" width="160">
 </p>
 
-<h1 align="center">Trivon</h1>
+<h1 align="center">Jovara</h1>
 
 <p align="center">
   <strong>A trilingual AI assistant on WhatsApp (English, Portuguese, Spanish) that answers in your visitor's language and lands the booking on your day.</strong><br>
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/edsoncantuaria/trivon/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-informational"></a>
+  <a href="https://github.com/edsoncantuaria/jovara/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/badge/CI-GitHub_Actions-informational"></a>
   <img alt="Tests: 218 (94 Vitest + 124 Playwright)" src="https://img.shields.io/badge/tests-218-informational">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-informational">
 </p>
@@ -36,22 +36,22 @@
 > "Ateliê Horizonte" in the screenshots is fictional example data, loaded only on request.
 
 <p align="center">
-  <img src="docs/assets/preview.gif" alt="Trivon landing: as you scroll, the horizon strip acts as the example day's clock, moving the sun from 9:00 to 18:00" width="760">
+  <img src="docs/assets/preview.gif" alt="Jovara landing: the example itinerary unfolds line by line, the tear-off stub slides and the CONFIRMED stamp settles" width="760">
 </p>
 
 ## What it is
 
-Trivon is a WhatsApp assistant for tourism, hospitality and other businesses that serve foreign
+Jovara is a WhatsApp assistant for tourism, hospitality and other businesses that serve foreign
 customers and lose bookings to language and time:
 the client writes in Spanish at midnight, the owner answers hours later in the wrong
-language, and the slot is gone. Trivon reads the message, answers from an approved list
+language, and the slot is gone. Jovara reads the message, answers from an approved list
 in the client's language, offers free whole hours from the real schedule, books the
 one the client picks, and hands the conversation to a person whenever the question is
 not on the approved list — refunds, complaints, anything with money or feelings.
 
 The team reads every incoming message translated, with the original one tap away,
 replies in their own language, checks the translated preview before sending (or edits
-the translation directly), and takes the chat back with one button. Trivon stays quiet
+the translation directly), and takes the chat back with one button. Jovara stays quiet
 while a person is in charge and resumes when they return the conversation.
 
 It is a complete Node.js application: own accounts with password recovery, owner-only
@@ -68,7 +68,7 @@ receipts.
 - Not an unofficial WhatsApp bridge: providers are WAHA (self-hosted) and the Meta
   Cloud API, both with signature-verified webhooks.
 - Not a payment processor: Mercado Pago charges and confirms. Refunds of client
-  bookings are notes for the team; the money is returned outside Trivon.
+  bookings are notes for the team; the money is returned outside Jovara.
 
 ## Quickstart
 
@@ -109,19 +109,21 @@ The public page offers its "ask it yourself" box only when this example account 
 ## What it does
 
 - **Inbox**: three columns (list, conversation, client card), filters for unread,
-  waiting-for-team, with-Trivon, assigned and resolved, search by name/phone/language,
+  waiting-for-team, with-Jovara, assigned and resolved, search by name/phone/language,
   internal notes, quick replies, attachments by file name.
-- **Scheduling**: one horizon per staff member per day, free whole hours only, booked
-  slots rise onto the horizon line when confirmed, manual booking from the counter.
+- **Scheduling**: one day view per staff member, free whole hours only, manual booking from the counter, then mark each booking as completed or no-show once its time has passed (reschedule and cancel are blocked after that).
 - **Automation**: approved answers with keywords per language, services with length,
   approved price, capacity and staff, a menu flow the client navigates by number, and
   an answer rehearsal screen that runs the real engine.
-- **Reports**: bookings made by Trivon, value booked at list price, resolution rate,
+- **Reports**: bookings made by Jovara, value booked at list price, resolution rate,
   handoff reasons that deep-link into a filtered inbox, messages by language with a
-  period comparison and CSV export.
+  period comparison and CSV export. Account backup: full JSON (business, services, answers,
+  customers, conversations with messages, bookings, receipts; no secrets) and CSV of bookings and
+  conversations, with spreadsheet formulas neutralised.
 - **Payments**: two yearly plans (Studio, Team), full / 2–12 installments / half now /
   part now, or one card charge in 2–12 installments, through Mercado Pago Checkout Pro, receipts with balance, plan
-  active only when fully paid.
+  active only when fully paid. An open invoice can be cancelled: paid parts and their receipts stay,
+  open parts stop accepting checkout.
 - **Accounts**: sign-up, sign-in, single-use password recovery links by email, session
   cookies, per-IP rate limiting on sensitive routes, owner-only data access.
 
@@ -166,7 +168,7 @@ Copy `.env.example` to `.env`. An empty value means default or off.
 
 | Variable                                                                                                                                            | What it is                                                                                                                                                     |
 | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `APP_URL`                                                                                                                                           | Public address, e.g. `https://trivon.yourdomain.com`. Used in email links, webhook URLs and payment callbacks. `https` also makes the session cookie `Secure`. |
+| `APP_URL`                                                                                                                                           | Public address, e.g. `https://jovara.yourdomain.com`. Used in email links, webhook URLs and payment callbacks. `https` also makes the session cookie `Secure`. |
 | `HOST`, `PORT`                                                                                                                                      | Where the server listens (default `127.0.0.1:8788`).                                                                                                           |
 | `DATABASE_FILE`                                                                                                                                     | SQLite file (default `data/alba.sqlite`).                                                                                                                      |
 | `COOKIE_SECURE`                                                                                                                                     | `1`/`0` to override the automatic choice.                                                                                                                      |
@@ -189,12 +191,12 @@ Copy `.env.example` to `.env`. An empty value means default or off.
   `whatsapp_business_messaging`. `META_APP_SECRET`: _App settings → Basic_.
   `META_VERIFY_TOKEN`: invent one (`openssl rand -hex 32`). Under _WhatsApp → Configuration_
   set the callback URL to `APP_URL/api/webhooks/meta` with that token and subscribe to
-  `messages`. Paste the **Phone number ID** in Trivon → Settings. Create a template without
+  `messages`. Paste the **Phone number ID** in Jovara → Settings. Create a template without
   variables named `resume_conversation` in `en`, `es` and `pt_BR` for replies after 24 h.
 - **WAHA** (unofficial; the number can be blocked): run
   [WAHA](https://waha.devlike.pro), set its API key as `WAHA_API_KEY`, generate
   `WAHA_HMAC_KEY` with `openssl rand -hex 32`, and configure the session webhook with the
-  URL shown in Trivon → Settings, events `message` and `message.ack`, and the same value as
+  URL shown in Jovara → Settings, events `message` and `message.ack`, and the same value as
   HMAC key. One WAHA session serves one business.
 - **Mercado Pago**: in [Your integrations](https://www.mercadopago.com.br/developers/panel/app)
   copy the production _Access token_. Under _Webhooks_ add
@@ -210,7 +212,7 @@ One server, one SQLite file, one operator. Sign-up is open to whoever reaches th
 ### Docker Compose
 
 ```bash
-git clone https://github.com/edsoncantuaria/trivon.git && cd trivon
+git clone https://github.com/edsoncantuaria/jovara.git && cd jovara
 cp .env.example .env && chmod 600 .env   # set APP_URL=https://your-domain and the providers
 docker compose up -d --build
 curl http://127.0.0.1:8788/api/health
@@ -241,7 +243,7 @@ With Node.js 22 installed as `/usr/bin/node`:
 
 ```bash
 sudo useradd --system --home /var/lib/alba --shell /usr/sbin/nologin alba
-sudo git clone https://github.com/edsoncantuaria/trivon.git /opt/alba
+sudo git clone https://github.com/edsoncantuaria/jovara.git /opt/alba
 cd /opt/alba && sudo npm ci --omit=dev
 sudo install -D -m 600 .env.example /etc/alba/alba.env
 sudoedit /etc/alba/alba.env   # APP_URL, DATABASE_FILE=/var/lib/alba/alba.sqlite, TRUST_PROXY=1, providers
