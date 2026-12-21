@@ -67,7 +67,7 @@
       const corpo = { planId: esc.plano, mode: esc.modo };
       if (esc.modo === 'installments' || esc.modo === 'card') corpo.installments = esc.parcelas;
       if (esc.modo === 'partial') corpo.partialCents = P.centavos(esc.valor);
-      const ok = await U.modal({ titulo: L('Pay on Mercado Pago', 'Pagar no Mercado Pago', 'Pagar en Mercado Pago'), ok: `${L('Pay', 'Pagar', 'Pagar')} ${A.brl(ps[0])}`, corpo: `<p>${L('You will leave Trivon to pay on Mercado Pago. The receipt appears here after the payment is confirmed.', 'Você vai sair da Trivon para pagar no Mercado Pago. O recibo aparece aqui depois que o pagamento for confirmado.', 'Saldrás de Trivon para pagar en Mercado Pago. El recibo aparece aquí cuando se confirme el pago.')}</p>` });
+      const ok = await U.modal({ titulo: L('Pay on Mercado Pago', 'Pagar no Mercado Pago', 'Pagar en Mercado Pago'), ok: `${L('Pay', 'Pagar', 'Pagar')} ${A.brl(ps[0])}`, corpo: `<p>${L('You will leave Jovara to pay on Mercado Pago. The receipt appears here after the payment is confirmed.', 'Você vai sair da Jovara para pagar no Mercado Pago. O recibo aparece aqui depois que o pagamento for confirmado.', 'Saldrás de Jovara para pagar en Mercado Pago. El recibo aparece aquí cuando se confirme el pago.')}</p>` });
       if (ok) irParaCheckout(() => A.api.post('/billing/purchase', corpo));
     },
     quitar: (b) => irParaCheckout(() => A.api.post(`/billing/parts/${b.dataset.id}/pay`)),

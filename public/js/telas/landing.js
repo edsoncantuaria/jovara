@@ -1,5 +1,5 @@
 'use strict';
-/* Landing: troca de idioma sobre o HTML em inglês, tradução da equipe e perguntas ao motor do negócio de exemplo. */
+/* Landing: troca de idioma sobre o HTML em inglês, relógios de fuso, revelação ao rolar e ensaio de pergunta em modal. */
 (function (A) {
   const nos = [...document.querySelectorAll('[data-pt]')];
   const rotulados = [...document.querySelectorAll('[data-pt-label]')];
@@ -8,22 +8,12 @@
   const campos = [...document.querySelectorAll('[data-pt-ph]')];
   campos.forEach((n) => { n.dataset.enPh = n.placeholder; });
   const custo = document.querySelector('[data-custo]');
-  const traducao = document.querySelector('[data-trad]');
-  const FRASES = { en: 'We are six friends. Is there a group price?', pt: 'Somos seis amigos. Tem preço de grupo?' };
   const resposta = document.querySelector('[data-resposta]');
   const formulario = document.querySelector('.perguntar');
   /* Estimativa, não medição: 40 perguntas abertas (2000/200 tokens) e 20 traduções (600/200) por 100 mensagens a US$ 0,02 / 0,20 por milhão. */
   const CUSTO_POR_100 = (40 * (2000 * 0.02 + 200 * 0.2) + 20 * (600 * 0.02 + 200 * 0.2)) / 1e6;
-  let original = true;
   let pergunta = { texto: '¿Me devuelven el dinero si no puedo ir?', lingua: 'es' };
 
-  /* Alterna entre o que o cliente escreveu (inglês) e o que a equipe do exemplo lê (português). */
-  function pintarTraducao() {
-    const lingua = original ? 'en' : 'pt';
-    traducao.firstChild.textContent = FRASES[lingua];
-    traducao.lang = lingua;
-    traducao.querySelector('span').textContent = lingua.toUpperCase();
-  }
   /* Pergunta de verdade ao servidor: só regras e respostas aprovadas do exemplo, sem modelo. */
   async function responder() {
     const { texto, lingua } = pergunta;
@@ -43,7 +33,10 @@
     const { plans, example } = await A.api.get('/plans');
     plans.forEach((p) => { document.querySelector(`[data-plano="${p.id}"]`).dataset.preco = p.cents; });
     pintarPrecos();
-    if (!example) document.querySelectorAll('[data-pergunte] > :not([data-resposta])').forEach((n) => n.remove());
+    if (!example) {
+      document.querySelectorAll('[data-pergunte] > :not([data-resposta])').forEach((n) => n.remove());
+      resposta.innerHTML = `<p class="aviso">${A.L('The example studio is not set up in this installation.', 'O ateliê de exemplo não está configurado nesta instalação.', 'El taller de ejemplo no está configurado en esta instalación.')}</p>`;
+    }
   }
   function aplicar(lingua) {
     A.lang = lingua;
@@ -68,7 +61,6 @@
     botaoLp.querySelector('[data-lp-codigo]').textContent = CODIGOS[lingua];
     document.querySelector('[data-lp-menu]').setAttribute('aria-label', ROTULOS[lingua]);
     try { localStorage.setItem('alba:lang', lingua); } catch (e) { console.warn('storage', e.name); }
-    A.vivo.pintar();
   }
   const botaoLp = document.querySelector('[data-lp-botao]');
   const menuLp = document.querySelector('[data-lp-menu]');
@@ -93,11 +85,22 @@
     campo.value = '';
     responder();
   });
-  document.querySelector('[data-original]').addEventListener('click', (ev) => {
-    original = !original;
-    ev.currentTarget.setAttribute('aria-pressed', !original);
-    pintarTraducao();
-  });
+  /* Relógios de fuso (Intl) e revelação ao rolar: só transform/opacity; sem movimento, tudo já visível. */
+  const hora = (fuso) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: fuso }).format(new Date());
+  const pintarRelogios = () => document.querySelectorAll('time[data-fuso]').forEach((t) => { t.textContent = hora(t.dataset.fuso); });
+  pintarRelogios();
+  setInterval(pintarRelogios, 15000);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revelar = [...document.querySelectorAll('.revela')];
+  if (quieto || !('IntersectionObserver' in window)) revelar.forEach((n) => n.classList.add('vista'));
+  else {
+    const io = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vista'); io.unobserve(e.target); } }), { threshold: 0.15 });
+    revelar.forEach((n, i) => { n.style.setProperty('--i', String(i % 4)); io.observe(n); });
+  }
+  const ensaio = document.querySelector('[data-ensaio]');
+  document.querySelectorAll('[data-abrir-ensaio]').forEach((b) => b.addEventListener('click', () => { ensaio.showModal(); if (!resposta.firstElementChild) responder(); }));
+  ensaio.querySelector('[data-fechar-ensaio]').addEventListener('click', () => ensaio.close());
+  ensaio.addEventListener('click', (ev) => { if (ev.target === ensaio) ensaio.close(); });
   aplicar(A.lang);
   sincronizar().catch((err) => console.warn('plans', err.code || err.name));
 })(window.Alba);

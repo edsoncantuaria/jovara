@@ -67,7 +67,7 @@
   });
   (async () => {
     const boot = await A.boot();
-    A.shell('testar.html', L('Test Trivon', 'Testar o Trivon', 'Probar Trivon'), { boot });
+    A.shell('testar.html', L('Test Jovara', 'Testar o Jovara', 'Probar Jovara'), { boot });
     pintar();
   })();
 })(window.Alba);
