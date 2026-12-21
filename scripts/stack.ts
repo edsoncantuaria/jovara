@@ -17,8 +17,8 @@ import { seedDemo } from '../src/seed/demo';
 
 /** Dia fixo das capturas e dos testes: quinta-feira, 10 de dezembro de 2026, 14:30. */
 export const FIXED_NOW = '2026-12-10T14:30:00-03:00';
-export const DEMO_EMAIL = 'demo@alba.test';
-export const DEMO_PASSWORD = 'demo-alba-2026';
+export const DEMO_EMAIL = 'demo@jovara.test';
+export const DEMO_PASSWORD = 'demo-jovara-2026';
 export const MP_WEBHOOK_SECRET = 'e2e-webhook-secret';
 export const WAHA_HMAC_KEY = 'e2e-waha-hmac';
 
@@ -180,7 +180,7 @@ export async function startStack(options: {
     OPENROUTER_BASE_URL: stubUrl,
     SMTP_HOST: '127.0.0.1',
     SMTP_PORT: String(smtpPort),
-    SMTP_FROM: 'Trivon <no-reply@alba.test>',
+    SMTP_FROM: 'Jovara <no-reply@jovara.test>',
     WAHA_URL: stubUrl,
     WAHA_HMAC_KEY,
     MERCADOPAGO_ACCESS_TOKEN: 'stub-token',

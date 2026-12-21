@@ -139,7 +139,7 @@ describe('inbound WhatsApp messages (WAHA webhook)', () => {
 
   it('rejects a webhook with the wrong key', async () => {
     const { h } = await wahaSetup();
-    const response = await h.app.request('http://alba.test/api/webhooks/waha/not-the-key', {
+    const response = await h.app.request('http://jovara.test/api/webhooks/waha/not-the-key', {
       method: 'POST',
       body: '{}',
       headers: { 'content-type': 'application/json' },
@@ -180,7 +180,7 @@ describe('open questions with the language model', () => {
 });
 
 describe('the team side', () => {
-  it('takes over, replies translated and returns the chat to Trivon', async () => {
+  it('takes over, replies translated and returns the chat to Jovara', async () => {
     const { demo, conversation, customerSays } = await wahaSetup();
     await customerSays('I want a refund please');
     const id = (await conversation()).conversation.id;

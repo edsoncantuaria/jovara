@@ -24,7 +24,7 @@ export type InboundOutcome = 'processed' | 'duplicate' | 'unknown_business';
 
 const OFFER_VALIDITY = 24 * HOUR;
 
-/** A última oferta de horários do Trivon ainda sem reserva, se for recente. */
+/** A última oferta de horários do Jovara ainda sem reserva, se for recente. */
 function pendingOfferOf(
   deps: Deps,
   conversation: Conversation,

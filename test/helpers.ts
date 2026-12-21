@@ -12,14 +12,14 @@ import type { Mail, Mailer } from '../src/mail/mailer';
 import { seedDemo } from '../src/seed/demo';
 
 export const NOW = '2026-12-10T14:30:00-03:00';
-export const DEMO_EMAIL = 'demo@alba.test';
-export const DEMO_PASSWORD = 'demo-alba-2026';
+export const DEMO_EMAIL = 'demo@jovara.test';
+export const DEMO_PASSWORD = 'demo-jovara-2026';
 export const WAHA_HMAC_KEY = 'test-waha-hmac';
 
 /** Entrega um evento do WAHA como o provedor faz: corpo cru assinado com HMAC-SHA512. */
 export const wahaPost = (app: Hono, path: string, event: unknown, key = WAHA_HMAC_KEY) => {
   const body = JSON.stringify(event);
-  return app.request(`http://alba.test${path}`, {
+  return app.request(`http://jovara.test${path}`, {
     method: 'POST',
     headers: {
       'content-type': 'application/json',
@@ -71,7 +71,7 @@ export function harness(env: Record<string, string> = {}): Harness {
   const ai = new FakeAi();
   const mailer = new FakeMailer();
   const deps: Deps = {
-    config: loadConfig({ APP_URL: 'http://alba.test', ...env }),
+    config: loadConfig({ APP_URL: 'http://jovara.test', ...env }),
     db,
     clock: fixedClock(NOW),
     ai,
@@ -102,7 +102,7 @@ export class Client {
     body?: unknown,
     headers: Record<string, string> = {},
   ): Promise<Reply<T>> {
-    const response = await this.app.request(`http://alba.test${path}`, {
+    const response = await this.app.request(`http://jovara.test${path}`, {
       method,
       headers: {
         ...(body === undefined ? {} : { 'content-type': 'application/json' }),

@@ -28,7 +28,7 @@ export function createOpenRouterClient(config: Config): AiClient {
         headers: {
           'content-type': 'application/json',
           authorization: `Bearer ${apiKey}`,
-          'x-openrouter-title': 'Trivon',
+          'x-openrouter-title': 'Jovara',
         },
         body: JSON.stringify({
           model,

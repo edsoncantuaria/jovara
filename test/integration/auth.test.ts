@@ -162,7 +162,7 @@ describe('access control', () => {
     const h = harness();
     const anonymous = new Client(h.app);
     expect((await anonymous.get('/api/bootstrap')).status).toBe(401);
-    const page = await h.app.request('http://alba.test/conversas.html');
+    const page = await h.app.request('http://jovara.test/conversas.html');
     expect(page.status).toBe(302);
     expect(page.headers.get('location')).toContain('/entrar.html');
   });
@@ -180,7 +180,7 @@ describe('access control', () => {
         )
       ).status,
     ).toBe(403);
-    const form = await h.app.request('http://alba.test/api/team', {
+    const form = await h.app.request('http://jovara.test/api/team', {
       method: 'POST',
       headers: { 'content-type': 'text/plain' },
       body: 'name=x',
@@ -190,7 +190,7 @@ describe('access control', () => {
 
   it('sends security headers', async () => {
     const h = harness();
-    const response = await h.app.request('http://alba.test/api/health');
+    const response = await h.app.request('http://jovara.test/api/health');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
     expect(response.headers.get('content-security-policy')).toContain("default-src 'self'");
   });

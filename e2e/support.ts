@@ -1,8 +1,8 @@
 import { createHmac } from 'node:crypto';
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
 
-export const DEMO_EMAIL = 'demo@alba.test';
-export const DEMO_PASSWORD = 'demo-alba-2026';
+export const DEMO_EMAIL = 'demo@jovara.test';
+export const DEMO_PASSWORD = 'demo-jovara-2026';
 export const STUB = `http://127.0.0.1:${process.env.E2E_STUB_PORT ?? 4174}`;
 
 /** Entra pela API (a tela de entrada tem teste próprio) e deixa o cookie de sessão no contexto do navegador. */

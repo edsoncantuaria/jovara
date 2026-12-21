@@ -125,7 +125,7 @@ export async function requestReset(
   const link = `${deps.config.appUrl}/entrar.html?reset=${token}`;
   const delivered = await deps.mailer.send({
     to: user.email,
-    subject: 'Trivon · reset your password / redefinir sua senha / restablecer tu contraseña',
+    subject: 'Jovara · reset your password / redefinir sua senha / restablecer tu contraseña',
     text: [
       'Choose a new password (single use, valid for 30 minutes):',
       'Escolha uma nova senha (uso único, vale por 30 minutos):',

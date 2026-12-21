@@ -6,7 +6,7 @@ import { getBusiness, type Business } from '../data/businesses';
 import type { Deps } from '../deps';
 import { sessionUser, type SessionUser } from '../services/auth';
 
-export const SESSION_COOKIE = 'alba_session';
+export const SESSION_COOKIE = 'jovara_session';
 
 export type AppEnv = { Variables: { user: SessionUser; business: Business } };
 export type Ctx = Context<AppEnv>;

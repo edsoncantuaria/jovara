@@ -21,7 +21,7 @@ describe('account export', () => {
   it('downloads the full account as JSON without credentials', async () => {
     const h = await harnessWithDemo({ WAHA_HMAC_KEY: 'super-secret-hmac' });
     const demo = await loginDemo(h);
-    const reply = await h.app.request('http://alba.test/api/export/account.json', {
+    const reply = await h.app.request('http://jovara.test/api/export/account.json', {
       headers: { cookie: await cookieOf(demo) },
     });
     expect(reply.headers.get('content-disposition')).toMatch(
@@ -96,7 +96,7 @@ describe('account export', () => {
   it('requires a session', async () => {
     const h = harness();
     for (const path of ['account.json', 'bookings.csv', 'conversations.csv'])
-      expect((await h.app.request(`http://alba.test/api/export/${path}`)).status).toBe(401);
+      expect((await h.app.request(`http://jovara.test/api/export/${path}`)).status).toBe(401);
   });
 });
 

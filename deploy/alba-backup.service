@@ -1,5 +1,5 @@
 [Unit]
-Description=Back up the Trivon database
+Description=Back up the Jovara database
 
 [Service]
 Type=oneshot

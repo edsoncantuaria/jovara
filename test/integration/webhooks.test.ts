@@ -42,7 +42,7 @@ describe('WAHA webhook signature and receipts', () => {
 
   it('refuses unsigned or wrongly signed events and stores nothing', async () => {
     const { h, path } = await setup({ WAHA_HMAC_KEY });
-    const unsigned = await h.app.request(`http://alba.test${path}`, {
+    const unsigned = await h.app.request(`http://jovara.test${path}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(hello),
@@ -79,7 +79,7 @@ describe('WAHA webhook signature and receipts', () => {
 describe('Meta Cloud API webhook', () => {
   const sign = (h: Harness, payload: unknown, secret = META.META_APP_SECRET) => {
     const body = JSON.stringify(payload);
-    return h.app.request('http://alba.test/api/webhooks/meta', {
+    return h.app.request('http://jovara.test/api/webhooks/meta', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',
@@ -118,7 +118,7 @@ describe('Meta Cloud API webhook', () => {
     const h = harness(META);
     const get = (token: string) =>
       h.app.request(
-        `http://alba.test/api/webhooks/meta?hub.mode=subscribe&hub.verify_token=${token}&hub.challenge=42`,
+        `http://jovara.test/api/webhooks/meta?hub.mode=subscribe&hub.verify_token=${token}&hub.challenge=42`,
       );
     expect(await (await get('verify-me')).text()).toBe('42');
     expect((await get('nope')).status).toBe(403);

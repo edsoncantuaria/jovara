@@ -1,5 +1,5 @@
-# Replace trivon.example.com with your domain. Caddy issues and renews the certificate.
-trivon.example.com {
+# Replace jovara.example.com with your domain. Caddy issues and renews the certificate.
+jovara.example.com {
 	reverse_proxy 127.0.0.1:8788 {
 		header_up -CF-Connecting-IP
 	}

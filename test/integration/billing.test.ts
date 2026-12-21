@@ -47,7 +47,7 @@ const webhook = (h: Harness, paymentId: string, secret = SECRET) => {
   const ts = '1796927000';
   const signature = `ts=${ts},v1=${hmacSha256Hex(secret, `id:${paymentId};request-id:req-1;ts:${ts};`)}`;
   return h.app.request(
-    `http://alba.test/api/webhooks/mercadopago?data.id=${paymentId}&type=payment`,
+    `http://jovara.test/api/webhooks/mercadopago?data.id=${paymentId}&type=payment`,
     {
       method: 'POST',
       headers: {

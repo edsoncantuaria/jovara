@@ -1,5 +1,5 @@
 [Unit]
-Description=Daily Trivon database backup
+Description=Daily Jovara database backup
 
 [Timer]
 OnCalendar=*-*-* 03:15:00

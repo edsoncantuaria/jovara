@@ -76,6 +76,7 @@ test.describe('public screens', () => {
       await page.locator('h1').first().waitFor();
       /* A landing revela cada capítulo ao rolar; o contraste vale para o texto já revelado. */
       await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
       await page.waitForTimeout(150);
       await expectHealthy(page, problems);
     });

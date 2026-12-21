@@ -24,7 +24,7 @@ test('the sign-in screen validates before sending and never shows test credentia
     await page
       .locator('input')
       .evaluateAll((els) => els.map((el) => (el as HTMLInputElement).placeholder).join(' ')),
-  ).not.toContain('@alba.test');
+  ).not.toContain('@jovara.test');
 });
 
 test('the create-account screen checks every field', async ({ page }) => {

@@ -55,7 +55,7 @@ test('received and sent messages are visually distinct, and the footer has no or
   expect(s.left).toBeGreaterThan(r.left + 24);
   await expect(page.locator('.balao.customer .base')).toHaveCount(0);
   await expect(received.locator('.autor')).toContainText(/\b(EN|ES|PT)\b/);
-  await expect(sent.locator('.autor')).toContainText('Trivon');
+  await expect(sent.locator('.autor')).toContainText('Jovara');
 });
 
 test('the 24h window label says "24h window" and the takeover bar clears the safe area', async ({
@@ -138,15 +138,31 @@ test('English and Portuguese bars in the chart use clearly different colors', as
   expect(new Set(colors).size).toBe(3);
 });
 
-test('reduced motion turns every animation off', async ({ page }) => {
+test('reduced motion leaves the landing static and readable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.getByRole('button', { name: /A las 14:00/ }).click();
-  const animated = await page
-    .locator('.hz-slot.novo, .hz-sobe')
-    .first()
-    .evaluate((el) => getComputedStyle(el).animationName);
-  expect(animated).toBe('none');
+  const state = await page.evaluate(() => {
+    const names = ['.dobra', '.carimbo', '.canhoto', '.revela'].map((q) => {
+      const el = document.querySelector(q) as Element;
+      const style = getComputedStyle(el);
+      return [style.animationName, style.opacity];
+    });
+    return names;
+  });
+  for (const [animation, opacity] of state) {
+    expect(animation).toBe('none');
+    expect(opacity).toBe('1');
+  }
+});
+
+test('landing question opens in a modal and answers from the approved list', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /Try a question/ }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.locator('.pill[data-q="es"]').click();
+  await expect(page.locator('[data-resposta] .fala.alba')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
 });
 
 test('confirmations use the product modal, never the browser dialogs', async ({ page }) => {

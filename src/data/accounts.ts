@@ -18,7 +18,7 @@ export const findUserById = (db: Db, id: string): UserRow | undefined =>
   one<UserRow>(db, `SELECT ${COLUMNS} FROM users WHERE id = ?`, id);
 
 /** A migration inicial ainda declara o nome antigo como padrão da coluna; a conta nova grava o atual. */
-const DEFAULT_ASSISTANT_NAME = 'Trivon';
+const DEFAULT_ASSISTANT_NAME = 'Jovara';
 
 export interface NewAccount {
   businessName: string;

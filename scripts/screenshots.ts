@@ -16,7 +16,7 @@ import { startStack } from './stack';
  * subpixel e bytes nunca batem entre execuções.
  */
 const WIDTHS = [390, 768, 1366, 1440] as const;
-const DEMO = { email: 'demo@alba.test', password: 'demo-alba-2026' };
+const DEMO = { email: 'demo@jovara.test', password: 'demo-jovara-2026' };
 
 type Lang = 'en' | 'pt' | 'es';
 
@@ -73,6 +73,19 @@ const GIF_FRAMES = 84;
 const GIF_FPS = 12;
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
+
+/* A landing desdobra o bilhete ao carregar e revela as seções ao rolar: espera e percorre antes da captura. */
+async function settleLanding(page: Page, name: string): Promise<void> {
+  if (name !== 'landing') return;
+  await sleep(2900);
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y <= height; y += 400) {
+    await page.evaluate((top) => window.scrollTo(0, top), y);
+    await sleep(120);
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await sleep(500);
+}
 
 /** Limiar de PSNR (dB) para considerar o GIF novo visualmente igual ao commitado. */
 const PSNR_MINIMO = 40;
@@ -156,6 +169,7 @@ try {
       await page.locator(screen.ready).first().waitFor();
       await page.waitForLoadState('networkidle');
       await sleep(400);
+      await settleLanding(page, screen.name);
       const text = await page.locator('body').innerText();
       if (BAD_TEXT.test(text)) {
         console.error(`${screen.name} @ ${width}: rendered text contains a broken value`);
@@ -191,6 +205,7 @@ try {
       await page.locator(screen.ready).first().waitFor();
       await page.waitForLoadState('networkidle');
       await sleep(400);
+      await settleLanding(page, name);
       await page.screenshot({ path: join(outputDir, `${name}-${lang}-1440.png`) });
     }
     await context.close();
@@ -204,7 +219,7 @@ try {
         : join(outputDir, `${item.capture}-${item.lang}-${item.width}.png`);
     cpSync(source, join(curatedDir, item.file));
   }
-  /* Assinatura da landing (o horizonte como relógio) em GIF: quadros da rolagem real + ffmpeg. */
+  /* Assinatura da landing (o bilhete que se desdobra) em GIF: quadros da rolagem real + ffmpeg. */
   const ffmpeg = spawnSync('ffmpeg', ['-version']);
   if (ffmpeg.error) {
     console.info('ffmpeg not found: docs/assets/preview.gif was not regenerated');
