@@ -3,32 +3,37 @@
 (function (A) {
   const U = (A.ui = {});
   U.esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  /* Ícones: paths do pacote lucide-static (ISC, ver img/icons/LICENSE.txt), traço de 1.75 em viewBox 24. */
   const ICONES = {
-    sol: '<path d="M3 18h18M7 18a5 5 0 0 1 10 0M12 7V4M5.5 10.5 3.8 9M18.500 10.5 20.2 9"/>',
-    busca: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500"/>',
-    globo: '<circle cx="12" cy="12" r="8.500"/><path d="M3.5 12h17M12 3.500c3 3 3 14 0 17-3-3-3-14 0-17"/>',
-    info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.1"/>',
-    mais: '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
-    caixa: '<path d="M4 5h16v11H9l-5 4zM8 10h8"/>',
-    agenda: '<path d="M3 17h18M6 17a3 3 0 0 1 6 0M14 17v-5h5v5M3 7h18"/>',
-    faq: '<path d="M5 4h14v16H5zM9 9h6M9 13h6"/>',
-    grafico: '<path d="M4 20h16M7 17v-5M12 17V6M17 17v-8"/>',
-    voltar: '<path d="m14 6-6 6 6 6"/>',
-    certo: '<path d="m5 12 4.500 4.500L19 7"/>',
-    relogio: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    falha: '<path d="M12 3 2 20h20zM12 10v4M12 17v.1"/>',
+    sol: '<path d="M12 3v6"/> <path d="M16 17a4 4 0 0 0-8 0"/> <path d="m19.07 9.93-1.41 1.41"/> <path d="M2 17h2"/> <path d="M20 17h2"/> <path d="M22 21H2"/> <path d="m4.93 9.93 1.41 1.41"/> <path d="m9 6 3-3 3 3"/>',
+    busca: '<path d="m21 21-4.34-4.34"/> <circle cx="11" cy="11" r="8"/>',
+    globo: '<circle cx="12" cy="12" r="10"/> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/> <path d="M2 12h20"/>',
+    info: '<circle cx="12" cy="12" r="10"/> <path d="M12 16v-4"/> <path d="M12 8h.01"/>',
+    mais: '<circle cx="12" cy="12" r="1"/> <circle cx="19" cy="12" r="1"/> <circle cx="5" cy="12" r="1"/>',
+    caixa: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/>',
+    agenda: '<path d="M8 2v3"/> <path d="M16 2v3"/> <rect x="3" y="3" width="18" height="18" rx="2"/> <path d="M3 9h18"/> <path d="M8 13h.01"/> <path d="M12 13h.01"/> <path d="M16 13h.01"/> <path d="M8 17h.01"/> <path d="M12 17h.01"/> <path d="M16 17h.01"/>',
+    faq: '<path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+    grafico: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/> <path d="M18 17V9"/> <path d="M13 17V5"/> <path d="M8 17v-3"/>',
+    voltar: '<path d="m12 19-7-7 7-7"/> <path d="M19 12H5"/>',
+    certo: '<path d="M20 6 9 17l-5-5"/>',
+    relogio: '<circle cx="12" cy="12" r="10"/> <path d="M12 6v6l4 2"/>',
+    falha: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/> <path d="M12 9v4"/> <path d="M12 17h.01"/>',
+    robo: '<path d="M12 8V4H8"/> <rect width="16" height="12" x="4" y="8" rx="2"/> <path d="M2 14h2"/> <path d="M20 14h2"/> <path d="M15 13v2"/> <path d="M9 13v2"/>',
+    ajustes: '<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/> <circle cx="12" cy="12" r="3"/>',
+    pessoa: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/>',
+    clipe: '<path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/>',
+    raio: '<path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z"/>',
+    menu: '<path d="M4 5h16"/> <path d="M4 12h16"/> <path d="M4 19h16"/>',
+    avancar: '<path d="m9 18 6-6-6-6"/>',
+    bussola: '<circle cx="12" cy="12" r="10"/> <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/>',
+    baixar: '<path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/>',
+    concluir: '<circle cx="12" cy="12" r="10"/> <path d="m16 9-5.5 5.5L8 12"/>',
+    falta: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/> <circle cx="9" cy="7" r="4"/> <line x1="17" x2="22" y1="8" y2="13"/> <line x1="22" x2="17" y1="8" y2="13"/>',
+    cancelar: '<circle cx="12" cy="12" r="10"/> <path d="M4.929 4.929 19.07 19.071"/>'
   };
-  Object.assign(ICONES, {
-    robo: '<path d="M5 9h14v10H5zM12 9V5M9 13h.1M15 13h.1M9 16h6"/>',
-    ajustes: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
-    pessoa: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
-    clipe: '<path d="m20 11-8 8a5 5 0 0 1-7-7l8-8a3.5 3.5 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/>',
-    raio: '<path d="m13 3-8 11h6l-1 7 8-11h-6z"/>',
-    menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    avancar: '<path d="m10 6 6 6-6 6"/>',
-  });
   U.icone = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONES[n]}</svg>`;
-  U.marca = () => `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1.5" y="1.5" width="29" height="29" rx="8" fill="#14162A" stroke="#353A68" stroke-width="1.5"/><path d="M6 21C9 11 23 11 26 21" fill="none" stroke="#B4B8D6" stroke-width="1.5" stroke-dasharray="2.5 2.5" stroke-linecap="round"/><path d="M11 21a5 5 0 0 1 10 0Z" fill="#FFB37C"/><path d="M5 21h22" stroke="#F2EEE7" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+  /* Canhoto de bilhete framboesa (entalhes laterais) com a bússola Lucide em branco. Mesmo desenho de favicon.svg e docs/assets/logo.svg. */
+  U.marca = () => `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 4h22a2 2 0 0 1 2 2v7.2a2.8 2.8 0 0 0 0 5.6V26a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7.2a2.8 2.8 0 0 0 0-5.6V6a2 2 0 0 1 2-2z" fill="#8E1F4F"/><g transform="translate(8 8) scale(.667)" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></g></svg>`;
   U.seta = '<span class="seta" aria-hidden="true">→</span>';
   /* Os três estados levam ícone além do rótulo. */
   const ICONE_DO_SELO = { ok: 'certo', alerta: 'relogio', erro: 'falha' };

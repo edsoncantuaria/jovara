@@ -21,7 +21,7 @@
     ['todas', L('All', 'Todas', 'Todas')],
     ['novas', L('Unread', 'Não lidas', 'Sin leer')],
     ['waiting', L('Waiting', 'Aguardando', 'En espera')],
-    ['alba', L('With Trivon', 'Com o Trivon', 'Con Trivon')],
+    ['alba', L('With Jovara', 'Com o Jovara', 'Con Jovara')],
     ['mine', L('With the team', 'Com a equipe', 'Con el equipo')],
     ['resolvida', L('Resolved', 'Resolvidas', 'Resueltas')],
   ];
@@ -165,7 +165,7 @@
   }
 
   /* O horizonte de hoje abre a caixa de entrada: a data do negócio. */
-  const arcoDoDia = () => `<div class="arco-dia"><svg viewBox="0 0 320 52" preserveAspectRatio="none" aria-hidden="true"><path d="M16 52C64 -8 256 -8 304 52"/></svg><span aria-hidden="true"></span><p>${A.dataLonga(boot.today)}</p></div>`;
+  const arcoDoDia = () => `<div class="arco-dia"><p>${A.dataLonga(boot.today)}</p></div>`;
 
   async function iniciar() {
     boot = await A.boot();

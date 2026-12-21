@@ -59,11 +59,11 @@
     }
   }
 
-  /* comReembolso: oferece registrar que há dinheiro a devolver (a devolução é feita fora do Trivon). */
+  /* comReembolso: oferece registrar que há dinheiro a devolver (a devolução é feita fora do Jovara). */
   async function cancelar(booking, { comReembolso = false } = {}) {
     const boot = await A.boot();
     const c = cliente(boot, booking.customerId);
-    const caixa = comReembolso ? `<label class="escolha"><input type="checkbox" name="refund"><span><b>${L('A refund is due', 'Há reembolso a fazer', 'Hay un reembolso pendiente')}</b><br><span class="peq mudo">${L('You return the money yourself; Trivon only keeps the reminder.', 'Você devolve o dinheiro; a Trivon só guarda o lembrete.', 'Tú devuelves el dinero; Trivon solo guarda el recordatorio.')}</span></span></label>` : '';
+    const caixa = comReembolso ? `<label class="escolha"><input type="checkbox" name="refund"><span><b>${L('A refund is due', 'Há reembolso a fazer', 'Hay un reembolso pendiente')}</b><br><span class="peq mudo">${L('You return the money yourself; Jovara only keeps the reminder.', 'Você devolve o dinheiro; a Jovara só guarda o lembrete.', 'Tú devuelves el dinero; Jovara solo guarda el recordatorio.')}</span></span></label>` : '';
     const form = await U.modal({
       titulo: L('Cancel this booking?', 'Cancelar este agendamento?', '¿Cancelar esta reserva?'),
       ok: L('Cancel booking', 'Cancelar agendamento', 'Cancelar reserva'),

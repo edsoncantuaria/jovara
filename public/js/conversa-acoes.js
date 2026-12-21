@@ -87,7 +87,7 @@
       const ok = await U.modal({
         titulo: L('Confirm booking', 'Confirmar agendamento', 'Confirmar reserva'),
         ok: `${L('Confirm', 'Confirmar', 'Confirmar')} ${start}`,
-        corpo: `<p><b>${U.esc(detail.conversation.customer.name)}</b><br>${U.esc(A.serviceName(servico))} · ${A.dataLonga(m.offer.date)} · ${start} · ${A.pessoas(m.offer.people)}</p><p class="mudo peq">${L('Trivon sends the confirmation in the client’s language.', 'A Trivon envia a confirmação no idioma do cliente.', 'Trivon envía la confirmación en el idioma del cliente.')}</p>`,
+        corpo: `<p><b>${U.esc(detail.conversation.customer.name)}</b><br>${U.esc(A.serviceName(servico))} · ${A.dataLonga(m.offer.date)} · ${start} · ${A.pessoas(m.offer.people)}</p><p class="mudo peq">${L('Jovara sends the confirmation in the client’s language.', 'A Jovara envia a confirmação no idioma do cliente.', 'Jovara envía la confirmación en el idioma del cliente.')}</p>`,
       });
       if (!ok) return;
       if (await post('book', { messageId, start })) ctl.refresh(false, messageId);
